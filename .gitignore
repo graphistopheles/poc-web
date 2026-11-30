@@ -5,8 +5,8 @@ dist/
 *.log
 
 Diagrama Contenidos Sitio Web.png
-agentes/
-assets-externos/
+/agentes/
+/assets-externos/
 
 # Generados por scripts/equipo.mjs
 public/equipo/
