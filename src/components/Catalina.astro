@@ -1,19 +1,19 @@
 ---
-/* Catalina: agente flotante + panel de conversación.
-   Textos: src/content/sitio.yaml → catalina. Respuestas: src/js/catalina-kb.js */
+/* Asistente flotante (Sol) + panel de conversación.
+   Textos y nombre: src/content/sitio.yaml → asistente. Respuestas: src/js/catalina-kb.js */
 import Icono from './Icono.astro';
 import CatalinaSvg from './CatalinaSvg.astro';
 import { sitio } from '../lib/contenido';
-const c = await sitio('catalina');
+const c = await sitio('asistente');
 ---
 <div class="cata" data-cata>
   <div class="cata__bubble" data-cata-bubble role="status" aria-live="polite">
-    <p class="cata__bubble-name">Catalina <span>· Asistente IA</span></p>
+    <p class="cata__bubble-name">{c.nombre} <span>· Asistente IA</span></p>
     <p class="cata__bubble-text" data-cata-text>{c.saludoBurbuja}</p>
     <button class="cata__bubble-cta" type="button" data-cata-open data-cata-ask="">Pregúntame <Icono n="arrow-right" /></button>
     <button class="cata__bubble-x" type="button" data-cata-dismiss aria-label="Ocultar mensaje"><Icono n="x" /></button>
   </div>
-  <button class="cata__btn" type="button" data-cata-open aria-label="Conversar con Catalina, asistente IA de Medismart" aria-controls="cata-panel" aria-expanded="false">
+  <button class="cata__btn" type="button" data-cata-open aria-label={`Conversar con ${c.nombre}, asistente IA de Medismart`} aria-controls="cata-panel" aria-expanded="false">
     <span class="cata__halo" aria-hidden="true"></span>
     <span class="cata__body" data-cata-body><CatalinaSvg /></span>
     <span class="cata__ping" aria-hidden="true"></span>
@@ -21,11 +21,11 @@ const c = await sitio('catalina');
 </div>
 
 <div class="cpanel-scrim" data-cata-close hidden></div>
-<aside class="cpanel" id="cata-panel" aria-label="Conversación con Catalina" aria-modal="true" role="dialog" hidden>
+<aside class="cpanel" id="cata-panel" aria-label={`Conversación con ${c.nombre}`} aria-modal="true" role="dialog" hidden>
   <header class="cpanel__head">
-    <div class="cpanel__av" aria-hidden="true"><img src="/assets/agentes/catalina.svg" width="56" height="56" alt="" /></div>
+    <div class="cpanel__av" aria-hidden="true"><img src="/assets/agentes/sol.svg" width="56" height="56" alt="" /></div>
     <div class="cpanel__who">
-      <p class="cpanel__name">Catalina</p>
+      <p class="cpanel__name">{c.nombre} <span class="ia-tag">IA</span></p>
       <p class="cpanel__status"><span class="chip chip--live">En línea</span><span>Asistente IA de Medismart</span></p>
     </div>
     <button class="cpanel__x" type="button" data-cata-close aria-label="Cerrar conversación"><Icono n="x" /></button>
@@ -33,7 +33,7 @@ const c = await sitio('catalina');
 
   <div class="cpanel__body" data-cata-log aria-live="polite">
     <div class="cpanel__intro">
-      <p class="cpanel__hello">Hola, soy <span class="grad-text">Catalina</span>.</p>
+      <p class="cpanel__hello">Hola, soy <span class="grad-text">{c.nombre}</span>.</p>
       <p class="t-sm">{c.intro}</p>
     </div>
   </div>
@@ -43,7 +43,7 @@ const c = await sitio('catalina');
   </div>
 
   <form class="cpanel__form" data-cata-form autocomplete="off">
-    <label class="sr-only" for="cata-input">Escribe tu pregunta para Catalina</label>
+    <label class="sr-only" for="cata-input">Escribe tu pregunta para {c.nombre}</label>
     <input id="cata-input" class="cpanel__input" type="text" placeholder="Escribe tu pregunta…" maxlength="240" />
     <button class="cpanel__send" type="submit" aria-label="Enviar pregunta"><Icono n="arrow-up-right" /></button>
   </form>

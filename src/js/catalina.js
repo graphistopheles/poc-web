@@ -394,7 +394,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   sugg.addEventListener('click', (e) => { const b = e.target.closest('.cpanel__sug'); if (b) send(b.textContent); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value.trim(); if (v) { send(v); input.value = ''; } });
 
-  const AV = '<span class="msg__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt=""></span>';
+  const AV = '<span class="msg__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt=""></span>';
   function push(html, who) {
     const m = document.createElement('div');
     m.className = `msg msg--${who}`;
@@ -410,7 +410,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
     if (busy) return;
     busy = true;
     push(text, 'user');
-    const typing = push('<span class="msg__typing" aria-label="Catalina está escribiendo"><i></i><i></i><i></i></span>', 'bot');
+    const typing = push('<span class="msg__typing" aria-label="Sol está escribiendo"><i></i><i></i><i></i></span>', 'bot');
     const res = answer(normalize(text));
     setTimeout(() => {
       typing.querySelector('.msg__b').innerHTML = res.html;

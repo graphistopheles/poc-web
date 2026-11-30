@@ -274,7 +274,29 @@
 .ag-detail__persona { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--tx-inv-2); margin-top: calc(var(--s-2) * -1); }
 .ag-detail .bubble--brand { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--w-semi); padding: var(--s-1) var(--s-3); max-width: none; }
 .ag-detail .checks li { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-inv-2); }
-.ag-detail__chips { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.ag-detail__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1); }
+/* Guía v2: etiqueta IA, frases, tres bloques y origen del nombre */
+.ag-detail__name { display: inline-flex; align-items: center; gap: var(--s-2); }
+.ia-tag {
+  display: inline-grid; place-items: center; height: var(--s-4); padding: 0 var(--s-2);
+  border: 1px solid color-mix(in oklab, var(--sky) 72%, var(--paper)); border-radius: var(--r-pill);
+  font-size: var(--fs-xs); line-height: 1; font-weight: var(--w-x); letter-spacing: 0.06em;
+  color: color-mix(in oklab, var(--sky) 72%, var(--paper));
+}
+.agent__name .ia-tag, .cpanel__name .ia-tag { height: var(--s-3); padding: 0 var(--s-1); font-size: 0.625rem; vertical-align: middle; margin-left: 0.25rem; }
+.cpanel__name .ia-tag { color: var(--violet); border-color: var(--violet); }
+.ag-detail__persona { font-size: var(--fs-body); line-height: var(--lh-body); margin-top: calc(var(--s-1) * -1); max-width: 44ch; }
+.ag-detail__quotes { display: grid; gap: var(--s-1); justify-items: start; }
+.ag-detail__quotes .bubble--brand { font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.ag-facts { display: grid; gap: var(--s-2); margin: 0; }
+.ag-facts dt { display: flex; align-items: center; gap: var(--s-1); font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--w-title); color: var(--sky); }
+.ag-facts dt svg { width: 1rem; height: 1rem; }
+.ag-facts dd { margin: 0 0 0 var(--s-3); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-inv-2); }
+.ag-detail__origen {
+  font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--tx-inv-3);
+  padding-top: var(--s-2); border-top: 1px solid var(--line-inv); max-width: 60ch;
+}
+.ag-detail__origen b { color: var(--tx-inv-2); font-weight: var(--w-semi); }
 @media (max-width: 64rem) {
   .agents { grid-template-columns: 1fr; }
   .agents__tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: var(--s-1); }

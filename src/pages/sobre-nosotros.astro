@@ -16,7 +16,7 @@ const { hero, quienesSomos: qs, equipo, impacto, ciberseguridad: ciber, actualid
 const calc = impacto.calculadora;
 ---
 <Base seo={p.seo} pagina="sobre-nosotros">
-  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.catalina}>
+  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container phero__inner">
@@ -37,7 +37,7 @@ const calc = impacto.calculadora;
   </nav>
 
   <!-- ¿Quiénes somos? -->
-  <section class="sec" id="quienes-somos" data-theme="light" data-cata-say={qs.catalina}>
+  <section class="sec" id="quienes-somos" data-theme="light" data-cata-say={qs.asistente}>
     <div class="container">
       <div class="split">
         <div class="split__copy">
@@ -61,7 +61,7 @@ const calc = impacto.calculadora;
   </section>
 
   <!-- Equipo (se mantiene; el mosaico completo está en /nuestro-equipo) -->
-  <section class="sec" id="equipo" data-theme="light" data-cata-say={equipo.catalina}>
+  <section class="sec" id="equipo" data-theme="light" data-cata-say={equipo.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{equipo.eyebrow}</p>
@@ -85,7 +85,7 @@ const calc = impacto.calculadora;
   </section>
 
   <!-- Impacto -->
-  <section class="sec" id="impacto" data-theme="light" data-cata-say={impacto.catalina} data-cata-ask={impacto.preguntaCatalina}>
+  <section class="sec" id="impacto" data-theme="light" data-cata-say={impacto.asistente} data-cata-ask={impacto.preguntaAsistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{impacto.eyebrow}</p>
@@ -136,7 +136,7 @@ const calc = impacto.calculadora;
   </section>
 
   <!-- Casos de éxito -->
-  <section class="sec" id="casos" data-theme="light" data-cata-say={p.casos.catalina}>
+  <section class="sec" id="casos" data-theme="light" data-cata-say={p.casos.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{p.casos.eyebrow}</p>
@@ -158,7 +158,7 @@ const calc = impacto.calculadora;
   </section>
 
   <!-- Ciberseguridad -->
-  <section class="sec sec--lg theme-dark grain" id="ciberseguridad" data-theme="dark" data-cata-say={ciber.catalina} data-cata-ask={ciber.preguntaCatalina}>
+  <section class="sec sec--lg theme-dark grain" id="ciberseguridad" data-theme="dark" data-cata-say={ciber.asistente} data-cata-ask={ciber.preguntaAsistente}>
     <div class="container">
       <div class="sec-grid">
         <div class="sec-art" data-reveal><img src={ciber.ilustracion} width="560" height="560" alt={ciber.ilustracionAlt} loading="lazy" /></div>
@@ -177,7 +177,7 @@ const calc = impacto.calculadora;
   </section>
 
   <!-- Actualidad -->
-  <section class="sec" id="actualidad" data-theme="light" data-cata-say={actualidad.catalina}>
+  <section class="sec" id="actualidad" data-theme="light" data-cata-say={actualidad.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{actualidad.eyebrow}</p>

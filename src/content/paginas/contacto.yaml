@@ -4,7 +4,7 @@ seo:
   descripcion: Agenda una demo de 30 minutos o escríbenos por correo, WhatsApp o línea corporativa.
 
 hero:
-  catalina: Completa el formulario y te confirmamos la demo al instante. ¡Yo te espero allí!
+  asistente: Completa el formulario y te confirmamos la demo al instante. ¡Yo te espero allí!
   migas: [Contacto]
   titulo: Conversemos sobre la salud de tu <span class="grad-text">equipo.</span>
   lead: Agenda una demo de 30 minutos o escríbenos por el canal que prefieras. Te respondemos en menos de un día hábil.
@@ -24,7 +24,7 @@ formulario:
     href: /agentes-ia
 
 pasos:
-  catalina: ¿Prefieres resolver una duda rápida? Escríbeme y te respondo al tiro.
+  asistente: ¿Prefieres resolver una duda rápida? Escríbeme y te respondo al tiro.
   eyebrow: Qué pasa después
   titulo: De la demo al lanzamiento en semanas.
   items:

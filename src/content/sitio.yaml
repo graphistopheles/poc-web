@@ -1,7 +1,7 @@
 # =========================================================================
 # CONTENIDOS GLOBALES DEL SITIO
 # Lo que se repite en todas las páginas: datos de contacto, menú, footer,
-# banda de "Agenda una demo" y el panel de Catalina.
+# banda de "Agenda una demo" y el panel de Sol.
 # Cambia un valor aquí y se actualiza en todo el sitio.
 # =========================================================================
 
@@ -37,7 +37,7 @@ navegacion:
       titulo: Servicios
       items:
         - { titulo: Soluciones de salud, detalle: Cuatro pilares para el bienestar de tu equipo, href: /servicios, icono: heart-pulse }
-        - { titulo: Agentes IA, detalle: Conoce a Catalina y su familia, href: /agentes-ia, imagen: /assets/agentes/catalina.svg, destacado: true }
+        - { titulo: Agentes IA, detalle: Conoce a Sol y su familia, href: /agentes-ia, imagen: /assets/agentes/sol.svg, destacado: true }
   enlaces:
     - { id: wikidoc, titulo: WikiDoc, href: /wikidoc }
     - { id: contacto, titulo: Contacto, href: /contacto }
@@ -75,18 +75,19 @@ footer:
 
 # Banda de cierre que aparece al final de varias páginas
 banda-demo:
-  catalina: ¿Te ayudo a agendar una demo? Son solo 30 minutos.
+  asistente: ¿Te ayudo a agendar una demo? Son solo 30 minutos.
   titulo: Veamos cómo se vería Medismart en tu empresa.
   texto: Una demo de 30 minutos, 100% online y sin compromiso. Te mostramos la plataforma funcionando y el dashboard de RR.HH.
-  botonCatalina: Pregúntale a Catalina
+  botonAsistente: Pregúntale a Sol
 
 # Agente flotante y su panel de conversación
-catalina:
-  saludoBurbuja: Hola, soy Catalina. Te acompaño en este recorrido.
+asistente:
+  nombre: Sol                 # nombre visible del asistente flotante (ver agentes.yaml)
+  saludoBurbuja: Hola, soy Sol. Te acompaño en este recorrido.
   intro: "Junto todo en un solo lugar: servicios, agentes IA, implementación y seguridad. Pregúntame lo que necesites saber sobre Medismart Empresas."
   sugerencias:
     - ¿Qué incluye Medismart Empresas?
     - ¿Cuánto tarda la implementación?
     - ¿Cómo protegen los datos?
     - Conocer a los agentes IA
-  nota: Catalina responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.
+  nota: Sol responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.

@@ -2,32 +2,32 @@
 # Los datos de cada agente están en src/content/agentes.yaml
 seo:
   titulo: Agentes IA · Medismart Empresas
-  descripcion: Catalina y su familia de asistentes con IA acompañan, orientan y facilitan la experiencia de salud de cada colaborador.
+  descripcion: Sol y su familia de asistentes con IA acompañan, orientan y facilitan la experiencia de salud de cada colaborador.
 
 hero:
   migas: [Servicios, Agentes IA]
-  titulo: "Catalina y su familia: IA que <span class=\"grad-text\">acompaña.</span>"
+  titulo: "Sol y su familia: IA que <span class=\"grad-text\">acompaña.</span>"
   lead: Asistentes digitales que orientan, recuerdan y facilitan la experiencia de salud de cada persona. Cada uno con un oficio, todos con el mismo cuidado.
 
 familia:
-  catalina: Elige a cualquiera de mi familia para conocer su oficio. Yo me quedo aquí por si me necesitas.
-  eyebrow: Catalina y la familia
+  asistente: Elige a cualquiera de mi familia para conocer su oficio. Yo me quedo aquí por si me necesitas.
+  eyebrow: Sol y la familia
   titulo: Un oficio para cada momento de la salud.
   lead: Selecciona un agente para conocer su personalidad, qué hace y en qué canales acompaña a tu equipo.
 
 funciones:
-  catalina: "Así trabajamos: beneficios, soporte, orientación y conexión con cada servicio."
+  asistente: "Así trabajamos: beneficios, soporte, orientación y conexión con cada servicio."
   eyebrow: Conoce sus funciones
   titulo: Menos trámites. Más cuidado.
   lead: Los agentes resuelven lo cotidiano para que las personas lleguen antes al profesional que necesitan.
   bento:
-    - { icono: sparkles, titulo: Beneficios, texto: "Explican en simple qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: catalina, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Farmacias, ancho: true, lavanda: true }
-    - { icono: headset, titulo: Soporte, texto: "Responden dudas 24/7 y escalan a una persona del equipo cuando hace falta.", agente: lia, tarjeta: ¿Confirmamos tu hora?, detalle: Lia · WhatsApp · ahora }
+    - { icono: sparkles, titulo: Beneficios, texto: "Explican en simple qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: sol, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Farmacias, ancho: true, lavanda: true }
+    - { icono: headset, titulo: Soporte, texto: "Responden dudas 24/7 y escalan a una persona del equipo cuando hace falta.", agente: lia, tarjeta: ¿Confirmamos tu hora?, detalle: Lía · WhatsApp · ahora }
     - { icono: target, titulo: Orientación, texto: "Guían a cada persona hacia la atención correcta según lo que siente o necesita.", agente: alma, tarjeta: Respira. Sin apuro., detalle: Alma · ejercicio guiado de 3 min }
     - { icono: layers, titulo: Conexión con nuestras soluciones, texto: "Conectan telemedicina, exámenes, farmacias y bienestar en un solo recorrido, sin saltar entre apps.", agente: clara, tarjeta: Tus exámenes están listos, detalle: Clara te los explica en palabras simples, ancho: true, lavanda: true }
 
 smartcheck:
-  catalina: Siempre trabajamos con supervisión médica. La IA ayuda; las decisiones clínicas son de los profesionales.
+  asistente: Siempre trabajamos con supervisión médica. La IA ayuda; las decisiones clínicas son de los profesionales.
   titulo: Un chequeo preventivo que cabe en el bolsillo.
   lead: SmartCheck evalúa factores de riesgo en minutos desde el celular y convierte los resultados en un plan de acción para cada colaborador.
   checks:

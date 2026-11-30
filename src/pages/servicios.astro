@@ -14,7 +14,7 @@ const pilares = await getPilares();
 const { hero } = p;
 ---
 <Base seo={p.seo} pagina="servicios">
-  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.catalina} data-cata-ask={hero.preguntaCatalina}>
+  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente} data-cata-ask={hero.preguntaAsistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container phero__inner">
@@ -36,7 +36,7 @@ const { hero } = p;
   </nav>
 
   {pilares.map(({ id, data: pl }, i) => (
-    <section class="sec pillar" id={id} data-theme="light" data-cata-say={pl.servicios.catalina}>
+    <section class="sec pillar" id={id} data-theme="light" data-cata-say={pl.servicios.asistente}>
       <div class="container">
         <div class:list={['split', { 'split--rev': i % 2 === 1 }]}>
           <div class="split__copy">
@@ -67,14 +67,14 @@ const { hero } = p;
   ))}
 
   <!-- FAQ -->
-  <section class="sec" data-theme="light" data-cata-say={p.faq.catalina}>
+  <section class="sec" data-theme="light" data-cata-say={p.faq.asistente}>
     <div class="container">
       <div class="split" style="align-items: start">
         <div class="split__copy">
           <p class="eyebrow" data-reveal>{p.faq.eyebrow}</p>
           <h2 class="t-h1" data-split set:html={p.faq.titulo} />
           <p class="t-lead" data-reveal>{p.faq.lead}</p>
-          <button class="btn btn--dark btn--catalina" type="button" data-cata-open data-reveal><span class="btn__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt="" /></span>{p.faq.boton}</button>
+          <button class="btn btn--dark btn--catalina" type="button" data-cata-open data-reveal><span class="btn__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt="" /></span>{p.faq.boton}</button>
         </div>
         <div class="acc" data-acc data-reveal>
           {faq.map((q: any, i: number) => (

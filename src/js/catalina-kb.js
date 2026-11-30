@@ -1,5 +1,5 @@
 /* =========================================================================
-   Base de conocimiento de Catalina (demo sin backend)
+   Base de conocimiento de Sol (asistente flotante) (demo sin backend)
    Coincidencia por palabras clave sobre texto normalizado. Reemplazable por
    un endpoint LLM con RAG sobre el mismo contenido.
    ========================================================================= */
@@ -11,7 +11,7 @@ const L = (href, txt) => `<a href="${href}">${txt}</a>`;
 const KB = [
   {
     k: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'que tal', 'hey'],
-    a: '<p>¡Hola! Qué gusto saludarte. Soy Catalina, la concierge de Medismart. ¿Quieres saber qué incluye la plataforma, cómo se implementa o conocer a mi familia de agentes?</p>',
+    a: '<p>¡Hola! Qué gusto saludarte. Soy Sol, la concierge de Medismart. ¿Quieres saber qué incluye la plataforma, cómo se implementa o conocer a mi familia de agentes?</p>',
     chips: ['¿Qué incluye Medismart Empresas?', '¿Cuánto tarda la implementación?', 'Conocer a los agentes IA'],
   },
   {
@@ -58,13 +58,13 @@ const KB = [
     chips: ['¿Se integra con nuestros sistemas?', 'Quiero agendar una demo'],
   },
   {
-    k: ['agente', 'agentes', ' ia', 'inteligencia artificial', 'familia', 'teo', 'sara', 'alma', 'noelia', 'dalia', 'lia', 'clara', 'aida', 'asistente'],
+    k: ['agente', 'agentes', ' ia', 'inteligencia artificial', 'familia', 'teo', 'sara', 'alma', 'noelia', ' cora ', 'dalia', 'lia', 'clara', 'aida', 'catalina', ' sol ', 'asistente'],
     a: `<p>¡Te presento a mi familia! Cada uno tiene un oficio:</p>
         <ul><li><b>Teo</b> · teleperitaje</li><li><b>Sara</b> · agenda de centros médicos</li>
-        <li><b>Alma</b> · salud mental</li><li><b>Noelia</b> · pacientes crónicos</li>
-        <li><b>Dalia</b> · cargas y enrolamiento</li><li><b>Lia</b> · citas por WhatsApp</li>
+        <li><b>Alma</b> · salud mental</li><li><b>Cora</b> · pacientes crónicos</li>
+        <li><b>Dalia</b> · cargas y enrolamiento</li><li><b>Lía</b> · citas por WhatsApp</li>
         <li><b>Clara</b> · lectura de exámenes</li></ul>
-        <p>Y yo, Catalina, junto todo en un solo lugar. ${L('/agentes-ia', 'Conócenos')}</p>`,
+        <p>Y yo, Sol, junto todo en un solo lugar. Todas somos asistentes IA: orientamos y acompañamos, pero nunca diagnosticamos ni reemplazamos a un profesional. ${L('/agentes-ia', 'Conócenos')}</p>`,
     chips: ['¿Qué es SmartCheck?', '¿Cómo protegen los datos?'],
   },
   {

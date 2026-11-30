@@ -4,7 +4,7 @@ seo:
   descripcion: Conoce quiénes somos, el equipo detrás de Medismart, nuestro impacto, casos de éxito, ciberseguridad y novedades.
 
 hero:
-  catalina: Bienvenido. Aquí te cuento quiénes somos y por qué las empresas confían en nosotros.
+  asistente: Bienvenido. Aquí te cuento quiénes somos y por qué las empresas confían en nosotros.
   migas: [Sobre nosotros]
   titulo: Hacemos que cuidarse sea <span class="grad-text">simple.</span>
   lead: Nacimos para acercar la salud a las personas, estén donde estén. Hoy somos el aliado de salud digital de empresas y aseguradoras en Latinoamérica.
@@ -18,7 +18,7 @@ subnav:
   - { texto: Actualidad, href: "#actualidad" }
 
 quienesSomos:
-  catalina: "Todo empezó con una idea simple: que nadie postergue su salud por falta de tiempo."
+  asistente: "Todo empezó con una idea simple: que nadie postergue su salud por falta de tiempo."
   eyebrow: ¿Quiénes somos?
   titulo: Salud que llega antes de que la necesites.
   lead: Medismart es un ecosistema de salud digital que une telemedicina, prevención, bienestar y tecnología en una sola experiencia.
@@ -33,7 +33,7 @@ quienesSomos:
 
 # Sección de equipo por áreas (se mantiene aquí; el mosaico completo vive en /nuestro-equipo)
 equipo:
-  catalina: Este es el equipo que me enseña todo lo que sé.
+  asistente: Este es el equipo que me enseña todo lo que sé.
   eyebrow: Nuestro equipo
   titulo: Las personas detrás de cada respuesta.
   lead: "Profesionales de la salud, tecnología y servicio que comparten una misma obsesión: la experiencia de cada paciente."
@@ -45,8 +45,8 @@ equipo:
     - { area: Experiencia de clientes, titulo: "Tu equipo, nuestro equipo", texto: "Acompañan la implementación y miden el impacto junto a RR.HH.", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80", alt: Integrante del equipo de experiencia de clientes }
 
 impacto:
-  catalina: Mueve los controles y mira cuánto podría ahorrar tu empresa en ausentismo.
-  preguntaCatalina: ¿Cómo se calcula el ahorro por ausentismo?
+  asistente: Mueve los controles y mira cuánto podría ahorrar tu empresa en ausentismo.
+  preguntaAsistente: ¿Cómo se calcula el ahorro por ausentismo?
   eyebrow: Nuestro impacto
   titulo: Cuidar a tu gente también es buen negocio.
   lead: Atender a tiempo evita días perdidos. Estima en segundos el costo del ausentismo en tu empresa y cuánto podrías recuperar.
@@ -58,14 +58,14 @@ impacto:
     nota: "Estimación referencial: considera 22 días hábiles al mes y una reducción de 25% del ausentismo de corta duración gracias a la atención oportuna."
 
 casos:
-  catalina: Estas historias son mis favoritas. Equipos que hoy se sienten más cuidados.
+  asistente: Estas historias son mis favoritas. Equipos que hoy se sienten más cuidados.
   eyebrow: Casos de éxito
   titulo: Empresas que ya cuidan distinto.
   lead: "Distintas industrias, un mismo resultado: equipos que se atienden antes y faltan menos."
 
 ciberseguridad:
-  catalina: Tus datos están protegidos por diseño. La empresa nunca ve fichas clínicas individuales.
-  preguntaCatalina: ¿Cómo protegen los datos?
+  asistente: Tus datos están protegidos por diseño. La empresa nunca ve fichas clínicas individuales.
+  preguntaAsistente: ¿Cómo protegen los datos?
   eyebrow: Ciberseguridad
   titulo: Tus datos, protegidos por diseño.
   lead: La información de salud es de las personas. Por eso la protegemos con estándares de clase mundial y cumplimos cada exigencia regulatoria.
@@ -80,7 +80,7 @@ ciberseguridad:
     - { icono: shield-check, titulo: Dossier y SLAs, texto: "Documentación técnica disponible para tu equipo de TI." }
 
 actualidad:
-  catalina: Lo último de Medismart. ¡Mi familia sale en las noticias!
+  asistente: Lo último de Medismart. ¡Mi familia sale en las noticias!
   eyebrow: Actualidad Medismart
   titulo: Lo que estamos construyendo.
   enlace: { texto: Ver todo en WikiDoc, href: /wikidoc }

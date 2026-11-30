@@ -55,7 +55,7 @@ const pilares = defineCollection({
     home: z.object({ alt: z.string(), lista: z.array(z.string()), enlace: z.string(), tarjeta: tarjetaUi }),
     servicios: z.object({
       alt: z.string(),
-      catalina: z.string(),
+      asistente: z.string(),
       lead: z.string(),
       features: z.array(z.object({ titulo: z.string(), texto: z.string() })),
       tarjeta: tarjetaUi,
@@ -75,12 +75,18 @@ const agentes = defineCollection({
   schema: z.object({
     ...orden,
     nombre: z.string(),
-    rol: z.string(),
+    rol: z.string(),                       // etiqueta corta (tarjetas y pestañas)
+    plataforma: z.string(),                // dónde trabaja (línea superior de la ficha)
     persona: z.string(),
-    cita: z.string(),
-    descripcion: z.string(),
-    canales: z.array(z.string()),
-    funciones: z.array(z.string()),
+    queHace: z.string(),
+    donde: z.object({ titulo: z.string(), texto: z.string() }),
+    limites: z.string(),
+    frases: z.array(z.string()).min(1),
+    rasgos: z.array(z.string()),
+    publico: z.string(),
+    forma: z.string(),
+    origenNombre: z.string(),
+    despliegue: z.array(z.string()).default([]),
     lider: z.boolean().default(false),
   }),
 });

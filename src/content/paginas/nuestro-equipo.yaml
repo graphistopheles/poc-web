@@ -5,7 +5,7 @@ seo:
   descripcion: Las personas detrás de cada consulta. Conoce al equipo multidisciplinario que hace posible Medismart.
 
 hero:
-  catalina: Este es el equipo que me enseña todo lo que sé. Baja y mira cómo formamos Medismart juntos.
+  asistente: Este es el equipo que me enseña todo lo que sé. Baja y mira cómo formamos Medismart juntos.
   migas: [Sobre nosotros, Nuestro equipo]
   titulo: Las personas detrás de cada <span class="grad-text">consulta.</span>
   lead: "Médicos, tecnología, operaciones, comercial, marketing, finanzas, diseño y personas: un solo equipo para que cada atención funcione."
@@ -31,7 +31,7 @@ ficha:
   sinCargo: ""   # texto si la persona no tiene cargo (vacío = no se muestra)
 
 cierre:
-  catalina: ¿Quieres trabajar con nosotros o conocer más? Escríbenos.
+  asistente: ¿Quieres trabajar con nosotros o conocer más? Escríbenos.
   eyebrow: Sobre nosotros
   titulo: "Un equipo, un propósito: que cuidarse sea simple."
   lead: Conoce nuestra historia, nuestro impacto y cómo protegemos los datos de cada persona.

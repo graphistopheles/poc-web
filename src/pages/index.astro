@@ -16,7 +16,7 @@ const letras = ['a', 'b', 'c', 'd'];
 ---
 <Base seo={p.seo} pagina="home">
   <!-- 1 · BIENVENIDA + CATALINA -->
-  <section class="hero theme-dark grain" data-theme="dark" data-cata-say={hero.catalina}>
+  <section class="hero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
 
@@ -29,9 +29,9 @@ const letras = ['a', 'b', 'c', 'd'];
         <p class="t-lead hero__lead" data-hero-in>{hero.lead}</p>
         <div class="hero__ctas" data-hero-in>
           <a class="btn btn--light btn--lg" href={g.urlDemo}>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
-          <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask={hero.preguntaCatalina}>
-            <span class="btn__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt="" /></span>
-            {hero.botonCatalina}
+          <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask={hero.preguntaAsistente}>
+            <span class="btn__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt="" /></span>
+            {hero.botonAsistente}
           </button>
         </div>
         <ul class="hero__checks" data-hero-in>
@@ -63,14 +63,14 @@ const letras = ['a', 'b', 'c', 'd'];
           {hero.chat.map((m: string, i: number) => <p class:list={['bubble', { 'bubble--brand': i % 2 === 1 }]}>{m}</p>)}
         </div>
 
-        <!-- Punto de anclaje: Catalina vive aquí al cargar -->
+        <!-- Punto de anclaje: Sol vive aquí al cargar -->
         <div class="hero__perch" data-cata-perch="hero" data-perch-size="176" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
   <!-- 2 · ORGANIZACIONES QUE CONFÍAN EN NOSOTROS -->
-  <section class="trust" data-theme="light" data-cata-say={confianza.catalina}>
+  <section class="trust" data-theme="light" data-cata-say={confianza.asistente}>
     <div class="container trust__inner">
       <p class="trust__label" data-reveal>{confianza.etiqueta}</p>
       <div class="marquee trust__marquee" data-marquee>
@@ -82,7 +82,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 3 · CIFRAS MEDISMART -->
-  <section class="sec figures" data-theme="light" data-cata-say={p.cifras.catalina}>
+  <section class="sec figures" data-theme="light" data-cata-say={p.cifras.asistente}>
     <div class="container">
       <p class="eyebrow" data-reveal>{p.cifras.eyebrow}</p>
       <p class="figures__statement t-h1" data-scrub-words>{p.cifras.frase}</p>
@@ -91,7 +91,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 4 · NUESTRO ECOSISTEMA DE SALUD DIGITAL -->
-  <section class="sec eco" id="ecosistema" data-theme="light" data-cata-say={ecosistema.catalina} data-cata-ask={ecosistema.preguntaCatalina}>
+  <section class="sec eco" id="ecosistema" data-theme="light" data-cata-say={ecosistema.asistente} data-cata-ask={ecosistema.preguntaAsistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{ecosistema.eyebrow}</p>
@@ -122,7 +122,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 5 · INNOVACIÓN Y TECNOLOGÍA · AGENTES IA -->
-  <section class="sec sec--lg family theme-dark grain" id="agentes" data-theme="dark" data-cata-say={p.agentes.catalina}>
+  <section class="sec sec--lg family theme-dark grain" id="agentes" data-theme="dark" data-cata-say={p.agentes.asistente}>
     <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
     <div class="container family__inner">
       <div class="sec-head sec-head--center">
@@ -136,15 +136,15 @@ const letras = ['a', 'b', 'c', 'd'];
           <li class="agent agent--lead">
             <div class="agent__stage"><div class="agent__perch" data-cata-perch="family" data-perch-size="152" aria-hidden="true"></div><img class="agent__img agent__img--ghost" src={`/assets/agentes/${id}.svg`} width="152" height="152" alt="" /></div>
             <p class="agent__role">{a.rol}</p>
-            <h3 class="agent__name">{a.nombre}</h3>
-            <p class="agent__quote">“{a.cita}”</p>
+            <h3 class="agent__name">{a.nombre} <span class="ia-tag">IA</span></h3>
+            <p class="agent__quote">“{a.frases[0]}”</p>
           </li>
         ) : (
           <li class="agent">
             <div class="agent__stage"><img class="agent__img" src={`/assets/agentes/${id}.svg`} width="136" height="136" alt={`${a.nombre}, agente IA`} loading="lazy" /></div>
             <p class="agent__role">{a.rol}</p>
-            <h3 class="agent__name">{a.nombre}</h3>
-            <p class="agent__quote">“{a.cita}”</p>
+            <h3 class="agent__name">{a.nombre} <span class="ia-tag">IA</span></h3>
+            <p class="agent__quote">“{a.frases[0]}”</p>
           </li>
         ))}
       </ul>
@@ -163,7 +163,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 6 · LAS PERSONAS DETRÁS DE MEDISMART -->
-  <section class="sec people" data-theme="light" data-cata-say={personas.catalina}>
+  <section class="sec people" data-theme="light" data-cata-say={personas.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{personas.eyebrow}</p>
@@ -186,7 +186,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 7 · CIERRE · AGENDA UNA DEMO -->
-  <section class="sec sec--lg cta theme-dark grain" data-theme="dark" data-cata-say={cierre.catalina} data-cata-ask={cierre.preguntaCatalina}>
+  <section class="sec sec--lg cta theme-dark grain" data-theme="dark" data-cata-say={cierre.asistente} data-cata-ask={cierre.preguntaAsistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="container container--narrow cta__inner">
       <p class="eyebrow" data-reveal>{cierre.eyebrow}</p>
@@ -194,8 +194,8 @@ const letras = ['a', 'b', 'c', 'd'];
       <p class="t-lead" data-reveal>{cierre.lead}</p>
       <div class="cta__actions" data-reveal>
         <a class="btn btn--light btn--lg" href={g.urlDemo} data-magnetic>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
-        <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask={cierre.preguntaCatalina}>
-          <span class="btn__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt="" /></span>{cierre.botonCatalina}
+        <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask={cierre.preguntaAsistente}>
+          <span class="btn__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt="" /></span>{cierre.botonAsistente}
         </button>
       </div>
       <ul class="cta__facts" data-reveal-stagger>

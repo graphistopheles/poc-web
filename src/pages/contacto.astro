@@ -10,7 +10,7 @@ const c = (await sitio('general')).contacto;
 const { hero, formulario: fm, pasos } = p;
 ---
 <Base seo={p.seo} pagina="contacto">
-  <section class="phero theme-dark grain" id="demo" data-theme="dark" data-cata-say={hero.catalina}>
+  <section class="phero theme-dark grain" id="demo" data-theme="dark" data-cata-say={hero.asistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container contact" style="position: relative; z-index: 2">
@@ -29,7 +29,7 @@ const { hero, formulario: fm, pasos } = p;
       <div data-hero-stage>
         <form class="dform" data-demo-form novalidate data-hero-card>
           <div class="dform__head">
-            <img src="/assets/agentes/catalina.svg" width="56" height="56" alt="" />
+            <img src="/assets/agentes/sol.svg" width="56" height="56" alt="" />
             <span><b>{fm.titulo}</b><small>{fm.subtitulo}</small></span>
           </div>
           <div class="dform__grid">
@@ -50,7 +50,7 @@ const { hero, formulario: fm, pasos } = p;
           <p class="dform__micro">{fm.micro}</p>
         </form>
         <div class="dform dform__done" data-form-done hidden>
-          <img src="/assets/agentes/catalina.svg" width="128" height="128" alt="" />
+          <img src="/assets/agentes/sol.svg" width="128" height="128" alt="" />
           <h2 class="t-h3">{fm.exito.titulo}</h2>
           <p class="t-body" style="color: var(--tx-2)">{fm.exito.texto}</p>
           <a class="btn btn--dark" href={fm.exito.href}>{fm.exito.boton} <Icono n="arrow-right" class="i-arrow" /></a>
@@ -59,7 +59,7 @@ const { hero, formulario: fm, pasos } = p;
     </div>
   </section>
 
-  <section class="sec" data-theme="light" data-cata-say={pasos.catalina}>
+  <section class="sec" data-theme="light" data-cata-say={pasos.asistente}>
     <div class="container">
       <div class="sec-head sec-head--center">
         <p class="eyebrow" data-reveal>{pasos.eyebrow}</p>

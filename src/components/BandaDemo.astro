@@ -5,7 +5,7 @@ import { sitio } from '../lib/contenido';
 const b = await sitio('banda-demo');
 const g = await sitio('general');
 ---
-<section class="sec" data-theme="light" data-cata-say={b.catalina} data-cata-ask="Quiero agendar una demo">
+<section class="sec" data-theme="light" data-cata-say={b.asistente} data-cata-ask="Quiero agendar una demo">
   <div class="container">
     <div class="band" data-reveal>
       <div class="band__copy">
@@ -15,7 +15,7 @@ const g = await sitio('general');
       <div class="band__actions">
         <a class="btn btn--light btn--lg" href={g.urlDemo} data-magnetic>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
         <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask="Quiero agendar una demo" style="--tx: var(--paper); --line-2: var(--line-inv-2)">
-          <span class="btn__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt="" /></span>{b.botonCatalina}
+          <span class="btn__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt="" /></span>{b.botonAsistente}
         </button>
       </div>
     </div>

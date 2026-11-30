@@ -12,7 +12,7 @@ const resto = articulos.filter((a) => a !== destacado);
 const cat = (id: string) => listado.categorias.find((c: any) => c.id === id)?.nombre ?? id;
 ---
 <Base seo={p.seo} pagina="wikidoc">
-  <section class="phero phero--center theme-dark grain" data-theme="dark" data-cata-say={hero.catalina}>
+  <section class="phero phero--center theme-dark grain" data-theme="dark" data-cata-say={hero.asistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container phero__inner">
@@ -25,7 +25,7 @@ const cat = (id: string) => listado.categorias.find((c: any) => c.id === id)?.no
     </div>
   </section>
 
-  <section class="sec" data-theme="light" data-cata-say={listado.catalina}>
+  <section class="sec" data-theme="light" data-cata-say={listado.asistente}>
     <div class="container">
       {destacado && (
         <a class="post post--feature" href={destacado.href} data-reveal>

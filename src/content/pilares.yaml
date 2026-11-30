@@ -22,12 +22,12 @@
     tarjeta: { icono: video, titulo: Conectando con tu médico, detalle: Tiempo de espera · 00:45 }
   servicios:
     alt: Médico atendiendo desde su celular
-    catalina: "Medicina general 24/7: tu equipo se atiende en minutos, sin salir de su lugar."
+    asistente: "Medicina general 24/7: tu equipo se atiende en minutos, sin salir de su lugar."
     lead: Un médico a un toque, a cualquier hora. Atención inmediata, salud mental y seguimiento continuo para que nadie postergue su salud.
     features:
       - { titulo: Medicina general 24/7, texto: "Videoconsulta en minutos, todos los días del año." }
       - { titulo: Salud mental, texto: "Psicólogos, programas preventivos y apoyo CEAL-SM." }
-      - { titulo: Pacientes crónicos, texto: "Controles, recordatorios y seguimiento con Noelia." }
+      - { titulo: Pacientes crónicos, texto: "Controles, recordatorios y seguimiento con Cora." }
       - { titulo: Exámenes y chequeos, texto: "Órdenes médicas y lectura simple con Clara." }
     tarjeta: { icono: video, titulo: Médico disponible, detalle: Espera promedio · menos de 5 min, posicion: at-tr }
     pasos:
@@ -35,7 +35,7 @@
       titulo: De la primera consulta al impacto en tu organización.
       items:
         - { titulo: Ingreso, texto: "El colaborador entra a la app con sus datos, sin trámites." }
-        - { titulo: Agendamiento, texto: "Atención inmediata o con hora, por app o por WhatsApp con Lia." }
+        - { titulo: Agendamiento, texto: "Atención inmediata o con hora, por app o por WhatsApp con Lía." }
         - { titulo: Videollamada, texto: "Consulta con un profesional inscrito en la Superintendencia." }
         - { titulo: Informe médico, texto: "Diagnóstico, receta y licencia electrónica cuando corresponde." }
         - { titulo: Impacto, texto: "RR.HH. ve métricas agregadas de uso y bienestar." }
@@ -58,7 +58,7 @@
     tarjeta: { icono: scan-line, titulo: Caso LM-20481, detalle: En seguimiento · Informe listo }
   servicios:
     alt: Profesional revisando información clínica
-    catalina: Teo, mi hermano, es experto en teleperitaje. Ordena cada caso con precisión.
+    asistente: Teo, mi hermano, es experto en teleperitaje. Ordena cada caso con precisión.
     lead: Teleperitaje y herramientas digitales para organizaciones y prestadores que necesitan precisión, trazabilidad y velocidad.
     features:
       - { titulo: Teleperitaje médico, texto: "Evaluaciones a distancia con informes completos." }
@@ -84,7 +84,7 @@
     tarjeta: { icono: calendar-check, titulo: Control veterinario, detalle: Vie 15 abr · 10:00 · Tobby }
   servicios:
     alt: Perro sonriente
-    catalina: ¡Las mascotas también son familia! Este beneficio encanta a los equipos.
+    asistente: ¡Las mascotas también son familia! Este beneficio encanta a los equipos.
     lead: Porque las mascotas también son familia. Con los servicios y programas de Mundo Mascotas, tu equipo cuida a quienes lo esperan en casa.
     features:
       - { titulo: Orientación veterinaria, texto: "Consultas remotas para resolver dudas a tiempo." }
@@ -110,7 +110,7 @@
     tarjeta: { icono: pill, titulo: Tu receta está lista, detalle: Despacho hoy · 18:00 a 20:00 }
   servicios:
     alt: Medicamentos
-    catalina: De la receta a la puerta de la casa, sin vueltas.
+    asistente: De la receta a la puerta de la casa, sin vueltas.
     lead: Acceso a medicamentos, beneficios y otras soluciones que completan el cuidado de tu equipo.
     features:
       - { titulo: Descuentos en farmacias, texto: "Precios preferentes en farmacias en convenio." }

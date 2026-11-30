@@ -10,7 +10,7 @@ const p = await pagina('agentes-ia');
 const agentes = await getAgentes();
 const { hero, familia, funciones, smartcheck: sc } = p;
 
-// Fila del hero: la líder (Catalina) queda al centro de la familia
+// Fila del hero: la líder (Sol) queda al centro de la familia
 const resto = agentes.filter((a) => !a.data.lider);
 const lider = agentes.find((a) => a.data.lider);
 const mitad = Math.ceil(resto.length / 2);
@@ -39,8 +39,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- Catalina y la familia -->
-  <section class="sec" id="familia" data-theme="light" data-cata-say={familia.catalina}>
+  <!-- Sol y la familia -->
+  <section class="sec" id="familia" data-theme="light" data-cata-say={familia.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{familia.eyebrow}</p>
@@ -59,15 +59,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <div class="ag-detail theme-dark" role="tabpanel" id={`ag-${id}`} aria-labelledby={`tab-${id}`} hidden={i !== 0}>
             <div class="ag-detail__stage">
               <img class="ag-detail__img" src={`/assets/agentes/${id}.svg`} width="256" height="256" alt={`${a.nombre}, agente IA de Medismart`} />
-              <div class="ag-detail__chips" data-anim>{a.canales.map((c) => <span class="chip">{c}</span>)}</div>
+              <div class="ag-detail__chips" data-anim>
+                {a.rasgos.map((r) => <span class="chip">{r}</span>)}
+                <span class="chip chip--violet">{a.publico}</span>
+              </div>
             </div>
             <div class="ag-detail__body">
-              <p class="ag-detail__role" data-anim>{pad(i + 1)} · {a.rol}</p>
-              <h3 class="ag-detail__name" data-anim>{a.nombre}</h3>
+              <p class="ag-detail__role" data-anim>{pad(i + 1)} · {a.plataforma}</p>
+              <h3 class="ag-detail__name" data-anim>{a.nombre} <span class="ia-tag" title="Asistente de inteligencia artificial">IA</span></h3>
               <p class="ag-detail__persona" data-anim>{a.persona}</p>
-              <p class="bubble bubble--brand" data-anim>“{a.cita}”</p>
-              <p class="t-body" data-anim>{a.descripcion}</p>
-              <ul class="checks" data-anim>{a.funciones.map((f) => <li><Icono n="check" />{f}</li>)}</ul>
+              <div class="ag-detail__quotes" data-anim>
+                {a.frases.map((f) => <p class="bubble bubble--brand">“{f}”</p>)}
+              </div>
+              <dl class="ag-facts" data-anim>
+                <div><dt><Icono n="crosshair" />Qué hago</dt><dd>{a.queHace}</dd></div>
+                <div><dt><Icono n={a.donde.titulo === 'Seguimiento' ? 'chart-line' : 'map-pin'} />{a.donde.titulo}</dt><dd>{a.donde.texto}</dd></div>
+                <div><dt><Icono n="shield-check" />Confianza y límites</dt><dd>{a.limites}</dd></div>
+              </dl>
+              <p class="ag-detail__origen" data-anim><b>Por qué {a.nombre} · {a.forma}.</b> {a.origenNombre}</p>
             </div>
           </div>
         ))}
@@ -76,7 +85,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- Conoce sus funciones -->
-  <section class="sec" data-theme="light" data-cata-say={funciones.catalina}>
+  <section class="sec" data-theme="light" data-cata-say={funciones.asistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{funciones.eyebrow}</p>
@@ -95,7 +104,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- SmartCheck + IA responsable -->
-  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={sc.catalina}>
+  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={sc.asistente}>
     <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
     <div class="container" style="position: relative; z-index: 2">
       <div class="split">
