@@ -1,0 +1,45 @@
+# Configuración de Netlify (tiene prioridad sobre lo que esté en el panel)
+
+[build]
+  command = "npm run build"   # valida contenidos, genera sprites del equipo y compila Astro
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"         # Astro 7 necesita Node 22.23 o superior
+
+# Direcciones antiguas del sitio con Vite (.html) → URLs limpias de Astro
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sobre-nosotros.html"
+  to = "/sobre-nosotros"
+  status = 301
+
+[[redirects]]
+  from = "/servicios.html"
+  to = "/servicios"
+  status = 301
+
+[[redirects]]
+  from = "/agentes-ia.html"
+  to = "/agentes-ia"
+  status = 301
+
+[[redirects]]
+  from = "/wikidoc.html"
+  to = "/wikidoc"
+  status = 301
+
+[[redirects]]
+  from = "/contacto.html"
+  to = "/contacto"
+  status = 301
+
+# Archivos con hash en el nombre: se pueden guardar en caché para siempre
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
