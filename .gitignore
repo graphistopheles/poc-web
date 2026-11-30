@@ -3,3 +3,12 @@ dist/
 *.wav
 .DS_Store
 *.log
+
+Diagrama Contenidos Sitio Web.png
+agentes/
+assets-externos/
+
+# Generados por scripts/equipo.mjs
+public/equipo/
+src/generated/
+.astro/

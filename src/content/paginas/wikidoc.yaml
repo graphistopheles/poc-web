@@ -1,0 +1,29 @@
+# WikiDoc (/wikidoc). Los artículos están en src/content/articulos.yaml
+seo:
+  titulo: WikiDoc · Medismart
+  descripcion: Artículos y contenidos de salud, bienestar e innovación revisados por el equipo médico de Medismart.
+
+hero:
+  catalina: WikiDoc es nuestra biblioteca de salud. Todo revisado por el equipo médico.
+  chip: WikiDoc
+  titulo: Salud, bienestar e innovación, <span class="grad-text">explicados simple.</span>
+  lead: Artículos escritos y revisados por nuestro equipo médico para personas, líderes y equipos de RR.HH.
+  buscador: "Busca un tema: estrés, licencias, prevención…"
+
+listado:
+  catalina: ¿Buscas algo en particular? Prueba los filtros o pregúntame.
+  leer: Leer artículo
+  vacio: No encontramos artículos con ese término. Prueba con otra palabra o pregúntale a Catalina.
+  categorias:
+    - { id: salud, nombre: Salud }
+    - { id: bienestar, nombre: Bienestar }
+    - { id: innovacion, nombre: Innovación }
+    - { id: empresas, nombre: Empresas }
+
+newsletter:
+  eyebrow: Newsletter
+  titulo: Salud laboral en tu correo, una vez al mes.
+  texto: Tendencias, datos y guías prácticas para líderes de personas. Sin spam.
+  placeholder: nombre@tuempresa.com
+  boton: Suscribirme
+  gracias: ¡Listo, te suscribiste!

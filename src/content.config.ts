@@ -1,0 +1,122 @@
+/* =========================================================================
+   COLECCIONES DE CONTENIDO
+   Todo el texto editable del sitio vive en src/content/*.yaml.
+   Aquí se declara cada archivo y se valida su forma: si falta un campo
+   obligatorio, `npm run dev` / `npm run build` avisa con el archivo y la línea.
+   ========================================================================= */
+import { defineCollection } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { parse } from 'yaml';
+
+/** Carga una lista YAML conservando el orden del archivo (campo _orden) */
+const lista = (ruta: string) =>
+  file(ruta, { parser: (texto) => (parse(texto) as Record<string, unknown>[]).map((x, i) => ({ ...x, _orden: i })) });
+const orden = { _orden: z.number() };
+
+/** Bloques de texto libres (títulos, leads, listas pequeñas) */
+const bloques = z.record(z.string(), z.any());
+
+const sitio = defineCollection({
+  loader: file('src/content/sitio.yaml'),
+  schema: bloques,
+});
+
+const listas = defineCollection({
+  loader: file('src/content/listas.yaml'),
+  schema: z.object({ items: z.array(z.record(z.string(), z.any())) }),
+});
+
+const paginas = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/paginas' }),
+  schema: z
+    .object({ seo: z.object({ titulo: z.string(), descripcion: z.string() }) })
+    .catchall(z.any()),
+});
+
+const tarjetaUi = z.object({
+  icono: z.string().optional(),
+  imagen: z.string().optional(),
+  titulo: z.string(),
+  detalle: z.string(),
+  posicion: z.enum(['at-tr', 'at-bl']).optional(),
+});
+
+const pilares = defineCollection({
+  loader: lista('src/content/pilares.yaml'),
+  schema: z.object({
+    ...orden,
+    numero: z.string(),
+    icono: z.string(),
+    titulo: z.string(),
+    nombreCorto: z.string(),
+    resumen: z.string(),
+    foto: z.string(),
+    home: z.object({ alt: z.string(), lista: z.array(z.string()), enlace: z.string(), tarjeta: tarjetaUi }),
+    servicios: z.object({
+      alt: z.string(),
+      catalina: z.string(),
+      lead: z.string(),
+      features: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+      tarjeta: tarjetaUi,
+      pasos: z
+        .object({
+          eyebrow: z.string(),
+          titulo: z.string(),
+          items: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+        })
+        .optional(),
+    }),
+  }),
+});
+
+const agentes = defineCollection({
+  loader: lista('src/content/agentes.yaml'),
+  schema: z.object({
+    ...orden,
+    nombre: z.string(),
+    rol: z.string(),
+    persona: z.string(),
+    cita: z.string(),
+    descripcion: z.string(),
+    canales: z.array(z.string()),
+    funciones: z.array(z.string()),
+    lider: z.boolean().default(false),
+  }),
+});
+
+const articulos = defineCollection({
+  loader: lista('src/content/articulos.yaml'),
+  schema: z.object({
+    ...orden,
+    destacado: z.boolean().default(false),
+    categoria: z.string(),
+    lectura: z.string(),
+    titulo: z.string(),
+    resumen: z.string(),
+    foto: z.string(),
+    href: z.string().default('#'),
+  }),
+});
+
+const areas = defineCollection({
+  loader: lista('src/content/equipo/areas.yaml'),
+  schema: z.object({ ...orden, nombre: z.string() }),
+});
+
+const personas = defineCollection({
+  loader: lista('src/content/equipo/personas.yaml'),
+  schema: z.object({
+    ...orden,
+    nombre: z.string().min(1),
+    cargo: z.string().default(''),
+    area: z.string().default('equipo'),
+    frase: z.string().max(160, 'La frase debe tener como máximo 160 caracteres').default(''),
+    orden: z.number().default(999),
+    visible: z.boolean().default(true),
+    consentimiento: z.boolean().default(false),
+    fecha_consentimiento: z.string().optional(),
+  }),
+});
+
+export const collections = { sitio, listas, paginas, pilares, agentes, articulos, areas, personas };

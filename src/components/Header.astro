@@ -1,0 +1,88 @@
+---
+/* Header con menú desplegable, selector de país y menú móvil.
+   Contenido: src/content/sitio.yaml → navegacion */
+import Icono from './Icono.astro';
+import BanderaChile from './BanderaChile.astro';
+import { sitio } from '../lib/contenido';
+
+const nav = await sitio('navegacion');
+const general = await sitio('general');
+const actual = nav.paises.find((p: any) => p.actual) ?? nav.paises[0];
+const sobre = nav.grupos.find((g: any) => g.id === 'sobre-nosotros');
+---
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="hd" data-hd>
+  <div class="hd__bar container">
+    <a class="hd__brand" href="/" aria-label={`${general.nombreSitio}, inicio`}>
+      <img class="hd__logo hd__logo--inv" src="/assets/brand/logo-b.svg" width="161" height="32" alt={general.marca} />
+      <img class="hd__logo hd__logo--pos" src="/assets/brand/logo.svg" width="161" height="32" alt="" aria-hidden="true" />
+    </a>
+
+    <nav class="hd__nav" aria-label="Principal">
+      <ul class="hd__menu">
+        {nav.grupos.map((g: any) => (
+          <li class="hd__item" data-drop>
+            <button class="hd__link" type="button" aria-expanded="false" aria-controls={`drop-${g.id}`} data-nav={g.id}>
+              {g.titulo} <Icono n="chevron-down" class="hd__chev" />
+            </button>
+            <div class:list={['hd__drop', { 'hd__drop--wide': g.ancho }]} id={`drop-${g.id}`}>
+              <ul class={g.ancho ? 'hd__drop-grid' : 'hd__drop-list'}>
+                {g.items.map((it: any) => (
+                  <li>
+                    <a href={it.href} class:list={{ 'hd__drop-feat': it.destacado }}>
+                      {it.imagen ? <img src={it.imagen} width="40" height="40" alt="" /> : <Icono n={it.icono} />}
+                      <span><b>{it.titulo}</b><small>{it.detalle}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        {nav.enlaces.map((l: any) => (
+          <li class="hd__item"><a class="hd__link" href={l.href} data-nav={l.id}>{l.titulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hd__actions">
+      <div class="hd__country" data-drop>
+        <button class="hd__country-btn" type="button" aria-expanded="false" aria-controls="drop-pais" aria-label={`País: ${actual.titulo}`}>
+          <BanderaChile /><span>{actual.titulo}</span><Icono n="chevron-down" class="hd__chev" />
+        </button>
+        <div class="hd__drop hd__drop--right" id="drop-pais">
+          <ul class="hd__drop-list hd__drop-list--sm">
+            {nav.paises.map((p: any) => (
+              <li>
+                <a href={p.href} aria-current={p.actual ? 'true' : undefined} target={p.externo ? '_blank' : undefined} rel={p.externo ? 'noopener' : undefined}>
+                  {p.bandera === 'cl' ? <BanderaChile /> : <Icono n={p.icono ?? 'globe'} />}
+                  <span><b>{p.titulo}</b><small>{p.detalle}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm hd__cta" href={general.urlDemo}>{general.textoDemo}</a>
+      <button class="hd__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Menú móvil -->
+<div class="mnav" id="mnav" hidden>
+  <nav class="mnav__inner container" aria-label="Menú móvil">
+    {sobre && (
+      <Fragment>
+        <p class="eyebrow eyebrow--plain">{sobre.titulo}</p>
+        <ul class="mnav__list mnav__list--sub">
+          {sobre.items.map((it: any) => <li><a href={it.href}>{it.titulo}</a></li>)}
+        </ul>
+      </Fragment>
+    )}
+    <ul class="mnav__list">
+      {nav.movil.map((l: any) => <li><a href={l.href}>{l.titulo}</a></li>)}
+    </ul>
+    <a class="btn btn--light btn--lg btn--block" href={general.urlDemo}>{general.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
+  </nav>
+</div>

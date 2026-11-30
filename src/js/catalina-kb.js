@@ -21,7 +21,7 @@ const KB = [
         <li><b>Soluciones especializadas:</b> teleperitaje y monitoreo de licencias médicas.</li>
         <li><b>Bienestar animal:</b> programas de Mundo Mascotas.</li>
         <li><b>Farmacias y complementarios:</b> descuentos, recetas y despacho.</li></ul>
-        <p>Todo en una sola app para tus colaboradores y un dashboard para RR.HH. ${L('/servicios.html', 'Ver soluciones')}</p>`,
+        <p>Todo en una sola app para tus colaboradores y un dashboard para RR.HH. ${L('/servicios', 'Ver soluciones')}</p>`,
     chips: ['¿Cuál pilar le sirve más a mi empresa?', '¿Cuánto tarda la implementación?', 'Quiero agendar una demo'],
   },
   {
@@ -30,7 +30,7 @@ const KB = [
         <ul><li>¿Mucho ausentismo o licencias? Empieza por <b>Telemedicina</b> y <b>Soluciones especializadas</b>.</li>
         <li>¿Equipos con alta carga emocional? Suma <b>salud mental</b> con Alma.</li>
         <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> y <b>Farmacias</b> encantan.</li></ul>
-        <p>En una demo armamos la combinación exacta para tu dotación. ${L('/contacto.html#demo', 'Agendar demo')}</p>`,
+        <p>En una demo armamos la combinación exacta para tu dotación. ${L('/contacto#demo', 'Agendar demo')}</p>`,
     chips: ['¿Cuánto cuesta?', 'Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
   },
   {
@@ -54,7 +54,7 @@ const KB = [
         <li>Profesionales inscritos en el <b>RNPI</b> de la Superintendencia de Salud.</li>
         <li>Disponibilidad de plataforma de <b>99,9%</b>.</li>
         <li>La empresa nunca ve información clínica individual.</li></ul>
-        <p>${L('/sobre-nosotros.html#ciberseguridad', 'Ver ciberseguridad')}</p>`,
+        <p>${L('/sobre-nosotros#ciberseguridad', 'Ver ciberseguridad')}</p>`,
     chips: ['¿Se integra con nuestros sistemas?', 'Quiero agendar una demo'],
   },
   {
@@ -64,7 +64,7 @@ const KB = [
         <li><b>Alma</b> · salud mental</li><li><b>Noelia</b> · pacientes crónicos</li>
         <li><b>Dalia</b> · cargas y enrolamiento</li><li><b>Lia</b> · citas por WhatsApp</li>
         <li><b>Clara</b> · lectura de exámenes</li></ul>
-        <p>Y yo, Catalina, junto todo en un solo lugar. ${L('/agentes-ia.html', 'Conócenos')}</p>`,
+        <p>Y yo, Catalina, junto todo en un solo lugar. ${L('/agentes-ia', 'Conócenos')}</p>`,
     chips: ['¿Qué es SmartCheck?', '¿Cómo protegen los datos?'],
   },
   {
@@ -74,12 +74,12 @@ const KB = [
   },
   {
     k: ['precio', 'costo', 'cuesta', 'valor', 'cotizar', 'cotizacion', 'plan', 'planes', 'tarifa'],
-    a: `<p>El valor depende del tamaño de tu equipo y de los pilares que elijas, por eso armamos cada propuesta a medida. En una demo de 30 minutos te mostramos la plataforma y preparamos tu cotización. ${L('/contacto.html#demo', 'Agendar demo')}</p>`,
+    a: `<p>El valor depende del tamaño de tu equipo y de los pilares que elijas, por eso armamos cada propuesta a medida. En una demo de 30 minutos te mostramos la plataforma y preparamos tu cotización. ${L('/contacto#demo', 'Agendar demo')}</p>`,
     chips: ['Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
   },
   {
     k: ['demo', 'agendar', 'reunion', 'agenda', 'llamada', 'presentacion', 'conocer la plataforma'],
-    a: `<p>¡Me encanta la idea! La demo dura <b>30 minutos</b>, es 100% online y verás la plataforma funcionando, el dashboard de RR.HH. y métricas de tu industria.</p><p>${L('/contacto.html#demo', 'Agendar mi demo ahora')} · te llega la confirmación al calendario al instante.</p>`,
+    a: `<p>¡Me encanta la idea! La demo dura <b>30 minutos</b>, es 100% online y verás la plataforma funcionando, el dashboard de RR.HH. y métricas de tu industria.</p><p>${L('/contacto#demo', 'Agendar mi demo ahora')} · te llega la confirmación al calendario al instante.</p>`,
     chips: ['¿Cuánto cuesta?', '¿Qué incluye Medismart Empresas?'],
   },
   {
@@ -104,7 +104,7 @@ const KB = [
   },
   {
     k: ['ausentismo', 'licencia', 'licencias', 'ahorro', 'roi', 'calcular', 'calculadora', 'productividad'],
-    a: `<p>Atender a tiempo reduce días perdidos. Prueba nuestra ${L('/sobre-nosotros.html#impacto', 'calculadora de ausentismo')} para estimar el ahorro de tu empresa. Y con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad.</p>`,
+    a: `<p>Atender a tiempo reduce días perdidos. Prueba nuestra ${L('/sobre-nosotros#impacto', 'calculadora de ausentismo')} para estimar el ahorro de tu empresa. Y con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad.</p>`,
     chips: ['¿Cuánto cuesta?', 'Quiero agendar una demo'],
   },
   {
@@ -124,7 +124,7 @@ const KB = [
   },
   {
     k: ['wikidoc', 'articulo', 'articulos', 'blog', 'contenido', 'leer'],
-    a: `<p>En ${L('/wikidoc.html', 'WikiDoc')} publicamos artículos sobre salud, bienestar laboral e innovación, escritos y revisados por nuestro equipo médico.</p>`,
+    a: `<p>En ${L('/wikidoc', 'WikiDoc')} publicamos artículos sobre salud, bienestar laboral e innovación, escritos y revisados por nuestro equipo médico.</p>`,
   },
   {
     k: ['emergencia', 'urgencia', 'grave', 'infarto', 'accidente', 'samu', 'riesgo vital'],
@@ -138,7 +138,7 @@ const KB = [
 ];
 
 const FALLBACK = {
-  html: `<p>Buena pregunta. Aún estoy aprendiendo sobre eso, pero nuestro equipo te puede responder en detalle. ¿Te parece si lo vemos en una ${L('/contacto.html#demo', 'demo de 30 minutos')}?</p><p>También puedo contarte sobre servicios, implementación, seguridad o agentes IA.</p>`,
+  html: `<p>Buena pregunta. Aún estoy aprendiendo sobre eso, pero nuestro equipo te puede responder en detalle. ¿Te parece si lo vemos en una ${L('/contacto#demo', 'demo de 30 minutos')}?</p><p>También puedo contarte sobre servicios, implementación, seguridad o agentes IA.</p>`,
   chips: ['¿Qué incluye Medismart Empresas?', '¿Cuánto tarda la implementación?', '¿Cómo protegen los datos?'],
 };
 

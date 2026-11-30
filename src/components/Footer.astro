@@ -1,0 +1,69 @@
+---
+/* Footer global. Contenido: src/content/sitio.yaml → footer y general.contacto */
+import Icono from './Icono.astro';
+import { sitio } from '../lib/contenido';
+
+const f = await sitio('footer');
+const g = await sitio('general');
+const c = g.contacto;
+const redes: Record<string, string> = {
+  linkedin: '<path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.03c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4V9.75Z"/>',
+  instagram: '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+  youtube: '<path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2C1 8.9 1 12 1 12s0 3.1.5 4.8a2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2c.5-1.7.5-4.8.5-4.8s0-3.1-.5-4.8ZM9.8 15.1V8.9l5.7 3.1-5.7 3.1Z"/>',
+};
+---
+<footer class="ft theme-dark theme-ink" data-theme="dark">
+  <div class="container">
+    <div class="ft__top">
+      <div class="ft__id">
+        <a href="/" class="ft__brand" aria-label={`${g.marca}, inicio`}><img src="/assets/brand/logo-b.svg" width="161" height="32" alt={g.marca} /></a>
+        <p class="t-sm">{f.descripcion}</p>
+        <a class="btn btn--light btn--sm" href={g.urlDemo}>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
+      </div>
+
+      <div class="ft__col">
+        <h2 class="ft__h"><Icono n="link" />Enlaces clave</h2>
+        <ul>{f.enlaces.map((l: any) => <li><a href={l.href}>{l.titulo}</a></li>)}</ul>
+      </div>
+
+      <div class="ft__col">
+        <h2 class="ft__h"><Icono n="file-text" />Información legal</h2>
+        <ul>{f.legal.map((l: any) => <li><a href={l.href}>{l.titulo}</a></li>)}</ul>
+      </div>
+
+      <div class="ft__col">
+        <h2 class="ft__h"><Icono n="headset" />Canales de atención</h2>
+        <ul>
+          <li><a href={`mailto:${c.correo}`}>{c.correo}</a></li>
+          <li><a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">WhatsApp {c.whatsappVisible}</a></li>
+          <li><a href={`tel:${c.telefono}`}>Línea corporativa</a></li>
+          <li class="ft__muted">{c.horarioCorto}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft__trust">
+      <div class="ft__certs">
+        <h2 class="ft__h"><Icono n="shield-check" />Seguridad y certificaciones</h2>
+        <ul class="ft__badges">
+          {f.certificaciones.map((x: string) => <li>{x}</li>)}
+          <li><span class="ft__up"></span>{f.uptime}</li>
+        </ul>
+      </div>
+      <div class="ft__social">
+        <h2 class="ft__h"><Icono n="share-2" />Redes sociales</h2>
+        <ul class="ft__soc">
+          {f.redes.map((r: any) => (
+            <li><a href={r.href} target="_blank" rel="noopener" aria-label={r.titulo}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={redes[r.red] ?? ''} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft__legal">
+      <p set:html={f.aviso} />
+      <p>{f.copyright}</p>
+    </div>
+  </div>
+  <div class="ft__mark" aria-hidden="true"><img src="/assets/brand/iso-b.svg" width="108" height="96" alt="" /></div>
+</footer>

@@ -1,0 +1,9 @@
+---
+/* Migas de pan: Inicio / … / página actual */
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<nav class="crumbs" aria-label="Ruta" data-hero-in>
+  <a href="/">Inicio</a>
+  {items.map((t) => <Fragment><span aria-hidden="true">/</span><span>{t}</span></Fragment>)}
+</nav>

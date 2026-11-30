@@ -1,0 +1,16 @@
+# =========================================================================
+# ÁREAS DEL EQUIPO
+# El orden de esta lista es el orden de la grilla en /nuestro-equipo.
+# `id` es la clave que se usa en personas.yaml (campo `area`).
+# Las áreas sin personas no se muestran.
+# =========================================================================
+
+- { id: medicos, nombre: Médicos }
+- { id: ti, nombre: Tecnología }
+- { id: operaciones, nombre: Operaciones }
+- { id: comercial, nombre: Comercial }
+- { id: finanzas, nombre: Finanzas }
+- { id: marketing, nombre: Marketing }
+- { id: diseno, nombre: Diseño }
+- { id: rrhh, nombre: Personas }
+- { id: equipo, nombre: Equipo Medismart }   # área por defecto mientras se asignan

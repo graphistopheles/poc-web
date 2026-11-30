@@ -1,0 +1,122 @@
+---
+/* Servicios › Agentes IA · src/content/paginas/agentes-ia.yaml + agentes.yaml */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import BandaDemo from '../components/BandaDemo.astro';
+import { pagina, agentes as getAgentes } from '../lib/contenido';
+
+const p = await pagina('agentes-ia');
+const agentes = await getAgentes();
+const { hero, familia, funciones, smartcheck: sc } = p;
+
+// Fila del hero: la líder (Catalina) queda al centro de la familia
+const resto = agentes.filter((a) => !a.data.lider);
+const lider = agentes.find((a) => a.data.lider);
+const mitad = Math.ceil(resto.length / 2);
+const fila = [...resto.slice(0, mitad), ...(lider ? [lider] : []), ...resto.slice(mitad)];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base seo={p.seo} pagina="servicios">
+  <section class="phero phero--center theme-dark grain" data-theme="dark">
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <Migas items={hero.migas} />
+        <h1 class="t-display" data-split set:html={hero.titulo} />
+        <p class="t-lead" data-hero-in>{hero.lead}</p>
+      </div>
+    </div>
+    <div class="container">
+      <ul class="lineup" data-lineup aria-label="Familia de agentes IA">
+        {fila.map(({ id, data: a }) => a.lider ? (
+          <li class="lineup__item lineup__item--lead"><div class="hero-perch-fill" data-cata-perch="hero" style="position:absolute;inset:0" aria-hidden="true"></div><span class="sr-only">{a.nombre}</span></li>
+        ) : (
+          <li class="lineup__item"><img src={`/assets/agentes/${id}.svg`} width="112" height="112" alt={a.nombre} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Catalina y la familia -->
+  <section class="sec" id="familia" data-theme="light" data-cata-say={familia.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{familia.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={familia.titulo} />
+        <p class="t-lead" data-reveal>{familia.lead}</p>
+      </div>
+      <div class="agents" data-agents>
+        <div class="agents__tabs" role="tablist" aria-label="Agentes IA" aria-orientation="vertical">
+          {agentes.map(({ id, data: a }, i) => (
+            <button class="agents__tab" role="tab" id={`tab-${id}`} aria-controls={`ag-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <img src={`/assets/agentes/${id}.svg`} width="56" height="56" alt="" /><span><b>{a.nombre}</b><small>{a.rol}</small></span>
+            </button>
+          ))}
+        </div>
+        {agentes.map(({ id, data: a }, i) => (
+          <div class="ag-detail theme-dark" role="tabpanel" id={`ag-${id}`} aria-labelledby={`tab-${id}`} hidden={i !== 0}>
+            <div class="ag-detail__stage">
+              <img class="ag-detail__img" src={`/assets/agentes/${id}.svg`} width="256" height="256" alt={`${a.nombre}, agente IA de Medismart`} />
+              <div class="ag-detail__chips" data-anim>{a.canales.map((c) => <span class="chip">{c}</span>)}</div>
+            </div>
+            <div class="ag-detail__body">
+              <p class="ag-detail__role" data-anim>{pad(i + 1)} · {a.rol}</p>
+              <h3 class="ag-detail__name" data-anim>{a.nombre}</h3>
+              <p class="ag-detail__persona" data-anim>{a.persona}</p>
+              <p class="bubble bubble--brand" data-anim>“{a.cita}”</p>
+              <p class="t-body" data-anim>{a.descripcion}</p>
+              <ul class="checks" data-anim>{a.funciones.map((f) => <li><Icono n="check" />{f}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Conoce sus funciones -->
+  <section class="sec" data-theme="light" data-cata-say={funciones.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{funciones.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={funciones.titulo} />
+        <p class="t-lead" data-reveal>{funciones.lead}</p>
+      </div>
+      <div class="bento" data-reveal-stagger>
+        {funciones.bento.map((b: any) => (
+          <article class:list={['fcard', { 'fcard--lavender': b.lavanda, 'is-wide': b.ancho, 'is-narrow': !b.ancho }]}>
+            <div class="stack-2"><span class="ico"><Icono n={b.icono} /></span><h3>{b.titulo}</h3><p>{b.texto}</p></div>
+            <div class="ui-card"><span class="ui-card__ico"><img src={`/assets/agentes/${b.agente}.svg`} width="40" height="40" alt="" /></span><span><span class="ui-card__t">{b.tarjeta}</span><span class="ui-card__m">{b.detalle}</span></span></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SmartCheck + IA responsable -->
+  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={sc.catalina}>
+    <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+    <div class="container" style="position: relative; z-index: 2">
+      <div class="split">
+        <div class="split__copy">
+          <span class="chip chip--violet" data-reveal><Icono n="gauge" />SmartCheck</span>
+          <h2 class="t-h1" data-split set:html={sc.titulo} />
+          <p class="t-lead" data-reveal>{sc.lead}</p>
+          <ul class="checks" data-reveal-stagger>
+            {sc.checks.map((c: string) => <li><Icono n="check" />{c}</li>)}
+          </ul>
+        </div>
+        <div class="sec-art" data-reveal><img src={sc.ilustracion} width="560" height="560" alt={sc.ilustracionAlt} loading="lazy" /></div>
+      </div>
+
+      <ul class="cards cards--3" style="margin-top: var(--s-12)" data-reveal-stagger>
+        {sc.principios.map((x: any) => (
+          <li class="fcard"><span class="ico ico--soft"><Icono n={x.icono} /></span><h3>{x.titulo}</h3><p>{x.texto}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BandaDemo />
+</Base>

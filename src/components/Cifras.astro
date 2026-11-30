@@ -1,0 +1,18 @@
+---
+/* Grilla de cifras. Valores en src/content/listas.yaml → cifras */
+import { cifras } from '../lib/contenido';
+interface Props { ids: string[]; corta?: boolean; style?: string }
+const { ids, corta = false, style } = Astro.props;
+const items = await cifras(ids);
+---
+<ul class="figures__grid" style={style} data-reveal-stagger>
+  {items.map((c: any) => (
+    <li class="figures__item">
+      <span class="figures__n">
+        {c.valor ? <b data-countup={c.valor}>0</b> : <b>{c.texto}</b>}
+        {c.sufijo && <em>{c.sufijo}</em>}
+      </span>
+      <span class="figures__l">{corta && c.etiquetaCorta ? c.etiquetaCorta : c.etiqueta}</span>
+    </li>
+  ))}
+</ul>

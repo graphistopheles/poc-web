@@ -6,22 +6,52 @@ Sitio multipágina construido sobre el **Diagrama de Contenidos** (`Diagrama Con
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # genera /dist estático (6 páginas)
+npm run dev      # valida contenidos y genera los sprites del equipo antes de arrancar
+npm run build    # genera /dist estático (7 páginas)
+npm run equipo -- --force   # regenera a mano los sprites del equipo
 ```
+
+Sitio construido con **Astro 7** (salida estática, URLs limpias: `/servicios`, `/nuestro-equipo`…). `/quienes-somos` redirige a `/sobre-nosotros`.
+
+## Dónde se editan los contenidos
+
+Todo el texto del sitio vive en `src/content/` (YAML). Para cambiar un título, una cifra o una persona del equipo no hace falta tocar HTML. `npm run dev` y `npm run build` validan los archivos y avisan con el archivo y la línea si algo está mal.
+
+| Archivo | Qué contiene |
+|---|---|
+| `sitio.yaml` | Contacto (correo, WhatsApp, horario), menú, footer, banda "Agenda una demo", panel de Catalina |
+| `paginas/<página>.yaml` | SEO, hero y textos de cada sección de esa página |
+| `pilares.yaml` | Los 4 pilares (Home y /servicios) |
+| `agentes.yaml` | Familia de agentes IA (Home y /agentes-ia) |
+| `listas.yaml` | Cifras, logos de clientes, casos de éxito, noticias y FAQ |
+| `articulos.yaml` | Artículos de WikiDoc |
+| `equipo/personas.yaml` | Una ficha por persona del mosaico (nombre, cargo, área, frase, consentimiento) |
+| `equipo/areas.yaml` | Áreas del equipo y su orden en la grilla |
+
+Reglas de YAML: si un texto lleva `:` o va dentro de `{ … }` y lleva coma, ponlo entre comillas. Los títulos aceptan `<span class="grad-text">…</span>` para el degradado de marca. El orden de las listas es el orden en el sitio.
+
+## Nuestro equipo (mosaico)
+
+`/nuestro-equipo` implementa el artefacto *Mosaico Equipo Medismart*: escena de scroll (320 vh) en la que los retratos flotan, forman el isotipo, aparece el isotipo nítido y luego se ordenan en una grilla por área. Cada retrato gira entre sus tomas y al hacer clic abre una ficha (se cierra con Cerrar, Esc o clic fuera). Incluye una lista accesible para teclado y lector de pantalla, respeta `prefers-reduced-motion` y se pausa fuera de pantalla.
+
+- Fotos: `public/assets/team/front|side-a|side-b/<id>.webp` (`side-a` mira a la izquierda, `side-b` a la derecha). El `<id>` debe coincidir con `personas.yaml`.
+- `scripts/equipo.mjs` recorta el busto en 4:5 y genera `public/equipo/sprite-<pose>.webp` y `public/equipo/medio/<id>.webp` (ignorados por git, se regeneran solos).
+- Si falta la foto de frente se usan los perfiles. Con `exigirConsentimiento: true` en `paginas/nuestro-equipo.yaml` solo se publican (y solo entran a los sprites) las personas con `consentimiento: true`. El consentimiento nunca se publica.
+- La sección "Nuestro equipo" de `/sobre-nosotros` se mantiene y enlaza al mosaico.
 
 ## Arquitectura de información
 
 | Página | Archivo | Secciones (según diagrama) |
 |---|---|---|
-| Home | `index.html` | 1 Bienvenida + Catalina · 2 Organizaciones que confían · 3 Cifras · 4 Ecosistema (4 pilares) · 5 Innovación y tecnología (agentes IA + SmartCheck) · 6 Las personas detrás · 7 CTA "Agenda una demo" |
-| Sobre nosotros | `sobre-nosotros.html` | ¿Quiénes somos? · Nuestro equipo · Nuestro impacto (cifras + calculadora de ausentismo) · Casos de éxito · Ciberseguridad · Actualidad |
-| Servicios › Soluciones de salud | `servicios.html` | Telemedicina y prevención · Soluciones especializadas · Salud y bienestar animal · Farmacias y complementarios · FAQ |
-| Servicios › Agentes IA | `agentes-ia.html` | Catalina y la familia (selector de agentes) · Conoce sus funciones · SmartCheck · IA responsable |
-| WikiDoc | `wikidoc.html` | Artículo destacado · filtros y búsqueda · newsletter |
-| Contacto | `contacto.html` | Canales (correo, WhatsApp, línea corporativa) · formulario de demo · próximos pasos |
+| Home | `src/pages/index.astro` | 1 Bienvenida + Catalina · 2 Organizaciones que confían · 3 Cifras · 4 Ecosistema (4 pilares) · 5 Innovación y tecnología (agentes IA + SmartCheck) · 6 Las personas detrás · 7 CTA "Agenda una demo" |
+| Sobre nosotros | `src/pages/sobre-nosotros.astro` | ¿Quiénes somos? · Nuestro equipo · Nuestro impacto (cifras + calculadora de ausentismo) · Casos de éxito · Ciberseguridad · Actualidad |
+| Servicios › Soluciones de salud | `src/pages/servicios.astro` | Telemedicina y prevención · Soluciones especializadas · Salud y bienestar animal · Farmacias y complementarios · FAQ |
+| Servicios › Agentes IA | `src/pages/agentes-ia.astro` | Catalina y la familia (selector de agentes) · Conoce sus funciones · SmartCheck · IA responsable |
+| WikiDoc | `src/pages/wikidoc.astro` | Artículo destacado · filtros y búsqueda · newsletter |
+| Contacto | `src/pages/contacto.astro` | Canales (correo, WhatsApp, línea corporativa) · formulario de demo · próximos pasos |
+| Nuestro equipo | `src/pages/nuestro-equipo.astro` | Mosaico del equipo por scroll · ficha individual · resumen por área |
 
-Header (con selector de país) y footer (enlaces clave, legal, certificaciones, canales y redes) son parciales compartidos en `partials/`, insertados en build por un plugin de Vite (`<!-- @include header -->`).
+Header (con selector de país), footer, banda de demo y Catalina son componentes en `src/components/`, montados por `src/layouts/Base.astro`. Los íconos de Lucide se renderizan en el servidor (`Icono.astro`).
 
 ## Sistema de diseño
 
@@ -32,7 +62,7 @@ Header (con selector de país) y footer (enlaces clave, legal, certificaciones, 
 
 ## Catalina (agente flotante)
 
-`src/js/catalina.js` + `partials/catalina.html`
+`src/js/catalina.js` + `src/components/Catalina.astro`
 
 - Vive en **perchas** (`data-cata-perch`): en la home aparece sentada sobre el escenario del hero y, al hacer scroll, despega desde ahí. Al llegar a "Innovación y tecnología" vuelve a su lugar en la familia de agentes, y en `/agentes-ia` aparece al centro de la fila de la familia.
 - **Deriva libre (como Pilo de Impilo):** fuera de una percha viaja en línea recta a ~80 px/s (48 en móvil) y rebota en los bordes del viewport sin invadir el header, con bamboleo de ±4°/1,6 s, inclinación según su rumbo y un leve aplastamiento al chocar. Se frena al pasar el mouse, mientras habla y con el panel abierto. La burbuja se abre hacia el lado con más espacio. Con `prefers-reduced-motion` se queda quieta abajo a la derecha.

@@ -1,0 +1,86 @@
+# Sobre nosotros (/sobre-nosotros) · ¿Quiénes somos?
+seo:
+  titulo: Sobre nosotros · Medismart Empresas
+  descripcion: Conoce quiénes somos, el equipo detrás de Medismart, nuestro impacto, casos de éxito, ciberseguridad y novedades.
+
+hero:
+  catalina: Bienvenido. Aquí te cuento quiénes somos y por qué las empresas confían en nosotros.
+  migas: [Sobre nosotros]
+  titulo: Hacemos que cuidarse sea <span class="grad-text">simple.</span>
+  lead: Nacimos para acercar la salud a las personas, estén donde estén. Hoy somos el aliado de salud digital de empresas y aseguradoras en Latinoamérica.
+
+subnav:
+  - { texto: ¿Quiénes somos?, href: "#quienes-somos" }
+  - { texto: Equipo, href: "#equipo" }
+  - { texto: Impacto, href: "#impacto" }
+  - { texto: Casos de éxito, href: "#casos" }
+  - { texto: Ciberseguridad, href: "#ciberseguridad" }
+  - { texto: Actualidad, href: "#actualidad" }
+
+quienesSomos:
+  catalina: "Todo empezó con una idea simple: que nadie postergue su salud por falta de tiempo."
+  eyebrow: ¿Quiénes somos?
+  titulo: Salud que llega antes de que la necesites.
+  lead: Medismart es un ecosistema de salud digital que une telemedicina, prevención, bienestar y tecnología en una sola experiencia.
+  texto: Trabajamos con empresas, aseguradoras y prestadores para que millones de personas tengan un médico a un toque, programas que los acompañan en el tiempo y una familia de asistentes con IA que les simplifica cada paso. Creemos que una buena salud empieza por un buen acceso, y que el acceso empieza por la confianza.
+  foto: https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80
+  fotoAlt: Médico conversando con una paciente mayor
+  tarjeta: { icono: heart-handshake, titulo: Nuestro propósito, detalle: Que cuidarse sea simple para todos }
+  valores:
+    - { icono: smile, titulo: Cercanía, texto: "Hablamos claro y escuchamos sin apuro. La tecnología está para acercar a las personas, nunca para alejarlas." }
+    - { icono: stethoscope, titulo: Rigor clínico, texto: "Cada protocolo, contenido y agente IA se diseña y revisa con nuestro equipo médico." }
+    - { icono: sparkles, titulo: Innovación con propósito, texto: "Innovamos cuando hace la vida más fácil a un paciente, a un médico o a un equipo de personas." }
+
+# Sección de equipo por áreas (se mantiene aquí; el mosaico completo vive en /nuestro-equipo)
+equipo:
+  catalina: Este es el equipo que me enseña todo lo que sé.
+  eyebrow: Nuestro equipo
+  titulo: Las personas detrás de cada respuesta.
+  lead: "Profesionales de la salud, tecnología y servicio que comparten una misma obsesión: la experiencia de cada paciente."
+  enlace: { texto: Conoce a todo el equipo, href: /nuestro-equipo }
+  tarjetas:
+    - { area: Dirección médica, titulo: Calidad clínica en cada atención, texto: "Definen protocolos, supervisan la atención y validan cada contenido de salud.", foto: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80", alt: Médico del equipo de dirección médica }
+    - { area: Salud mental, titulo: Acompañar sin juzgar, texto: "Psicólogas y psicólogos que diseñan programas preventivos y de contención.", foto: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80", alt: Profesional del equipo de salud mental }
+    - { area: Tecnología, titulo: Plataforma siempre disponible, texto: "Ingeniería, datos e IA para que la plataforma funcione 24/7, segura y simple.", foto: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80", alt: Integrante del equipo de tecnología }
+    - { area: Experiencia de clientes, titulo: "Tu equipo, nuestro equipo", texto: "Acompañan la implementación y miden el impacto junto a RR.HH.", foto: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80", alt: Integrante del equipo de experiencia de clientes }
+
+impacto:
+  catalina: Mueve los controles y mira cuánto podría ahorrar tu empresa en ausentismo.
+  preguntaCatalina: ¿Cómo se calcula el ahorro por ausentismo?
+  eyebrow: Nuestro impacto
+  titulo: Cuidar a tu gente también es buen negocio.
+  lead: Atender a tiempo evita días perdidos. Estima en segundos el costo del ausentismo en tu empresa y cuánto podrías recuperar.
+  cifras: [personas, paises, especialidades, uptime]
+  calculadora:
+    eyebrow: Calculadora de ausentismo
+    titulo: ¿Cuánto le cuesta hoy el ausentismo a tu empresa?
+    boton: Ver el cálculo con un experto
+    nota: "Estimación referencial: considera 22 días hábiles al mes y una reducción de 25% del ausentismo de corta duración gracias a la atención oportuna."
+
+casos:
+  catalina: Estas historias son mis favoritas. Equipos que hoy se sienten más cuidados.
+  eyebrow: Casos de éxito
+  titulo: Empresas que ya cuidan distinto.
+  lead: "Distintas industrias, un mismo resultado: equipos que se atienden antes y faltan menos."
+
+ciberseguridad:
+  catalina: Tus datos están protegidos por diseño. La empresa nunca ve fichas clínicas individuales.
+  preguntaCatalina: ¿Cómo protegen los datos?
+  eyebrow: Ciberseguridad
+  titulo: Tus datos, protegidos por diseño.
+  lead: La información de salud es de las personas. Por eso la protegemos con estándares de clase mundial y cumplimos cada exigencia regulatoria.
+  ilustracion: /assets/brand/grafico1.svg
+  ilustracionAlt: Ilustración isométrica de una consulta médica digital protegida
+  puntos:
+    - { icono: lock, titulo: Cifrado de punta a punta, texto: "Datos cifrados en tránsito y en reposo, con accesos auditados." }
+    - { icono: fingerprint, titulo: Ley 21.719, texto: "Cumplimiento de la ley de protección de datos personales." }
+    - { icono: stethoscope, titulo: Ley 21.541 · RNPI, texto: "Telemedicina regulada y profesionales inscritos en la Superintendencia de Salud." }
+    - { icono: server, titulo: "Uptime 99,9%", texto: "Infraestructura redundante y monitoreo permanente." }
+    - { icono: users, titulo: Datos agregados para RR.HH., texto: "Tu empresa ve métricas anónimas; nunca fichas clínicas." }
+    - { icono: shield-check, titulo: Dossier y SLAs, texto: "Documentación técnica disponible para tu equipo de TI." }
+
+actualidad:
+  catalina: Lo último de Medismart. ¡Mi familia sale en las noticias!
+  eyebrow: Actualidad Medismart
+  titulo: Lo que estamos construyendo.
+  enlace: { texto: Ver todo en WikiDoc, href: /wikidoc }

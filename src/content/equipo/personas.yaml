@@ -1,0 +1,310 @@
+# =========================================================================
+# EQUIPO MEDISMART · una ficha por persona (máximo recomendado: 50)
+#
+# id            Debe coincidir con el nombre de sus fotos en public/assets/team/
+#               front/<id>.webp  (de frente, opcional)
+#               side-a/<id>.webp (perfil mirando a la izquierda)
+#               side-b/<id>.webp (perfil mirando a la derecha)
+#               Formatos aceptados: .webp, .jpg, .jpeg, .png
+# nombre        Como se muestra en el sitio
+# cargo         Cargo visible (vacío = no se muestra)
+# area          Clave de src/content/equipo/areas.yaml (ordena la grilla)
+# frase         60 a 120 caracteres, validada por la propia persona
+# orden         Orden dentro de su área
+# visible       false = no se publica
+# consentimiento  Autorización escrita para publicar foto, nombre, cargo y frase
+#               (Ley 21.719). Nunca se publica. Con `exigirConsentimiento: true`
+#               en src/content/paginas/nuestro-equipo.yaml solo se muestran
+#               las personas con `consentimiento: true`.
+#
+# Después de agregar o cambiar fotos: npm run equipo (lo hace solo dev/build).
+# =========================================================================
+
+- id: cami-fuenzalida
+  nombre: Cami Fuenzalida
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 1
+  visible: true
+  consentimiento: false
+
+- id: camilo-rojas
+  nombre: Camilo Rojas
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 2
+  visible: true
+  consentimiento: false
+
+- id: carol-zamorano
+  nombre: Carol Zamorano
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 3
+  visible: true
+  consentimiento: false
+
+- id: claudio-munoz
+  nombre: Claudio Muñoz
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 4
+  visible: true
+  consentimiento: false
+
+- id: constanza-recabarren
+  nombre: Constanza Recabarren
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 5
+  visible: true
+  consentimiento: false
+
+- id: dave-alamos
+  nombre: Dave Alamos
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 6
+  visible: true
+  consentimiento: false
+
+- id: diego-alveal
+  nombre: Diego Alveal
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 7
+  visible: true
+  consentimiento: false
+
+- id: diego-aragonese
+  nombre: Diego Aragonese
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 8
+  visible: true
+  consentimiento: false
+
+- id: diego-riquelme
+  nombre: Diego Riquelme
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 9
+  visible: true
+  consentimiento: false
+
+- id: fabiola-arias
+  nombre: Fabiola Arias
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 10
+  visible: true
+  consentimiento: false
+
+- id: felipe-carrasco
+  nombre: Felipe Carrasco
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 11
+  visible: true
+  consentimiento: false
+
+- id: fernanda-pavez
+  nombre: Fernanda Pavez
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 12
+  visible: true
+  consentimiento: false
+
+- id: isabela-kuncar
+  nombre: Isabela Kuncar
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 13
+  visible: true
+  consentimiento: false
+
+- id: jaime-carrillo
+  nombre: Jaime Carrillo
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 14
+  visible: true
+  consentimiento: false
+
+- id: javiera-rios
+  nombre: Javiera Rios
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 15
+  visible: true
+  consentimiento: false
+
+- id: jorge-rios
+  nombre: Jorge Rios
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 16
+  visible: true
+  consentimiento: false
+
+- id: juanma-saldano
+  nombre: Juanma Saldaño
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 17
+  visible: true
+  consentimiento: false
+
+- id: karen-bascunan
+  nombre: Karen Bascuñan
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 18
+  visible: true
+  consentimiento: false
+
+- id: katherine-jara
+  nombre: Katherine Jara
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 19
+  visible: true
+  consentimiento: false
+
+- id: macarena-fuentes
+  nombre: Macarena Fuentes
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 20
+  visible: true
+  consentimiento: false
+
+- id: macarena-rojas
+  nombre: Macarena Rojas
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 21
+  visible: true
+  consentimiento: false
+
+- id: marcela-ibarra
+  nombre: Marcela Ibarra
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 22
+  visible: true
+  consentimiento: false
+
+- id: marcela-perez
+  nombre: Marcela Perez
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 23
+  visible: true
+  consentimiento: false
+
+- id: mariale-gadea
+  nombre: Mariale Gadea
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 24
+  visible: true
+  consentimiento: false
+
+- id: mario-alvarez
+  nombre: Mario Alvarez
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 25
+  visible: true
+  consentimiento: false
+
+- id: monica-venegas
+  nombre: Monica Venegas
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 26
+  visible: true
+  consentimiento: false
+
+- id: priscila-moraga
+  nombre: Priscila Moraga
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 27
+  visible: true
+  consentimiento: false
+
+- id: rafael-martinez
+  nombre: Rafael Martinez
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 28
+  visible: true
+  consentimiento: false
+
+- id: tamara-serrano
+  nombre: Tamara Serrano
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 29
+  visible: true
+  consentimiento: false
+
+- id: valeria-santiagos
+  nombre: Valeria Santiagos
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 30
+  visible: true
+  consentimiento: false
+
+- id: vicky-chourio
+  nombre: Vicky Chourio
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 31
+  visible: true
+  consentimiento: false
+
+- id: yiliana-cujia
+  nombre: Yiliana Cujia
+  cargo: ""
+  area: equipo
+  frase: ""
+  orden: 32
+  visible: true
+  consentimiento: false
+

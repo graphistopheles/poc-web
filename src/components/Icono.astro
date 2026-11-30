@@ -1,0 +1,15 @@
+---
+/* Ícono de Lucide renderizado en el servidor (sin JS en el navegador).
+   Uso: <Icono n="arrow-right" class="i-arrow" />  ·  nombres en https://lucide.dev */
+import * as lucide from 'lucide';
+
+interface Props { n: string; class?: string }
+const { n, class: cls } = Astro.props;
+const pascal = n.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+const nodo = (lucide as unknown as Record<string, [string, Record<string, string>][]>)[pascal];
+if (!nodo) throw new Error(`Ícono de Lucide desconocido: "${n}"`);
+const hijos = nodo.map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
+---
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+  class:list={['lucide', `lucide-${n}`, cls]} set:html={hijos} />

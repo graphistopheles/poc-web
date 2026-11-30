@@ -1,0 +1,75 @@
+# Página de inicio (/)
+# Los títulos aceptan HTML simple: <span class="grad-text">…</span> pinta el degradado de marca.
+seo:
+  titulo: Medismart Empresas · Salud digital 360° para tu equipo
+  descripcion: Telemedicina 24/7, salud mental, seguimiento de crónicos y una familia de asistentes con IA en un solo ecosistema para tu empresa. Implementación en 2 a 4 semanas.
+
+hero:
+  catalina: "Hola, soy Catalina. Te acompaño en este recorrido: pregúntame lo que quieras sobre Medismart."
+  chip: { texto: Nuevo · Catalina y su familia de agentes IA, href: /agentes-ia }
+  titulo: Cuando tu equipo está bien, tu empresa <span class="grad-text">avanza.</span>
+  lead: Telemedicina 24/7, salud mental, seguimiento de crónicos y asistentes con IA en un solo ecosistema. Lo implementamos en semanas; tu gente lo siente desde el primer día.
+  botonCatalina: Conversa con Catalina
+  preguntaCatalina: ¿Qué incluye Medismart Empresas?
+  checks:
+    - Implementación en 2 a 4 semanas
+    - Integración vía API con RR.HH.
+    - Cobertura Fonasa e Isapres
+  foto: https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=2000&q=80
+  fotoAlt: Equipo de trabajo celebrando en la oficina
+  llamada: { titulo: Videoconsulta en curso, detalle: Medicina general · 04:12 }
+  kpi: { etiqueta: Bienestar del equipo, valor: 86, chip: +12 pts en 6 meses }
+  chat:
+    - ¿Me ayudas a agendar un control?
+    - ¡Listo! Mañana a las 10:00 con medicina general. Te aviso 30 minutos antes.
+
+confianza:
+  catalina: Aseguradoras y empresas líderes ya confían en nosotros para cuidar a su gente.
+  etiqueta: Organizaciones que confían en nosotros
+
+cifras:
+  catalina: Estos números son personas reales que hoy tienen un médico a un toque.
+  eyebrow: Cifras Medismart
+  frase: Desde la primera consulta hasta el impacto en tu organización, ya acompañamos a millones de personas en Latinoamérica.
+  mostrar: [personas, paises, especialidades, atencion]
+
+ecosistema:
+  catalina: Cuatro pilares, una sola experiencia. ¿Te cuento cuál le sirve más a tu equipo?
+  preguntaCatalina: ¿Cuál pilar le sirve más a mi empresa?
+  eyebrow: Nuestro ecosistema de salud digital
+  titulo: Cuatro pilares. Una sola experiencia para tu gente.
+  lead: Cada pilar resuelve un momento distinto en la vida de tus colaboradores. Juntos, forman una red que previene, acompaña y resuelve.
+
+agentes:
+  catalina: Esta es mi familia. Cada uno tiene un oficio distinto, y todos trabajamos para tu equipo.
+  eyebrow: Innovación y tecnología
+  titulo: Conoce a Catalina y su familia de asistentes IA.
+  lead: Cada agente tiene un oficio. Juntos agendan, recuerdan, explican y acompañan, para que tus equipos de salud y de personas se enfoquen en lo importante.
+  smartcheck:
+    titulo: Un chequeo preventivo que cabe en el bolsillo.
+    texto: SmartCheck evalúa factores de riesgo en minutos desde el celular y convierte los resultados en un plan de acción para cada colaborador, con alertas tempranas para tu equipo de salud.
+    boton: Explorar agentes IA
+
+personas:
+  catalina: Detrás de cada respuesta mía hay un equipo humano de primer nivel.
+  eyebrow: Las personas detrás de Medismart
+  titulo: Tecnología con rostro humano.
+  lead: "Médicos, psicólogas, enfermeras, ingenieros y diseñadores con un mismo propósito: que cuidarse sea simple."
+  enlace: { texto: Conoce a nuestro equipo, href: /nuestro-equipo }
+  fotos:
+    - { etiqueta: Equipo médico, src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=80", alt: Médica del equipo Medismart, ancho: 600, alto: 720 }
+    - { etiqueta: Salud mental, src: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80", alt: Dos profesionales conversando frente a un computador, ancho: 600, alto: 400 }
+    - { etiqueta: Enfermería, src: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1200&q=80", alt: Enfermero sonriendo, ancho: 600, alto: 400 }
+    - { etiqueta: Tecnología y producto, src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80", alt: Equipo de tecnología trabajando junto, ancho: 600, alto: 720 }
+
+cierre:
+  catalina: ¿Lo agendamos? Te tomará menos de un minuto.
+  preguntaCatalina: Quiero agendar una demo
+  eyebrow: Agenda una demo
+  titulo: 30 minutos para ver cómo cuidar mejor a tu equipo.
+  lead: Conoce la plataforma funcionando, explora el dashboard de RR.HH. y descubre métricas de bienestar de tu industria. Sin compromiso.
+  botonCatalina: Pregúntale a Catalina
+  datos:
+    - { icono: clock, texto: 30 minutos }
+    - { icono: video, texto: 100% online }
+    - { icono: calendar-check, texto: Confirmación inmediata }

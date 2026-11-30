@@ -1,0 +1,174 @@
+---
+/* Nuestro equipo · Mosaico Equipo Medismart
+   Textos: src/content/paginas/nuestro-equipo.yaml
+   Personas: src/content/equipo/personas.yaml · Áreas: src/content/equipo/areas.yaml
+   Fotos: public/assets/team/{front,side-a,side-b}/<id>.webp → scripts/equipo.mjs */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import BandaDemo from '../components/BandaDemo.astro';
+import { pagina, ordenada } from '../lib/contenido';
+import manifiesto from '../generated/equipo-sprites.json';
+import '../styles/equipo.css';
+
+const p = await pagina('nuestro-equipo');
+const { hero, mosaico, ficha, cierre } = p;
+
+const areas = (await ordenada('areas')).map((a) => ({ id: a.id, nombre: a.data.nombre }));
+const personas = (await ordenada('personas'))
+  .filter((x) => x.data.visible && (!mosaico.exigirConsentimiento || x.data.consentimiento))
+  .filter((x) => manifiesto.personas[x.id as keyof typeof manifiesto.personas])
+  .map((x) => {
+    const m = manifiesto.personas[x.id as keyof typeof manifiesto.personas];
+    // Solo datos públicos: nunca se publica el consentimiento
+    return {
+      id: x.id, nombre: x.data.nombre, cargo: x.data.cargo, area: x.data.area,
+      frase: x.data.frase, orden: x.data.orden, celda: m.celda, poses: m.poses, medio: m.medio,
+    };
+  });
+
+const conPersonas = areas
+  .map((a) => ({ ...a, personas: personas.filter((x) => x.area === a.id).length }))
+  .filter((a) => a.personas > 0);
+const sinArea = personas.filter((x) => !areas.some((a) => a.id === x.area));
+if (sinArea.length) throw new Error(`Área desconocida en personas.yaml: ${sinArea.map((x) => `${x.id} → ${x.area}`).join(', ')}`);
+
+const datos = {
+  personas,
+  areas: conPersonas,
+  sprites: manifiesto.poses,
+  celda: manifiesto.celda,
+  cols: manifiesto.cols,
+};
+const resumen = `${personas.length} personas · ${conPersonas.length} ${conPersonas.length === 1 ? 'área' : 'áreas'}`;
+---
+<Base seo={p.seo} pagina="sobre-nosotros">
+  <link slot="head" rel="preload" as="image" href={manifiesto.poses.derecha ?? Object.values(manifiesto.poses)[0]} />
+
+  <section class="phero theme-dark grain qs-hero" data-theme="dark" data-cata-say={hero.catalina}>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <Migas items={hero.migas} />
+        <h1 class="t-display" data-split set:html={hero.titulo} />
+      </div>
+      <div class="phero__aside" data-hero-in>
+        <p class="t-lead">{hero.lead}</p>
+        <p class="qs-hint"><Icono n="mouse" /> {hero.indicacion}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escena del mosaico: sticky de 100svh dentro de una sección alta -->
+  <section class="qs-escena theme-dark" id="mosaico" data-theme="dark" data-mosaico
+    style={`--alto-escena:${mosaico.altoEscena}vh`} aria-label="Quiénes somos: el equipo de Medismart">
+    <div class="qs-stage">
+      <canvas class="qs-cv" data-mosaico-cv aria-label={mosaico.etiquetaCanvas}></canvas>
+      <div class="qs-hud qs-hud--arriba" aria-hidden="true">
+        <span class="qs-fase" data-mosaico-fase>{mosaico.fases[0]}</span>
+        <span class="qs-pasos">{mosaico.fases.map((_: string, i: number) => <i data-paso={i}></i>)}</span>
+      </div>
+      <div class="qs-hud qs-hud--abajo">
+        <span class="qs-who" data-mosaico-who aria-live="polite"></span>
+        <span class="qs-total">{resumen}</span>
+      </div>
+      <p class="qs-error" data-mosaico-error hidden>No se pudo cargar el equipo.</p>
+    </div>
+  </section>
+
+  <!-- Listado accesible (visible al recibir foco) -->
+  <section class="qs-lista sr-only" data-mosaico-lista aria-label="Listado del equipo">
+    <h2>Equipo Medismart</h2>
+  </section>
+
+  <section class="sec" data-theme="light" data-cata-say={cierre.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{cierre.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={cierre.titulo} />
+        <div class="stack-3" data-reveal>
+          <p class="t-lead">{cierre.lead}</p>
+          <a class="link-arrow" href={cierre.enlace.href}><span>{cierre.enlace.texto}</span><Icono n="arrow-right" /></a>
+        </div>
+      </div>
+      <ul class="qs-areas" data-reveal-stagger>
+        {conPersonas.map((a) => <li><span class="chip chip--violet">{a.nombre}</span><b>{a.personas}</b></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <BandaDemo />
+
+  <!-- Ficha individual -->
+  <div class="ficha" id="ficha" hidden role="dialog" aria-modal="true" aria-labelledby="ficha-nombre">
+    <article class="ficha-card" id="ficha-card">
+      <div class="ficha-foto"><img id="ficha-img" alt="" /></div>
+      <div class="ficha-texto">
+        <span class="ficha-area" id="ficha-area"></span>
+        <h2 id="ficha-nombre"></h2>
+        <p class="ficha-cargo" id="ficha-cargo"></p>
+        <p class="ficha-frase" id="ficha-frase"></p>
+      </div>
+      <button id="ficha-cerrar" class="ficha-cerrar" type="button"><Icono n="x" /> {ficha.cerrar}</button>
+    </article>
+  </div>
+
+  <script type="application/json" id="equipo-data" set:html={JSON.stringify(datos)} />
+  <script type="application/json" id="equipo-textos" set:html={JSON.stringify({ fases: mosaico.fases, ayuda: mosaico.ayudaHover, sinCargo: ficha.sinCargo, isotipo: mosaico.isotipo })} />
+</Base>
+
+<script>
+  import { cargarEquipo, cargarImagen, MosaicoEquipo, crearFicha, listaAccesible, clamp, FASES } from '../js/mosaico-equipo.js';
+
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const escena = $('[data-mosaico]');
+  const textos = JSON.parse($('#equipo-textos').textContent || '{}');
+  const faseEl = $('[data-mosaico-fase]');
+  const who = $('[data-mosaico-who]');
+  const pasos = [...document.querySelectorAll<HTMLElement>('[data-paso]')];
+
+  async function montar() {
+    const [equipo, isotipo] = await Promise.all([cargarEquipo($('#equipo-data')), cargarImagen(textos.isotipo)]);
+    const mosaico = new MosaicoEquipo($('[data-mosaico-cv]') as HTMLCanvasElement, equipo, isotipo);
+    const ficha = crearFicha(equipo, { sinCargo: textos.sinCargo });
+    listaAccesible($('[data-mosaico-lista]'), equipo, ficha);
+
+    let fase = -1;
+    const alHacerScroll = () => {
+      const r = escena.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - innerHeight));
+      mosaico.setProgreso(p);
+      const f = p < 0.34 ? 0 : p < FASES.grilla[0] + 0.02 ? 1 : 2;
+      if (f !== fase) {
+        fase = f;
+        faseEl.textContent = textos.fases[f];
+        pasos.forEach((el, i) => el.classList.toggle('is-on', i <= f));
+        if (f < 2) who.textContent = '';
+        else if (!who.textContent) who.textContent = textos.ayuda;
+      }
+      // Catalina se aparta mientras la escena ocupa la pantalla
+      document.documentElement.classList.toggle('mosaico-en-escena', r.top <= 1 && r.bottom >= innerHeight - 1);
+    };
+    addEventListener('scroll', alHacerScroll, { passive: true });
+    addEventListener('resize', alHacerScroll);
+    alHacerScroll();
+
+    mosaico.onHover = (per: any) => {
+      who.replaceChildren();
+      if (per) {
+        const b = document.createElement('b');
+        b.textContent = per.nombre;
+        const resto = [per.cargo, equipo.areasPorClave[per.area]].filter(Boolean).join(' · ');
+        who.append(b, resto ? ` · ${resto}` : '');
+      } else if (mosaico.pv >= FASES.equipo) who.textContent = textos.ayuda;
+    };
+    mosaico.onSelect = (per: any, rect: DOMRect) => ficha.abrir(per, rect);
+    mosaico.iniciar();
+  }
+
+  montar().catch((e) => {
+    console.error(e);
+    $('[data-mosaico-error]').hidden = false;
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+/* Banda de cierre "Agenda una demo". Textos: src/content/sitio.yaml → banda-demo */
+import Icono from './Icono.astro';
+import { sitio } from '../lib/contenido';
+const b = await sitio('banda-demo');
+const g = await sitio('general');
+---
+<section class="sec" data-theme="light" data-cata-say={b.catalina} data-cata-ask="Quiero agendar una demo">
+  <div class="container">
+    <div class="band" data-reveal>
+      <div class="band__copy">
+        <h2 class="t-h2">{b.titulo}</h2>
+        <p class="t-body">{b.texto}</p>
+      </div>
+      <div class="band__actions">
+        <a class="btn btn--light btn--lg" href={g.urlDemo} data-magnetic>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
+        <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask="Quiero agendar una demo" style="--tx: var(--paper); --line-2: var(--line-inv-2)">
+          <span class="btn__av"><img src="/assets/agentes/catalina.svg" width="40" height="40" alt="" /></span>{b.botonCatalina}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

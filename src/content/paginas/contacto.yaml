@@ -1,0 +1,34 @@
+# Contacto (/contacto). Correo, WhatsApp y horario se editan en src/content/sitio.yaml
+seo:
+  titulo: Contacto · Medismart Empresas
+  descripcion: Agenda una demo de 30 minutos o escríbenos por correo, WhatsApp o línea corporativa.
+
+hero:
+  catalina: Completa el formulario y te confirmamos la demo al instante. ¡Yo te espero allí!
+  migas: [Contacto]
+  titulo: Conversemos sobre la salud de tu <span class="grad-text">equipo.</span>
+  lead: Agenda una demo de 30 minutos o escríbenos por el canal que prefieras. Te respondemos en menos de un día hábil.
+
+formulario:
+  titulo: Agenda tu demo de 30 minutos
+  subtitulo: Sin compromiso · confirmación inmediata
+  rangos: [1 a 50, 51 a 200, 201 a 500, 501 a 1.000, Más de 1.000]
+  placeholderMensaje: "Ej: reducir ausentismo, sumar salud mental, beneficio para turnos…"
+  privacidad: Acepto la política de privacidad y el tratamiento de mis datos de contacto.
+  boton: Agendar mi demo
+  micro: Recibirás la invitación en tu calendario de trabajo.
+  exito:
+    titulo: ¡Listo! Tu demo está en camino.
+    texto: Te enviamos la invitación a tu correo. Mientras tanto, puedes conocer a la familia de agentes IA.
+    boton: Conocer agentes IA
+    href: /agentes-ia
+
+pasos:
+  catalina: ¿Prefieres resolver una duda rápida? Escríbeme y te respondo al tiro.
+  eyebrow: Qué pasa después
+  titulo: De la demo al lanzamiento en semanas.
+  items:
+    - { titulo: Demo de 30 minutos, texto: "Conoces la plataforma y el dashboard de RR.HH." }
+    - { titulo: Propuesta a medida, texto: "Elegimos juntos los pilares para tu dotación." }
+    - { titulo: Implementación, texto: "Entre 2 y 4 semanas, con un equipo dedicado." }
+    - { titulo: Lanzamiento, texto: "Comunicación interna y tu equipo atendiéndose 24/7." }

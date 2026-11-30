@@ -1,0 +1,10 @@
+---
+/* Tarjeta flotante sobre fotos (ícono o avatar + título + detalle) */
+import Icono from './Icono.astro';
+interface Props { t: { icono?: string; imagen?: string; titulo: string; detalle: string; posicion?: string }; class?: string }
+const { t, class: cls } = Astro.props;
+---
+<div class:list={['ui-card', cls, t.posicion]}>
+  <span class="ui-card__ico">{t.imagen ? <img src={t.imagen} width="40" height="40" alt="" /> : <Icono n={t.icono ?? 'sparkles'} />}</span>
+  <span><span class="ui-card__t">{t.titulo}</span><span class="ui-card__m">{t.detalle}</span></span>
+</div>

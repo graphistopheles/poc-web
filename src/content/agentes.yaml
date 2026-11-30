@@ -1,0 +1,110 @@
+# =========================================================================
+# FAMILIA DE AGENTES IA
+# El orden de la lista es el orden en que aparecen en el sitio.
+# `imagen` apunta a /public/assets/agentes/<id>.svg
+# =========================================================================
+
+- id: catalina
+  nombre: Catalina
+  rol: Concierge del paciente
+  persona: La mamá de la familia
+  cita: Yo junto todo en un solo lugar.
+  descripcion: Reúne horas, datos y exámenes en un solo lugar, y guía a cada persona hacia el servicio que necesita.
+  canales: [App, Web, WhatsApp]
+  funciones:
+    - Orienta y deriva al servicio correcto
+    - Agenda y recuerda horas médicas
+    - Reúne exámenes, recetas e historial
+    - Responde dudas sobre beneficios
+  lider: true
+
+- id: teo
+  nombre: Teo
+  rol: Teleperitaje
+  persona: El ejecutivo, preciso y directo
+  cita: Caso completo. Todo listo.
+  descripcion: Prepara y ordena los peritajes médicos a distancia, con cada antecedente en su lugar.
+  canales: [Plataforma, Web]
+  funciones:
+    - Recopila antecedentes del caso
+    - Ordena documentos y evidencia
+    - Prepara el informe para el perito
+    - Da trazabilidad a cada etapa
+
+- id: sara
+  nombre: Sara
+  rol: SaaS de centros médicos
+  persona: La secretaria del centro
+  cita: Agenda en orden.
+  descripcion: Gestiona la agenda y la atención del centro médico para que el equipo clínico se dedique a atender.
+  canales: [Plataforma, WhatsApp]
+  funciones:
+    - Organiza agendas de profesionales
+    - Confirma y reprograma citas
+    - Gestiona listas de espera
+    - Reduce inasistencias
+
+- id: alma
+  nombre: Alma
+  rol: Salud mental
+  persona: La que escucha sin apuro
+  cita: Respira. Sin apuro.
+  descripcion: Acompaña y orienta el bienestar emocional, y conecta con un psicólogo cuando hace falta.
+  canales: [App, Web]
+  funciones:
+    - Contención y ejercicios guiados
+    - Seguimiento del estado de ánimo
+    - Derivación a psicólogos
+    - Apoyo a programas CEAL-SM
+
+- id: noelia
+  nombre: Noelia
+  rol: Paciente crónico
+  persona: La enfermera de los recordatorios
+  cita: ¡Hora de tu control!
+  descripcion: Recuerda controles y medicamentos a pacientes crónicos, para que el tratamiento no se corte.
+  canales: [App, WhatsApp]
+  funciones:
+    - Recordatorios de medicamentos
+    - Agenda de controles periódicos
+    - Registro de mediciones
+    - Alertas tempranas al equipo médico
+
+- id: dalia
+  nombre: Dalia
+  rol: Cargas y enrolamiento
+  persona: La que siempre dice que sí
+  cita: ¡Sí! Yo te ayudo.
+  descripcion: Ayuda a RR.HH. a cargar y mantener las nóminas de titulares y beneficiarios, sin planillas eternas.
+  canales: [Plataforma, API]
+  funciones:
+    - Carga masiva de nóminas
+    - Validación de datos
+    - Altas y bajas de beneficiarios
+    - Integración con sistemas de RR.HH.
+
+- id: lia
+  nombre: Lia
+  rol: Citas por WhatsApp
+  persona: La amiga que te avisa a tiempo
+  cita: ¿Confirmamos tu hora?
+  descripcion: Agenda, confirma y recuerda horas por WhatsApp, el canal que tu equipo ya usa todos los días.
+  canales: [WhatsApp]
+  funciones:
+    - Agenda por conversación
+    - Confirmación y recordatorios
+    - Reagendamiento en un mensaje
+    - Encuestas de satisfacción
+
+- id: clara
+  nombre: Clara
+  rol: Lectura de exámenes
+  persona: La más médica de la familia
+  cita: Tus exámenes, claros.
+  descripcion: Explica los resultados de exámenes en palabras simples y sugiere los siguientes pasos.
+  canales: [App, Web]
+  funciones:
+    - Explica resultados en lenguaje simple
+    - Destaca valores fuera de rango
+    - Sugiere control con un profesional
+    - Guarda el historial de exámenes

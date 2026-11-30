@@ -4,7 +4,6 @@ import '../styles/main.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { renderIcons } from './icons.js';
 import { initHeader } from './header.js';
 import { initCatalina } from './catalina.js';
 import { initPages } from './pages.js';
@@ -16,7 +15,6 @@ root.classList.add('js');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'expo.out';
 
-renderIcons();
 initHeader();
 
 // Espera la fuente (máx. 1s) para que SplitText mida líneas reales

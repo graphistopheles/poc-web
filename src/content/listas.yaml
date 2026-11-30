@@ -1,0 +1,81 @@
+# =========================================================================
+# LISTAS COMPARTIDAS
+# Cifras, logos de clientes, casos de éxito, noticias y preguntas frecuentes.
+# Cada bloque es una lista que una o más páginas recorren.
+# =========================================================================
+
+# Cifras Medismart. `valor` numérico se anima con un contador;
+# usa `texto` en vez de `valor` si no debe animarse (ej. "24").
+cifras:
+  items:
+    - { id: personas, valor: "7", sufijo: M+, etiqueta: personas con acceso a nuestro ecosistema }
+    - { id: paises, valor: "8", etiqueta: países con presencia en la región, etiquetaCorta: países en Latinoamérica }
+    - { id: especialidades, valor: "25", sufijo: "+", etiqueta: especialidades médicas disponibles, etiquetaCorta: especialidades médicas }
+    - { id: atencion, texto: "24", sufijo: /7, etiqueta: "atención por videoconsulta, todo el año" }
+    - { id: uptime, valor: "99.9", sufijo: "%", etiqueta: disponibilidad de la plataforma }
+
+logos:
+  items:
+    - { nombre: BNP Paribas Cardif, src: /assets/logos/cardif.svg, ancho: 176 }
+    - { nombre: Colmena, src: /assets/logos/colmena.svg, ancho: 212 }
+    - { nombre: Zurich, src: /assets/logos/zurich.svg, ancho: 166 }
+    - { nombre: Sura, src: /assets/logos/sura.svg, ancho: 115 }
+
+# Casos de éxito (ilustrativos, por validar con marketing)
+casos:
+  items:
+    - industria: Retail · 2.400 colaboradores
+      metrica: "<em>−22%</em>"
+      etiqueta: licencias de corta duración en el primer año
+      cita: "La telemedicina 24/7 cambió la conversación: hoy nuestros equipos de tienda se atienden en su pausa, sin perder el turno."
+      cargo: Gerenta de Personas
+      empresa: Cadena de retail nacional
+      foto: https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=160&h=160&q=80
+    - industria: Seguros · 900 colaboradores
+      metrica: "<em>4,8</em>/5"
+      etiqueta: satisfacción promedio con la atención
+      cita: "Lo implementamos en tres semanas. Lo que más valoran es la salud mental: alguien que escucha, a la hora que sea."
+      cargo: Subgerente de Bienestar
+      empresa: Compañía de seguros
+      foto: https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80
+    - industria: Minería · 3.100 colaboradores
+      metrica: "<em>68%</em>"
+      etiqueta: de la dotación activa en la plataforma
+      cita: "Con turnos en faena, la atención remota no es un beneficio más: es la única forma de llegar a todos."
+      cargo: Jefe de Salud Ocupacional
+      empresa: Operación minera
+      foto: https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&h=160&q=80
+
+noticias:
+  items:
+    - categoria: Lanzamiento
+      fecha: Nov 2026
+      titulo: Presentamos a la familia de agentes IA de Medismart
+      resumen: Catalina y siete asistentes más llegan para acompañar a pacientes y equipos de salud.
+      href: /agentes-ia
+      foto: https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=900&q=80
+    - categoria: Beneficios
+      fecha: Oct 2026
+      titulo: Mundo Mascotas se suma al ecosistema empresas
+      resumen: El bienestar animal ya es parte de los beneficios más valorados por los equipos.
+      href: /servicios#mascotas
+      foto: https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80
+    - categoria: Seguridad
+      fecha: Sep 2026
+      titulo: Listos para la nueva Ley de Protección de Datos
+      resumen: Cómo preparamos la plataforma para cumplir con la Ley 21.719.
+      href: /sobre-nosotros#ciberseguridad
+      foto: https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=900&q=80
+
+faq:
+  items:
+    - pregunta: ¿Cuánto tarda la implementación?
+      respuesta: "Entre 2 y 4 semanas: configuración, carga de nómina, comunicación interna y lanzamiento. Desde el primer día tu equipo puede atenderse 24/7."
+    - pregunta: ¿Funciona con Fonasa e Isapres?
+      respuesta: Sí. Medismart es un beneficio complementario que funciona con colaboradores de Fonasa y de cualquier Isapre.
+    - pregunta: ¿Se integra con nuestros sistemas de RR.HH.?
+      respuesta: Sí, vía API. Así la nómina se mantiene actualizada y tu equipo accede a un dashboard con métricas agregadas y anónimas.
+    - pregunta: ¿Puedo contratar solo algunos pilares?
+      respuesta: Por supuesto. Armamos la combinación que tu empresa necesita y puedes sumar pilares cuando quieras.
+    - pregunta: ¿La empresa puede ver información médica?
+      respuesta: No. La información clínica pertenece a cada persona. La empresa solo accede a indicadores agregados que no identifican a nadie.

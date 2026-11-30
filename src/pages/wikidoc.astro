@@ -1,0 +1,86 @@
+---
+/* WikiDoc · src/content/paginas/wikidoc.yaml + articulos.yaml */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import { pagina, ordenada } from '../lib/contenido';
+
+const p = await pagina('wikidoc');
+const { hero, listado, newsletter: nl } = p;
+const articulos = (await ordenada('articulos')).map((a) => a.data);
+const destacado = articulos.find((a) => a.destacado);
+const resto = articulos.filter((a) => a !== destacado);
+const cat = (id: string) => listado.categorias.find((c: any) => c.id === id)?.nombre ?? id;
+---
+<Base seo={p.seo} pagina="wikidoc">
+  <section class="phero phero--center theme-dark grain" data-theme="dark" data-cata-say={hero.catalina}>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <span class="chip chip--violet" data-hero-in><Icono n="book-open" />{hero.chip}</span>
+        <h1 class="t-display" data-split set:html={hero.titulo} />
+        <p class="t-lead" data-hero-in>{hero.lead}</p>
+        <label class="search" data-hero-in><Icono n="search" /><span class="sr-only">Buscar artículos</span><input class="input" type="search" placeholder={hero.buscador} data-search /></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="light" data-cata-say={listado.catalina}>
+    <div class="container">
+      {destacado && (
+        <a class="post post--feature" href={destacado.href} data-reveal>
+          <div class="photo post__media"><img src={destacado.foto} width="720" height="450" alt="" loading="lazy" /></div>
+          <div class="post__body">
+            <div class="post__meta"><span class="chip chip--violet">Destacado · {cat(destacado.categoria)}</span><span class="post__date">{destacado.lectura}</span></div>
+            <h3>{destacado.titulo}</h3>
+            <p>{destacado.resumen}</p>
+            <span class="link-arrow"><span>{listado.leer}</span><Icono n="arrow-right" /></span>
+          </div>
+        </a>
+      )}
+
+      <div class="filters" data-filter role="group" aria-label="Filtrar por categoría" style="margin: var(--s-10) 0 var(--s-5)">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        {listado.categorias.map((c: any) => <button type="button" data-f={c.id} aria-pressed="false">{c.nombre}</button>)}
+      </div>
+
+      <ul class="cards cards--3" style="row-gap: var(--s-8)" data-reveal-stagger>
+        {resto.map((a) => (
+          <li data-cat={a.categoria}><a class="post" href={a.href}>
+            <div class="photo post__media"><img src={a.foto} width="400" height="267" alt="" loading="lazy" /></div>
+            <div class="post__meta"><span class="chip chip--violet">{cat(a.categoria)}</span><span class="post__date">{a.lectura}</span></div>
+            <h3>{a.titulo}</h3>
+            <p>{a.resumen}</p>
+          </a></li>
+        ))}
+      </ul>
+      <p class="t-body" data-empty hidden style="text-align:center; padding: var(--s-8) 0">{listado.vacio}</p>
+    </div>
+  </section>
+
+  <section class="sec sec--flush-top" data-theme="light">
+    <div class="container">
+      <div class="panel" style="padding: var(--s-6); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--s-6); align-items: center" data-reveal>
+        <div class="stack-2">
+          <p class="eyebrow">{nl.eyebrow}</p>
+          <h2 class="t-h2">{nl.titulo}</h2>
+          <p class="t-body">{nl.texto}</p>
+        </div>
+        <form class="stack-2" data-newsletter data-gracias={nl.gracias}>
+          <label class="sr-only" for="nl-email">Correo corporativo</label>
+          <input class="input" id="nl-email" type="email" placeholder={nl.placeholder} required />
+          <button class="btn btn--dark btn--block" type="submit">{nl.boton} <Icono n="arrow-right" class="i-arrow" /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-newsletter]');
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const b = f.querySelector('button');
+    if (b) b.textContent = f.dataset.gracias ?? '';
+  });
+</script>

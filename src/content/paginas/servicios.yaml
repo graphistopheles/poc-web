@@ -1,0 +1,19 @@
+# Servicios › Soluciones de salud (/servicios)
+# Los textos de cada pilar están en src/content/pilares.yaml
+seo:
+  titulo: Soluciones de salud · Medismart Empresas
+  descripcion: "Telemedicina y prevención, soluciones especializadas, bienestar animal y farmacias: cuatro pilares de salud digital para tu empresa."
+
+hero:
+  catalina: Estos son los cuatro pilares. Si quieres, te ayudo a elegir por dónde partir.
+  preguntaCatalina: ¿Cuál pilar le sirve más a mi empresa?
+  migas: [Servicios, Soluciones de salud]
+  titulo: Cuatro pilares para cada momento de tu <span class="grad-text">equipo.</span>
+  lead: Desde una consulta a las tres de la mañana hasta la receta en la puerta de la casa. Elige los pilares que tu empresa necesita y súmalos cuando quieras.
+
+faq:
+  catalina: ¿Te quedó alguna duda? Puedes preguntarme directamente.
+  eyebrow: Preguntas frecuentes
+  titulo: Lo que suelen preguntarnos.
+  lead: ¿No encuentras tu respuesta? Catalina está disponible para ayudarte.
+  boton: Pregúntale a Catalina

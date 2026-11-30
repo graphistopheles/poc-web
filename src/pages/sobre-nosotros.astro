@@ -1,0 +1,201 @@
+---
+/* Sobre nosotros · ¿Quiénes somos? · contenidos en src/content/paginas/sobre-nosotros.yaml */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import Cifras from '../components/Cifras.astro';
+import TarjetaUi from '../components/TarjetaUi.astro';
+import BandaDemo from '../components/BandaDemo.astro';
+import { pagina, sitio, lista } from '../lib/contenido';
+
+const p = await pagina('sobre-nosotros');
+const g = await sitio('general');
+const casos = await lista('casos');
+const noticias = await lista('noticias');
+const { hero, quienesSomos: qs, equipo, impacto, ciberseguridad: ciber, actualidad } = p;
+const calc = impacto.calculadora;
+---
+<Base seo={p.seo} pagina="sobre-nosotros">
+  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.catalina}>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <Migas items={hero.migas} />
+        <h1 class="t-display" data-split set:html={hero.titulo} />
+      </div>
+      <div class="phero__aside" data-hero-in>
+        <p class="t-lead">{hero.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="En esta página" data-subnav>
+    <div class="subnav__list">
+      {p.subnav.map((l: any) => <a href={l.href}>{l.texto}</a>)}
+    </div>
+  </nav>
+
+  <!-- ¿Quiénes somos? -->
+  <section class="sec" id="quienes-somos" data-theme="light" data-cata-say={qs.catalina}>
+    <div class="container">
+      <div class="split">
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>{qs.eyebrow}</p>
+          <h2 class="t-h1" data-split set:html={qs.titulo} />
+          <p class="t-lead" data-reveal>{qs.lead}</p>
+          <p class="t-body" data-reveal>{qs.texto}</p>
+        </div>
+        <div class="split__media">
+          <div class="photo photo--lg"><img src={qs.foto} width="640" height="576" alt={qs.fotoAlt} loading="lazy" /></div>
+          <TarjetaUi t={{ ...qs.tarjeta, posicion: 'at-bl' }} />
+        </div>
+      </div>
+
+      <ul class="cards cards--3" style="margin-top: var(--s-12)" data-reveal-stagger>
+        {qs.valores.map((v: any) => (
+          <li class="fcard fcard--lavender"><span class="ico"><Icono n={v.icono} /></span><h3>{v.titulo}</h3><p>{v.texto}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Equipo (se mantiene; el mosaico completo está en /nuestro-equipo) -->
+  <section class="sec" id="equipo" data-theme="light" data-cata-say={equipo.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{equipo.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={equipo.titulo} />
+        <div class="stack-3" data-reveal>
+          <p class="t-lead">{equipo.lead}</p>
+          {equipo.enlace && <a class="link-arrow" href={equipo.enlace.href}><span>{equipo.enlace.texto}</span><Icono n="arrow-right" /></a>}
+        </div>
+      </div>
+      <ul class="team" data-reveal-stagger>
+        {equipo.tarjetas.map((t: any) => (
+          <li class="team__card">
+            <div class="photo"><img src={t.foto} width="300" height="375" alt={t.alt} loading="lazy" /></div>
+            <span class="chip chip--violet" style="justify-self:start">{t.area}</span>
+            <h3>{t.titulo}</h3>
+            <p>{t.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Impacto -->
+  <section class="sec" id="impacto" data-theme="light" data-cata-say={impacto.catalina} data-cata-ask={impacto.preguntaCatalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{impacto.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={impacto.titulo} />
+        <p class="t-lead" data-reveal>{impacto.lead}</p>
+      </div>
+
+      <Cifras ids={impacto.cifras} corta style="margin-bottom: var(--s-8)" />
+
+      <div class="calc panel panel--white" data-calc data-reveal>
+        <form class="calc__form" onsubmit="return false">
+          <div>
+            <p class="eyebrow eyebrow--plain">{calc.eyebrow}</p>
+            <h3 class="t-h3" style="margin-top: var(--s-1)">{calc.titulo}</h3>
+          </div>
+          <div class="calc__row">
+            <header><label for="c-people">Número de colaboradores</label><output class="calc__val" data-lbl="people" for="c-people">500</output></header>
+            <input class="range" id="c-people" name="people" type="range" min="50" max="5000" step="50" value="500" />
+            <div class="calc__scale"><span>50</span><span>5.000</span></div>
+          </div>
+          <div class="calc__row">
+            <header><label for="c-salary">Sueldo bruto promedio mensual</label><output class="calc__val" data-lbl="salary" for="c-salary">$1.200.000</output></header>
+            <input class="range" id="c-salary" name="salary" type="range" min="500000" max="4000000" step="50000" value="1200000" />
+            <div class="calc__scale"><span>$500.000</span><span>$4.000.000</span></div>
+          </div>
+          <div class="calc__row">
+            <header><label for="c-days">Días de ausencia por persona al año</label><output class="calc__val" data-lbl="days" for="c-days">8</output></header>
+            <input class="range" id="c-days" name="days" type="range" min="1" max="30" step="1" value="8" />
+            <div class="calc__scale"><span>1 día</span><span>30 días</span></div>
+          </div>
+        </form>
+        <div class="calc__out" aria-live="polite">
+          <div>
+            <p class="calc__k">Costo anual estimado del ausentismo</p>
+            <p class="calc__big" data-out="cost">$0</p>
+          </div>
+          <div class="calc__pair">
+            <div><p class="calc__k">Ahorro potencial</p><p class="calc__mid grad-text" data-out="save">$0</p></div>
+            <div><p class="calc__k">Días recuperados</p><p class="calc__mid" data-out="days">0</p></div>
+          </div>
+          <div class="stack-2">
+            <a class="btn btn--light btn--block" href={g.urlDemo}>{calc.boton} <Icono n="arrow-right" class="i-arrow" /></a>
+            <p class="calc__note">{calc.nota}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de éxito -->
+  <section class="sec" id="casos" data-theme="light" data-cata-say={p.casos.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{p.casos.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={p.casos.titulo} />
+        <p class="t-lead" data-reveal>{p.casos.lead}</p>
+      </div>
+      <ul class="cards cards--3" data-reveal-stagger>
+        {casos.map((c: any) => (
+          <li class="case">
+            <span class="chip">{c.industria}</span>
+            <p class="case__metric" set:html={c.metrica} />
+            <p class="case__mlabel">{c.etiqueta}</p>
+            <blockquote>“{c.cita}”</blockquote>
+            <div class="case__who"><img src={c.foto} width="48" height="48" alt="" loading="lazy" /><span><b>{c.cargo}</b><small>{c.empresa}</small></span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ciberseguridad -->
+  <section class="sec sec--lg theme-dark grain" id="ciberseguridad" data-theme="dark" data-cata-say={ciber.catalina} data-cata-ask={ciber.preguntaCatalina}>
+    <div class="container">
+      <div class="sec-grid">
+        <div class="sec-art" data-reveal><img src={ciber.ilustracion} width="560" height="560" alt={ciber.ilustracionAlt} loading="lazy" /></div>
+        <div>
+          <p class="eyebrow" data-reveal>{ciber.eyebrow}</p>
+          <h2 class="t-h1" data-split style="margin-top: var(--s-3)" set:html={ciber.titulo} />
+          <p class="t-lead" data-reveal style="margin-top: var(--s-3)">{ciber.lead}</p>
+          <ul class="sec-list" data-reveal-stagger>
+            {ciber.puntos.map((x: any) => (
+              <li><span class="ico ico--soft"><Icono n={x.icono} /></span><b>{x.titulo}</b><p>{x.texto}</p></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Actualidad -->
+  <section class="sec" id="actualidad" data-theme="light" data-cata-say={actualidad.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{actualidad.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={actualidad.titulo} />
+        <a class="link-arrow" href={actualidad.enlace.href} data-reveal><span>{actualidad.enlace.texto}</span><Icono n="arrow-right" /></a>
+      </div>
+      <ul class="cards cards--3" data-reveal-stagger>
+        {noticias.map((n: any) => (
+          <li><a class="post" href={n.href}>
+            <div class="photo post__media"><img src={n.foto} width="400" height="267" alt="" loading="lazy" /></div>
+            <div class="post__meta"><span class="chip chip--violet">{n.categoria}</span><span class="post__date">{n.fecha}</span></div>
+            <h3>{n.titulo}</h3>
+            <p>{n.resumen}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BandaDemo />
+</Base>

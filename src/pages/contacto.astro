@@ -1,0 +1,73 @@
+---
+/* Contacto · src/content/paginas/contacto.yaml + sitio.yaml (canales) */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import { pagina, sitio } from '../lib/contenido';
+
+const p = await pagina('contacto');
+const c = (await sitio('general')).contacto;
+const { hero, formulario: fm, pasos } = p;
+---
+<Base seo={p.seo} pagina="contacto">
+  <section class="phero theme-dark grain" id="demo" data-theme="dark" data-cata-say={hero.catalina}>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container contact" style="position: relative; z-index: 2">
+      <div class="stack-3">
+        <Migas items={hero.migas} />
+        <h1 class="t-h1" data-split set:html={hero.titulo} />
+        <p class="t-lead" data-hero-in>{hero.lead}</p>
+        <div class="channels" data-hero-in>
+          <a class="channel" href={`mailto:${c.correo}`}><span class="ico ico--soft ico--sm"><Icono n="mail" /></span><span><b>Correo</b><small>{c.correo}</small></span><Icono n="arrow-up-right" /></a>
+          <a class="channel" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener"><span class="ico ico--soft ico--sm"><Icono n="message-circle" /></span><span><b>WhatsApp</b><small>{c.whatsappVisible}</small></span><Icono n="arrow-up-right" /></a>
+          <a class="channel" href={`tel:${c.telefono}`}><span class="ico ico--soft ico--sm"><Icono n="phone" /></span><span><b>Línea corporativa</b><small>{c.telefonoVisible}</small></span><Icono n="arrow-up-right" /></a>
+          <div class="channel"><span class="ico ico--soft ico--sm"><Icono n="clock" /></span><span><b>Horario de atención</b><small>{c.horario}</small></span></div>
+        </div>
+      </div>
+
+      <div data-hero-stage>
+        <form class="dform" data-demo-form novalidate data-hero-card>
+          <div class="dform__head">
+            <img src="/assets/agentes/catalina.svg" width="56" height="56" alt="" />
+            <span><b>{fm.titulo}</b><small>{fm.subtitulo}</small></span>
+          </div>
+          <div class="dform__grid">
+            <div class="field"><label for="f-name">Nombre y apellido</label><input class="input" id="f-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="f-mail">Correo corporativo</label><input class="input" id="f-mail" name="email" type="email" autocomplete="email" placeholder="nombre@tuempresa.com" required /></div>
+            <div class="field"><label for="f-company">Empresa</label><input class="input" id="f-company" name="company" autocomplete="organization" required /></div>
+            <div class="field"><label for="f-size">Colaboradores</label>
+              <select class="select" id="f-size" name="size" required>
+                <option value="" selected disabled>Selecciona un rango</option>
+                {fm.rangos.map((r: string) => <option>{r}</option>)}
+              </select>
+            </div>
+            <div class="field is-full"><label for="f-msg">¿Qué te gustaría resolver? <span style="color:var(--tx-3); font-weight: var(--w-body)">(opcional)</span></label><textarea class="textarea" id="f-msg" name="msg" rows="3" placeholder={fm.placeholderMensaje}></textarea></div>
+            <label class="check is-full"><input type="checkbox" name="privacy" required /><span>{fm.privacidad}</span></label>
+          </div>
+          <p class="dform__error" data-form-error role="alert" aria-live="polite"></p>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">{fm.boton} <Icono n="arrow-right" class="i-arrow" /></button>
+          <p class="dform__micro">{fm.micro}</p>
+        </form>
+        <div class="dform dform__done" data-form-done hidden>
+          <img src="/assets/agentes/catalina.svg" width="128" height="128" alt="" />
+          <h2 class="t-h3">{fm.exito.titulo}</h2>
+          <p class="t-body" style="color: var(--tx-2)">{fm.exito.texto}</p>
+          <a class="btn btn--dark" href={fm.exito.href}>{fm.exito.boton} <Icono n="arrow-right" class="i-arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="light" data-cata-say={pasos.catalina}>
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal>{pasos.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={pasos.titulo} />
+      </div>
+      <ol class="steps" style="grid-template-columns: repeat(4, minmax(0, 1fr))" data-reveal-stagger>
+        {pasos.items.map((s: any) => <li><b>{s.titulo}</b><p>{s.texto}</p></li>)}
+      </ol>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,92 @@
+# =========================================================================
+# CONTENIDOS GLOBALES DEL SITIO
+# Lo que se repite en todas las páginas: datos de contacto, menú, footer,
+# banda de "Agenda una demo" y el panel de Catalina.
+# Cambia un valor aquí y se actualiza en todo el sitio.
+# =========================================================================
+
+general:
+  marca: Medismart
+  nombreSitio: Medismart Empresas
+  colorTema: "#030c43"
+  urlDemo: /contacto#demo
+  textoDemo: Agenda una demo
+  contacto:
+    correo: contacto.empresas@medismart.live
+    whatsapp: "56948042543"          # sin + ni espacios (se usa en wa.me)
+    whatsappVisible: +56 9 4804 2543
+    telefono: "+56948042543"
+    telefonoVisible: +56 9 4804 2543
+    horario: Lunes a viernes, de 8:00 a 20:00 h
+    horarioCorto: Lunes a viernes, 8:00 a 20:00 h
+
+# Menú principal. `icono` usa nombres de https://lucide.dev (en kebab-case).
+navegacion:
+  grupos:
+    - id: sobre-nosotros
+      titulo: Sobre nosotros
+      ancho: true
+      items:
+        - { titulo: "¿Quiénes somos?", detalle: Nuestra historia y propósito, href: /sobre-nosotros#quienes-somos, icono: heart-handshake }
+        - { titulo: Nuestro equipo, detalle: Las personas detrás de Medismart, href: /nuestro-equipo, icono: users }
+        - { titulo: Nuestro impacto, detalle: Cifras y calculadora de ausentismo, href: /sobre-nosotros#impacto, icono: calculator }
+        - { titulo: Casos de éxito, detalle: Empresas que ya cuidan a su gente, href: /sobre-nosotros#casos, icono: quote }
+        - { titulo: Ciberseguridad, detalle: "Tus datos, protegidos por diseño", href: /sobre-nosotros#ciberseguridad, icono: shield-check }
+        - { titulo: Actualidad Medismart, detalle: Noticias y lanzamientos, href: /sobre-nosotros#actualidad, icono: newspaper }
+    - id: servicios
+      titulo: Servicios
+      items:
+        - { titulo: Soluciones de salud, detalle: Cuatro pilares para el bienestar de tu equipo, href: /servicios, icono: heart-pulse }
+        - { titulo: Agentes IA, detalle: Conoce a Catalina y su familia, href: /agentes-ia, imagen: /assets/agentes/catalina.svg, destacado: true }
+  enlaces:
+    - { id: wikidoc, titulo: WikiDoc, href: /wikidoc }
+    - { id: contacto, titulo: Contacto, href: /contacto }
+  # Menú móvil: atajos de primer nivel (debajo de los de "Sobre nosotros")
+  movil:
+    - { titulo: Soluciones de salud, href: /servicios }
+    - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: WikiDoc, href: /wikidoc }
+    - { titulo: Contacto, href: /contacto }
+  paises:
+    - { titulo: Chile, detalle: Medismart Empresas, href: /, actual: true, bandera: cl }
+    - { titulo: Otros países, detalle: Medismart Latinoamérica, href: "https://medismart.live", externo: true, icono: globe }
+
+footer:
+  descripcion: Salud digital 360° para las personas que mueven tu empresa. Telemedicina, bienestar y una familia de asistentes con IA, en un solo ecosistema.
+  enlaces:
+    - { titulo: Sobre nosotros, href: /sobre-nosotros }
+    - { titulo: Nuestro equipo, href: /nuestro-equipo }
+    - { titulo: Servicios, href: /servicios }
+    - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: WikiDoc, href: /wikidoc }
+    - { titulo: Contacto, href: /contacto }
+  legal:
+    - { titulo: Política de privacidad, href: "#" }
+    - { titulo: Términos y condiciones, href: "#" }
+    - { titulo: Tratamiento de datos, href: "#" }
+  certificaciones: [CENS, RNPI, Ley 21.719, Ley 21.541]
+  uptime: Uptime 99,9%
+  redes:
+    - { red: linkedin, titulo: LinkedIn, href: "https://www.linkedin.com" }
+    - { red: instagram, titulo: Instagram, href: "https://www.instagram.com" }
+    - { red: youtube, titulo: YouTube, href: "https://www.youtube.com" }
+  aviso: "<strong>En caso de emergencia o riesgo vital, llama al 131 (SAMU)</strong> o acude al servicio de urgencia más cercano. Medismart es una plataforma ambulatoria complementaria. Prestaciones de telemedicina conforme a la Ley N° 21.541."
+  copyright: © 2026 Medismart.live · Todos los derechos reservados.
+
+# Banda de cierre que aparece al final de varias páginas
+banda-demo:
+  catalina: ¿Te ayudo a agendar una demo? Son solo 30 minutos.
+  titulo: Veamos cómo se vería Medismart en tu empresa.
+  texto: Una demo de 30 minutos, 100% online y sin compromiso. Te mostramos la plataforma funcionando y el dashboard de RR.HH.
+  botonCatalina: Pregúntale a Catalina
+
+# Agente flotante y su panel de conversación
+catalina:
+  saludoBurbuja: Hola, soy Catalina. Te acompaño en este recorrido.
+  intro: "Junto todo en un solo lugar: servicios, agentes IA, implementación y seguridad. Pregúntame lo que necesites saber sobre Medismart Empresas."
+  sugerencias:
+    - ¿Qué incluye Medismart Empresas?
+    - ¿Cuánto tarda la implementación?
+    - ¿Cómo protegen los datos?
+    - Conocer a los agentes IA
+  nota: Catalina responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.

@@ -1,0 +1,63 @@
+# =========================================================================
+# ARTÍCULOS DE WIKIDOC
+# `categoria` debe ser una de las claves definidas en paginas/wikidoc.yaml
+# (salud, bienestar, innovacion, empresas). `destacado: true` lo muestra
+# arriba en grande (solo uno).
+# =========================================================================
+
+- id: salud-mental-lideres
+  destacado: true
+  categoria: bienestar
+  lectura: 8 min de lectura
+  titulo: "Salud mental en el trabajo: cinco señales que un buen líder no debería ignorar"
+  resumen: Cambios de ánimo, aislamiento, errores frecuentes. Cómo reconocerlas a tiempo y qué conversación abrir con tu equipo.
+  foto: https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80
+  href: "#"
+
+- id: hipertension
+  categoria: salud
+  lectura: 5 min
+  titulo: "Hipertensión: el enemigo silencioso que se controla con hábitos"
+  resumen: Qué cifras mirar, cada cuánto medirse y cuándo consultar.
+  foto: https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80
+  href: "#"
+
+- id: ausentismo
+  categoria: empresas
+  lectura: 6 min
+  titulo: "Ausentismo laboral: cómo medirlo y por dónde empezar a reducirlo"
+  resumen: Indicadores clave para RR.HH. y acciones de impacto rápido.
+  foto: https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80
+  href: "#"
+
+- id: ia-en-salud
+  categoria: innovacion
+  lectura: 4 min
+  titulo: "IA en salud: qué puede hacer un asistente y qué no"
+  resumen: Los límites claros que nos pusimos al diseñar a Catalina y su familia.
+  foto: https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=900&q=80
+  href: "#"
+
+- id: pausas-activas
+  categoria: bienestar
+  lectura: 3 min
+  titulo: "Pausas activas: tres minutos que cambian la jornada"
+  resumen: Ejercicios simples para hacer en el escritorio o en terreno.
+  foto: https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=80
+  href: "#"
+
+- id: diabetes
+  categoria: salud
+  lectura: 7 min
+  titulo: "Diabetes tipo 2: acompañamiento que sí funciona"
+  resumen: El rol de los recordatorios y el seguimiento continuo.
+  foto: https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=80
+  href: "#"
+
+- id: ceal-sm
+  categoria: empresas
+  lectura: 5 min
+  titulo: "Protocolo CEAL-SM: guía práctica para tu empresa"
+  resumen: Pasos, plazos y cómo apoyarte en tu programa de bienestar.
+  foto: https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80
+  href: "#"
