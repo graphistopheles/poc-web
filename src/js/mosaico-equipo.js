@@ -115,6 +115,63 @@ function muestrearIsotipo(img, objetivo) {
   return { celdas: mejor.out, ancho: mejor.w, aspecto: H / W };
 }
 
+/* Filtros separables sobre un mapa de alfa (Float32Array w×h) */
+function pasada(src, w, h, r, horizontal, op) {
+  const out = new Float32Array(src.length);
+  const [n, m] = horizontal ? [w, h] : [h, w];
+  const idx = horizontal ? (i, j) => j * w + i : (i, j) => i * w + j;
+  for (let j = 0; j < m; j++) {
+    if (op === 'max') {
+      for (let i = 0; i < n; i++) {
+        let v = 0;
+        for (let k = Math.max(0, i - r); k <= Math.min(n - 1, i + r); k++) v = Math.max(v, src[idx(k, j)]);
+        out[idx(i, j)] = v;
+      }
+    } else {
+      // promedio móvil (caja) con bordes en cero
+      let suma = 0;
+      for (let k = 0; k <= Math.min(n - 1, r); k++) suma += src[idx(k, j)];
+      for (let i = 0; i < n; i++) {
+        out[idx(i, j)] = suma / (2 * r + 1);
+        if (i + r + 1 < n) suma += src[idx(i + r + 1, j)];
+        if (i - r >= 0) suma -= src[idx(i - r, j)];
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Máscara de bordes suaves para el mosaico: la silueta del isotipo, algo
+ * dilatada y desenfocada, para que las piezas que sobresalen se desvanezcan
+ * en vez de cortar en seco.
+ */
+function crearMascaraIsotipo(img, w, h, pieza) {
+  const pad = Math.ceil(pieza * 1.2);
+  const escala = Math.min(1, 240 / (w + 2 * pad));
+  const sw = Math.max(1, Math.ceil((w + 2 * pad) * escala));
+  const sh = Math.max(1, Math.ceil((h + 2 * pad) * escala));
+  const c = document.createElement('canvas');
+  c.width = sw; c.height = sh;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(img, pad * escala, pad * escala, w * escala, h * escala);
+  const datos = cx.getImageData(0, 0, sw, sh);
+  let a = new Float32Array(sw * sh);
+  for (let i = 0; i < a.length; i++) a[i] = datos.data[i * 4 + 3] / 255;
+
+  const dil = Math.max(1, Math.round(pieza * 0.18 * escala));
+  const blur = Math.max(1, Math.round(pieza * 0.3 * escala));
+  a = pasada(pasada(a, sw, sh, dil, true, 'max'), sw, sh, dil, false, 'max');
+  for (let k = 0; k < 3; k++) a = pasada(pasada(a, sw, sh, blur, true), sw, sh, blur, false); // ≈ gaussiano
+
+  for (let i = 0; i < a.length; i++) {
+    datos.data[i * 4] = datos.data[i * 4 + 1] = datos.data[i * 4 + 2] = 0;
+    datos.data[i * 4 + 3] = Math.round(Math.min(1, a[i]) * 255);
+  }
+  cx.putImageData(datos, 0, 0);
+  return { img: c, pad };
+}
+
 function barajar(arr, rnd = Math.random) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -159,14 +216,21 @@ export class MosaicoEquipo {
     let reparto = [];
     while (reparto.length < n) reparto = reparto.concat(barajar([...Array(total).keys()]));
     const celdas = barajar(this.muestra.celdas);
+    // Cada persona reparte sus piezas entre sus tomas (frente, izquierda,
+    // derecha) en orden aleatorio, para que el mosaico disperso las mezcle todas
+    const ciclos = this.personas.map((per) => ({ poses: barajar(per.poses), n: 0 }));
+    const siguientePose = (quien) => {
+      const c = ciclos[quien];
+      if (c.n > 0 && c.n % c.poses.length === 0) c.poses = barajar(c.poses);
+      return c.poses[c.n++ % c.poses.length];
+    };
     this.piezas = celdas.map((c, i) => {
       const quien = reparto[i];
-      const per = this.personas[quien];
       return {
         quien,
         grilla: i < total,                         // la primera pieza de cada persona va a la grilla
         celda: c,
-        pose: per.poses[Math.floor(Math.random() * per.poses.length)],
+        pose: siguientePose(quien),
         demora: Math.random() * 0.45,
         dx: Math.random(), dy: Math.random(), ds: 0.65 + Math.random() * 0.7,
         rot: (Math.random() - 0.5) * 0.5,
@@ -205,6 +269,17 @@ export class MosaicoEquipo {
     const iw = ih / this.muestra.aspecto;
     this.isoRect = { x: (W - iw) / 2, y: arriba + (AH - ih) / 2, w: iw, h: ih };
     this.piezaIso = iw * this.muestra.ancho * 0.92;
+
+    // Capas para fundir el borde del mosaico con el isotipo
+    if (!this.capa) {
+      this.capa = document.createElement('canvas');
+      this.capaCtx = this.capa.getContext('2d');
+      this.recorte = document.createElement('canvas');
+      this.recorteCtx = this.recorte.getContext('2d');
+    }
+    this.capa.width = this.recorte.width = this.cv.width;
+    this.capa.height = this.recorte.height = this.cv.height;
+    this.mascara = crearMascaraIsotipo(this.iso, iw, ih, this.piezaIso);
 
     // Grilla
     const gap = movil ? 6 : 10;
@@ -262,8 +337,7 @@ export class MosaicoEquipo {
   }
 
   /* ---------------- dibujo ---------------- */
-  _retrato(per, pose, x, y, w, h, radio) {
-    const { ctx } = this;
+  _retrato(ctx, per, pose, x, y, w, h, radio) {
     const img = this.eq.sprites[pose] || this.eq.sprites[per.poses[0]];
     const { w: cw, h: ch } = this.eq.celda;
     const sx = (per.celda % this.eq.cols) * cw;
@@ -277,12 +351,13 @@ export class MosaicoEquipo {
   }
 
   _pintar(now) {
-    const { ctx, W, H } = this;
+    const { W, H, dpr } = this;
     if (!W) return;
     const p = this.pv;
     const t = (now - this.t0) / 1000;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    const principal = this.ctx;
+    principal.setTransform(dpr, 0, 0, dpr, 0, 0);
+    principal.clearRect(0, 0, W, H);
 
     const [e0, e1] = FASES.ensamble;
     const [g0, g1] = FASES.grilla;
@@ -290,6 +365,17 @@ export class MosaicoEquipo {
     const desvanecer = rango(p, g0, g0 + 0.14);
     const iso = this.isoRect;
     const s = this.piezaIso;
+
+    // Borde suave: desde que las piezas llegan al isotipo hasta que se
+    // desvanecen, el mosaico se pinta en una capa recortada con la máscara
+    const borde = p < g0 + 0.14 ? rango(p, e0 + 0.7 * (e1 - e0), e1) : 0;
+    const capa = borde > 0.001 ? this.capaCtx : null;
+    if (capa) {
+      capa.setTransform(1, 0, 0, 1, 0, 0);
+      capa.clearRect(0, 0, this.capa.width, this.capa.height);
+      capa.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const encima = []; // piezas que ya viajan a la grilla: sin recorte
 
     for (const pz of this.piezas) {
       const per = this.personas[pz.quien];
@@ -308,12 +394,14 @@ export class MosaicoEquipo {
       let pose = pz.pose;
       let radio = lerp(8, Math.max(2, s * 0.08), k);
 
+      let viajando = false; // pieza de grilla que ya salió del isotipo
       if (pz.grilla) {
         const i = pz.quien;
         const destino = this.grilla[i];
         const d = (i / Math.max(1, this.personas.length - 1)) * 0.35;
         const kg = easeInOut(rango(p, g0 + d * (g1 - g0), g0 + (d + 0.65) * (g1 - g0)));
         if (kg > 0) {
+          viajando = true;
           x = lerp(x, destino.x, kg); y = lerp(y, destino.y, kg); w = lerp(w, destino.w, kg);
           radio = lerp(radio, destino.w * 0.08, kg);
           if (kg > 0.5) pose = this.estado[i].pose;
@@ -324,14 +412,6 @@ export class MosaicoEquipo {
         if (alfa <= 0.01) continue;
       }
       const h = w * ASPECTO;
-
-      ctx.save();
-      ctx.globalAlpha = alfa;
-      if (rot) {
-        ctx.translate(x + w / 2, y + h / 2);
-        ctx.rotate(rot);
-        ctx.translate(-(x + w / 2), -(y + h / 2));
-      }
 
       // giro en fase Equipo: se aplasta en X y cambia de toma a mitad de camino
       let escalaX = 1;
@@ -346,41 +426,85 @@ export class MosaicoEquipo {
       const zoom = hov ? 1.04 : 1;
       const cx = x + w / 2, cy = y + h / 2;
       const ww = w * escalaX * zoom, hh = h * zoom;
-      this._retrato(per, pose, cx - ww / 2, cy - hh / 2, ww, hh, radio);
 
-      // velos de marca sobre el mosaico
-      if (velo > 0 && !(pz.grilla && p > g0 + 0.05)) {
-        ctx.beginPath();
-        ctx.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, radio);
-        if (pz.celda.sonrisa) {
-          const m = clamp((pz.celda.gx - 0.1) / 0.8);
-          const [r, g, b] = COLORES.violeta.map((v, j) => Math.round(lerp(v, COLORES.cielo[j], m)));
-          ctx.fillStyle = `rgba(${r},${g},${b},${0.62 * velo})`;
-        } else {
-          ctx.fillStyle = `rgba(248,248,248,${0.5 * velo})`;
+      const dibujar = (ctx) => {
+        ctx.save();
+        ctx.globalAlpha = alfa;
+        if (rot) {
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.translate(-cx, -cy);
         }
-        ctx.fill();
+        this._retrato(ctx, per, pose, cx - ww / 2, cy - hh / 2, ww, hh, radio);
+
+        // velos de marca sobre el mosaico
+        if (velo > 0 && !(pz.grilla && p > g0 + 0.05)) {
+          ctx.beginPath();
+          ctx.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, radio);
+          if (pz.celda.sonrisa) {
+            const m = clamp((pz.celda.gx - 0.1) / 0.8);
+            const [r, g, b] = COLORES.violeta.map((v, j) => Math.round(lerp(v, COLORES.cielo[j], m)));
+            ctx.fillStyle = `rgba(${r},${g},${b},${0.62 * velo})`;
+          } else {
+            ctx.fillStyle = `rgba(248,248,248,${0.5 * velo})`;
+          }
+          ctx.fill();
+        }
+        if (hov) {
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = COLORES.borde;
+          ctx.beginPath();
+          ctx.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, radio);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      if (!capa) dibujar(principal);
+      else if (viajando) encima.push(dibujar);
+      else dibujar(capa);
+    }
+
+    if (capa) {
+      // máscara = (1 − borde) en todo el lienzo + borde × silueta suavizada
+      const m = this.recorteCtx;
+      const { width: cw, height: ch } = this.recorte;
+      m.setTransform(1, 0, 0, 1, 0, 0);
+      m.globalCompositeOperation = 'source-over';
+      m.globalAlpha = 1;
+      m.clearRect(0, 0, cw, ch);
+      if (borde < 1) {
+        m.fillStyle = `rgba(0,0,0,${1 - borde})`;
+        m.fillRect(0, 0, cw, ch);
       }
-      if (hov) {
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = COLORES.borde;
-        ctx.beginPath();
-        ctx.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, radio);
-        ctx.stroke();
-      }
-      ctx.restore();
+      m.setTransform(dpr, 0, 0, dpr, 0, 0);
+      m.globalCompositeOperation = 'lighter';
+      m.globalAlpha = borde;
+      const { img, pad } = this.mascara;
+      m.drawImage(img, iso.x - pad, iso.y - pad, iso.w + pad * 2, iso.h + pad * 2);
+      m.globalCompositeOperation = 'source-over';
+      m.globalAlpha = 1;
+
+      capa.setTransform(1, 0, 0, 1, 0, 0);
+      capa.globalCompositeOperation = 'destination-in';
+      capa.drawImage(this.recorte, 0, 0);
+      capa.globalCompositeOperation = 'source-over';
+      principal.setTransform(1, 0, 0, 1, 0, 0);
+      principal.drawImage(this.capa, 0, 0);
+      principal.setTransform(dpr, 0, 0, dpr, 0, 0);
+      encima.forEach((fn) => fn(principal));
     }
 
     // isotipo nítido
     const [i0, i1] = FASES.isotipo;
     const nitido = rango(p, i0, i0 + 0.05) * (1 - rango(p, i1 - 0.02, g0 + 0.06));
     if (nitido > 0) {
-      ctx.save();
-      ctx.globalAlpha = nitido * 0.86;
-      ctx.shadowColor = 'rgba(3,12,67,.55)';
-      ctx.shadowBlur = 40;
-      ctx.drawImage(this.iso, iso.x, iso.y, iso.w, iso.h);
-      ctx.restore();
+      principal.save();
+      principal.globalAlpha = nitido * 0.86;
+      principal.shadowColor = 'rgba(3,12,67,.55)';
+      principal.shadowBlur = 40;
+      principal.drawImage(this.iso, iso.x, iso.y, iso.w, iso.h);
+      principal.restore();
     }
   }
 
