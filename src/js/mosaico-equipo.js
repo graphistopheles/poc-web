@@ -121,10 +121,11 @@ function pasada(src, w, h, r, horizontal, op) {
   const [n, m] = horizontal ? [w, h] : [h, w];
   const idx = horizontal ? (i, j) => j * w + i : (i, j) => i * w + j;
   for (let j = 0; j < m; j++) {
-    if (op === 'max') {
+    if (op === 'max' || op === 'min') {
+      const f = op === 'max' ? Math.max : Math.min;
       for (let i = 0; i < n; i++) {
-        let v = 0;
-        for (let k = Math.max(0, i - r); k <= Math.min(n - 1, i + r); k++) v = Math.max(v, src[idx(k, j)]);
+        let v = src[idx(i, j)];
+        for (let k = Math.max(0, i - r); k <= Math.min(n - 1, i + r); k++) v = f(v, src[idx(k, j)]);
         out[idx(i, j)] = v;
       }
     } else {
@@ -143,11 +144,11 @@ function pasada(src, w, h, r, horizontal, op) {
 
 /**
  * Máscara de bordes suaves para el mosaico: la silueta del isotipo, algo
- * dilatada y desenfocada, para que las piezas que sobresalen se desvanezcan
+ * erosionada y desenfocada, para que las piezas que sobresalen se desvanezcan
  * en vez de cortar en seco.
  */
 function crearMascaraIsotipo(img, w, h, pieza) {
-  const pad = Math.ceil(pieza * 1.2);
+  const pad = Math.ceil(pieza * 3.5);
   const escala = Math.min(1, 240 / (w + 2 * pad));
   const sw = Math.max(1, Math.ceil((w + 2 * pad) * escala));
   const sh = Math.max(1, Math.ceil((h + 2 * pad) * escala));
@@ -159,9 +160,11 @@ function crearMascaraIsotipo(img, w, h, pieza) {
   let a = new Float32Array(sw * sh);
   for (let i = 0; i < a.length; i++) a[i] = datos.data[i * 4 + 3] / 255;
 
-  const dil = Math.max(1, Math.round(pieza * 0.18 * escala));
-  const blur = Math.max(1, Math.round(pieza * 0.3 * escala));
-  a = pasada(pasada(a, sw, sh, dil, true, 'max'), sw, sh, dil, false, 'max');
+  // Erosiona un poco la silueta para que el fundido empiece dentro de la forma
+  // (el isotipo nítido cubre ese interior) y termine fuera de ella
+  const ero = Math.max(1, Math.round(pieza * 0.4 * escala));
+  const blur = Math.max(1, Math.round(pieza * 1.0 * escala));
+  a = pasada(pasada(a, sw, sh, ero, true, 'min'), sw, sh, ero, false, 'min');
   for (let k = 0; k < 3; k++) a = pasada(pasada(a, sw, sh, blur, true), sw, sh, blur, false); // ≈ gaussiano
 
   for (let i = 0; i < a.length; i++) {
@@ -372,9 +375,11 @@ export class MosaicoEquipo {
     const iso = this.isoRect;
     const s = this.piezaIso;
 
-    // Borde suave: desde que las piezas llegan al isotipo hasta que se
-    // desvanecen, el mosaico se pinta en una capa recortada con la máscara
-    const borde = p < g0 + 0.14 ? rango(p, e0 + 0.7 * (e1 - e0), e1) : 0;
+    // Borde suave: entra junto con el isotipo nítido (que cubre el interior
+    // erosionado) y dura hasta que las piezas se desvanecen; el mosaico se
+    // pinta en una capa recortada con la máscara
+    const i0 = FASES.isotipo[0];
+    const borde = p < g0 + 0.14 ? rango(p, i0 - 0.02, i0 + 0.05) : 0;
     const capa = borde > 0.001 ? this.capaCtx : null;
     if (capa) {
       capa.setTransform(1, 0, 0, 1, 0, 0);
@@ -504,7 +509,7 @@ export class MosaicoEquipo {
     }
 
     // isotipo nítido
-    const [i0, i1] = FASES.isotipo;
+    const i1 = FASES.isotipo[1];
     const nitido = rango(p, i0, i0 + 0.05) * (1 - rango(p, i1 - 0.02, g0 + 0.06));
     if (nitido > 0) {
       principal.save();
