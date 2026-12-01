@@ -1,0 +1,209 @@
+---
+/* =========================================================================
+   CARGADOR · isotipo de Medismart
+   La "m" se dibuja, la sonrisa se va llenando según el avance real de la
+   carga (fuentes + imágenes visibles) y al terminar sonríe, lanza confeti
+   y abre un portal desde el centro que revela la página.
+   - Se muestra en cada página. En visitas siguientes de la misma sesión es
+     más corto (sin trazo de la "m").
+   - Sin JS no aparece. Con prefers-reduced-motion solo se desvanece.
+   - main.js espera window.__cargador.listo para lanzar el intro de GSAP.
+   Texto: src/content/sitio.yaml → cargador
+   ========================================================================= */
+import { sitio } from '../lib/contenido';
+const c = await sitio('cargador');
+
+// Confeti: posiciones fijas para que el HTML sea estable entre builds
+const colores = ['#7556d7', '#529de8', '#b9a8ff', '#ffffff', '#3ed0e2'];
+const confeti = Array.from({ length: 14 }, (_, i) => {
+  const a = (-160 + (i / 13) * 140) * (Math.PI / 180);       // abanico hacia arriba
+  const d = 84 + ((i * 37) % 5) * 16;
+  return {
+    dx: Math.round(Math.cos(a) * d),
+    dy: Math.round(Math.sin(a) * d),
+    r: ((i * 53) % 90) - 45,
+    color: colores[i % colores.length],
+    forma: i % 3 === 0 ? 'circulo' : 'barra',
+    retraso: (i % 4) * 30,
+  };
+});
+---
+<div class="cargador" id="cargador" role="status" aria-live="polite" aria-label={c.etiqueta}>
+  <div class="cargador__centro">
+    <svg class="cargador__iso" viewBox="-6 -6 120 108" aria-hidden="true">
+      <defs>
+        <linearGradient id="cargador-grad" x1="12" y1="80" x2="96" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7556D7" /><stop offset="1" stop-color="#529DE8" />
+        </linearGradient>
+        <clipPath id="cargador-clip"><rect data-relleno x="11" y="58" width="0" height="42" /></clipPath>
+        <filter id="cargador-brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" /></filter>
+      </defs>
+      <!-- La "m" -->
+      <g class="cargador__m">
+        <path class="cargador__m-trazo" pathLength="1" d="M106.65 24.155C104.89 15.215 99.7003 8.145 91.6203 3.715C87.1603 1.265 82.7702 0.045 78.2702 0.005C77.2503 -0.015 76.2302 0.025 75.2002 0.125C68.7503 0.755 62.8303 3.175 58.0703 7.105L53.6603 10.755L49.2503 7.105C44.5003 3.175 38.5803 0.765 32.1303 0.135C31.1003 0.035 30.0803 -0.005 29.0603 0.015C24.5603 0.055 20.1703 1.275 15.7103 3.715C7.63025 8.145 2.44025 15.215 0.680253 24.155C-0.709747 31.245 0.0402527 39.285 2.84025 47.545C2.21025 48.715 1.85025 50.055 1.85025 51.485C1.85025 56.085 5.58025 59.805 10.1703 59.805C10.2203 59.805 10.2703 59.805 10.3103 59.805C10.3603 59.805 10.4103 59.805 10.4503 59.805C15.0503 59.805 18.7703 56.075 18.7703 51.485C18.7703 47.735 16.2903 44.575 12.8903 43.525C10.3503 35.585 7.74025 20.495 20.9403 12.985C23.9903 11.255 26.9603 10.555 29.7903 10.565C36.1503 10.695 41.7703 14.435 45.8603 18.225C45.9503 18.305 46.0303 18.385 46.1003 18.465C45.8703 18.805 45.5103 19.305 45.1803 19.765C43.2503 22.415 39.6503 27.355 37.6803 34.205C36.8803 36.975 36.7603 39.515 36.7103 42.075C36.5802 47.915 39.5603 53.525 44.4903 56.715C47.2703 58.505 50.3603 59.425 53.5203 59.455C53.5203 59.455 53.6203 59.455 53.6702 59.455C53.7202 59.455 53.7603 59.455 53.8103 59.455C56.9703 59.435 60.0703 58.515 62.8403 56.725C67.7702 53.535 70.7503 47.925 70.6203 42.085C70.5603 39.525 70.4403 36.985 69.6503 34.215C67.6803 27.365 64.0803 22.425 62.1503 19.775C61.8203 19.315 61.4503 18.815 61.2303 18.475C61.3003 18.405 61.3803 18.325 61.4703 18.235C65.5603 14.435 71.1702 10.705 77.5403 10.575C80.3703 10.565 83.3402 11.265 86.3903 12.995C99.5902 20.495 96.9803 35.595 94.4403 43.535C91.0403 44.575 88.5602 47.745 88.5602 51.495C88.5602 56.095 92.2903 59.815 96.8802 59.815C96.9303 59.815 96.9802 59.815 97.0202 59.815C97.0703 59.815 97.1203 59.815 97.1603 59.815C101.76 59.815 105.48 56.085 105.48 51.495C105.48 50.065 105.12 48.725 104.49 47.555C107.29 39.295 108.05 31.255 106.65 24.165V24.155ZM47.6403 43.215C46.7503 36.975 50.3402 30.955 53.6702 26.355C56.9902 30.965 60.5903 36.985 59.7003 43.215C59.2603 46.305 56.9203 48.625 54.0203 48.855C53.9103 48.855 53.7903 48.865 53.6803 48.865C53.5603 48.865 53.4503 48.865 53.3303 48.855C50.4303 48.615 48.0903 46.295 47.6503 43.215H47.6403Z" />
+      </g>
+      <!-- La sonrisa: pista tenue + relleno que avanza con la carga -->
+      <g class="cargador__sonrisa">
+        <path class="cargador__pista" d="M93.2402 66.335L89.3703 64.425C88.8703 64.175 88.3503 64.075 87.8402 64.095C86.6502 64.035 85.5003 64.705 84.8102 65.955C78.9102 76.635 68.5903 83.515 56.4903 84.855C55.7003 84.945 54.8603 84.985 53.9203 84.985H53.6903H53.4203C52.4803 84.985 51.6303 84.935 50.8503 84.855C38.7503 83.525 28.4303 76.635 22.5303 65.955C21.8403 64.705 20.6903 64.035 19.5003 64.095C18.9903 64.065 18.4803 64.175 17.9703 64.425L14.1003 66.335C13.3503 66.705 12.7703 67.395 12.5103 68.215C12.2503 69.015 12.3303 69.865 12.7403 70.605C20.8103 85.335 35.4403 94.635 51.8703 95.475C51.9203 95.475 52.8603 95.525 53.5403 95.535C53.5403 95.535 53.6403 95.535 53.6903 95.535C53.7403 95.535 53.7803 95.535 53.8303 95.535C54.5103 95.535 55.4603 95.485 55.5003 95.475C71.9303 94.625 86.5602 85.325 94.6302 70.605C95.0303 69.865 95.1203 69.015 94.8603 68.215C94.6003 67.395 94.0202 66.715 93.2702 66.335H93.2402Z" />
+        <path class="cargador__relleno" clip-path="url(#cargador-clip)" d="M93.2402 66.335L89.3703 64.425C88.8703 64.175 88.3503 64.075 87.8402 64.095C86.6502 64.035 85.5003 64.705 84.8102 65.955C78.9102 76.635 68.5903 83.515 56.4903 84.855C55.7003 84.945 54.8603 84.985 53.9203 84.985H53.6903H53.4203C52.4803 84.985 51.6303 84.935 50.8503 84.855C38.7503 83.525 28.4303 76.635 22.5303 65.955C21.8403 64.705 20.6903 64.035 19.5003 64.095C18.9903 64.065 18.4803 64.175 17.9703 64.425L14.1003 66.335C13.3503 66.705 12.7703 67.395 12.5103 68.215C12.2503 69.015 12.3303 69.865 12.7403 70.605C20.8103 85.335 35.4403 94.635 51.8703 95.475C51.9203 95.475 52.8603 95.525 53.5403 95.535C53.5403 95.535 53.6403 95.535 53.6903 95.535C53.7403 95.535 53.7803 95.535 53.8303 95.535C54.5103 95.535 55.4603 95.485 55.5003 95.475C71.9303 94.625 86.5602 85.325 94.6302 70.605C95.0303 69.865 95.1203 69.015 94.8603 68.215C94.6003 67.395 94.0202 66.715 93.2702 66.335H93.2402Z" />
+        <!-- Chispa que recorre la sonrisa en el borde del relleno -->
+        <g class="cargador__chispa" data-chispa>
+          <circle r="5" fill="#b9e2ff" filter="url(#cargador-brillo)" />
+          <circle r="1.8" fill="#ffffff" />
+        </g>
+      </g>
+      <!-- Confeti al terminar -->
+      <g class="cargador__confeti" transform="translate(54 80)">
+        {confeti.map((p) => p.forma === 'circulo' ? (
+          <circle r="3.2" fill={p.color} style={`--dx:${p.dx}px;--dy:${p.dy}px;--r:${p.r}deg;--d:${p.retraso}ms`} />
+        ) : (
+          <rect x="-2" y="-5.5" width="4" height="11" rx="2" fill={p.color} style={`--dx:${p.dx}px;--dy:${p.dy}px;--r:${p.r}deg;--d:${p.retraso}ms`} />
+        ))}
+      </g>
+    </svg>
+    <p class="cargador__texto"><span>{c.texto}</span> <b data-pct>0</b><b>%</b></p>
+  </div>
+</div>
+
+<script is:inline>
+(() => {
+  const root = document.documentElement;
+  const el = document.getElementById('cargador');
+  if (!el) return;
+  const rect = el.querySelector('[data-relleno]');
+  const chispa = el.querySelector('[data-chispa]');
+  const pct = el.querySelector('[data-pct]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let visto = false;
+  try { visto = sessionStorage.getItem('ms-cargador') === '1'; sessionStorage.setItem('ms-cargador', '1'); } catch (e) {}
+  if (visto) el.classList.add('is-rapido');
+
+  const MIN = reduce ? 150 : visto ? 600 : 1300;   // tiempo mínimo en pantalla
+  const MAX = 5000;                                // nunca bloquea más que esto
+  const t0 = performance.now();
+  let resolver;
+  window.__cargador = { listo: new Promise((r) => (resolver = r)) };
+
+  // Avance real: imágenes que no son lazy + fuentes + evento load
+  let listo = false;
+  const fuentes = document.fonts ? document.fonts.ready : Promise.resolve();
+  const carga = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+  Promise.all([fuentes, carga]).then(() => { listo = true; });
+  const real = () => {
+    const xs = [...document.images].filter((i) => i.loading !== 'lazy' && !el.contains(i));
+    return xs.length ? xs.filter((i) => i.complete).length / xs.length : 0.5;
+  };
+
+  // Recorrido de la chispa sobre la sonrisa (parábola que sigue su curva)
+  const X0 = 13, X1 = 95;
+  const enCurva = (x) => 68 + 21 * (1 - Math.pow((x - 53.7) / 40.5, 2));
+
+  let p = 0;
+  const pintar = (v) => {
+    const x = X0 + (X1 - X0) * v;
+    rect.setAttribute('width', ((X1 - X0 + 2) * v).toFixed(2));
+    chispa.setAttribute('transform', `translate(${x.toFixed(2)} ${enCurva(x).toFixed(2)})`);
+    pct.textContent = Math.round(v * 100);
+  };
+
+  let terminado = false;
+  const terminar = () => {
+    if (terminado) return;
+    terminado = true;
+    pintar(1);
+    el.classList.add('is-listo');                    // sonríe + confeti
+    const pausa = reduce ? 0 : visto ? 320 : 620;
+    setTimeout(() => {
+      el.classList.add('is-saliendo');               // portal desde el centro
+      root.classList.remove('cargando');
+      resolver();
+    }, pausa);
+    setTimeout(() => el.remove(), pausa + (reduce ? 400 : 900));
+  };
+
+  const tick = (now) => {
+    const t = now - t0;
+    const simulado = 1 - Math.exp(-t / (visto ? 300 : 650));
+    let objetivo = Math.min(0.9, Math.max(simulado * 0.9, real() * 0.9));
+    if ((listo && t >= MIN) || t >= MAX) objetivo = 1;
+    p += (objetivo - p) * (reduce ? 1 : objetivo === 1 ? 0.22 : 0.1);
+    if (objetivo === 1 && p > 0.992) return terminar();
+    pintar(p);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  // Si la pestaña está en segundo plano (requestAnimationFrame en pausa)
+  setTimeout(terminar, MAX + 500);
+})();
+</script>
+
+<style is:inline>
+  html.cargando { overflow: hidden; }
+  .cargador { display: none; }
+  html.cargando .cargador, .cargador.is-saliendo {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(48% 42% at 50% 46%, rgba(117, 86, 215, .28), transparent 70%),
+      #030c43;
+    color: #f8f8f8;
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .cargador__centro { display: grid; justify-items: center; gap: 24px; }
+  .cargador__iso { width: clamp(112px, 22vw, 168px); height: auto; overflow: visible; animation: cargador-flota 2.4s ease-in-out infinite; }
+
+  /* "m": se dibuja el contorno y luego se rellena */
+  .cargador__m-trazo { fill: #fff; stroke: #fff; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .cargador:not(.is-rapido) .cargador__m-trazo { fill-opacity: 0; stroke-dashoffset: 1; animation: cargador-traza .9s cubic-bezier(.65,0,.35,1) forwards, cargador-rellena .4s .75s ease-out forwards; }
+
+  /* Sonrisa */
+  .cargador__pista { fill: rgba(248, 248, 248, .12); }
+  .cargador__relleno { fill: url(#cargador-grad); }
+  .cargador__sonrisa { transform-box: fill-box; transform-origin: 50% 0%; }
+  .cargador__chispa { transition: opacity .25s; }
+  .cargador__chispa circle:first-child { animation: cargador-titila .7s ease-in-out infinite alternate; }
+
+  /* Texto y porcentaje */
+  .cargador__texto { margin: 0; font-size: 14px; line-height: 24px; letter-spacing: .02em; color: rgba(248, 248, 248, .72); }
+  .cargador__texto b { font-weight: 700; color: #f8f8f8; font-variant-numeric: tabular-nums; }
+  .cargador__texto [data-pct] { display: inline-block; min-width: 3ch; text-align: right; }
+
+  /* Final: la sonrisa se agranda, la m da un saltito y sale el confeti */
+  .cargador.is-listo .cargador__chispa { opacity: 0; }
+  .cargador.is-listo .cargador__sonrisa { animation: cargador-sonrie .6s cubic-bezier(.34,1.56,.64,1); }
+  .cargador.is-listo .cargador__m { animation: cargador-salta .6s cubic-bezier(.34,1.56,.64,1); }
+  .cargador__confeti > * { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .cargador.is-listo .cargador__confeti > * { animation: cargador-confeti .9s var(--d) cubic-bezier(.16,1,.3,1) forwards; }
+  .cargador__m { transform-box: fill-box; transform-origin: 50% 100%; }
+
+  /* Salida: la marca se encoge y se abre un portal que revela la página */
+  @property --cargador-hueco { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+  .cargador.is-saliendo {
+    pointer-events: none;
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--cargador-hueco), #000 calc(var(--cargador-hueco) + 1px));
+            mask: radial-gradient(circle at 50% 50%, transparent var(--cargador-hueco), #000 calc(var(--cargador-hueco) + 1px));
+    animation: cargador-portal .8s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  .cargador.is-saliendo .cargador__centro { animation: cargador-encoge .35s ease-in forwards; }
+
+  @keyframes cargador-flota { 50% { transform: translateY(-6px); } }
+  @keyframes cargador-traza { to { stroke-dashoffset: 0; } }
+  @keyframes cargador-rellena { to { fill-opacity: 1; } }
+  @keyframes cargador-titila { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes cargador-sonrie { 0% { transform: scale(1); } 40% { transform: scale(1.14, 1.3); } 100% { transform: scale(1); } }
+  @keyframes cargador-salta { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(2px) scale(1.04, .94); } 60% { transform: translateY(-7px) scale(.98, 1.04); } }
+  @keyframes cargador-confeti {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) * 4)) scale(1); }
+  }
+  @keyframes cargador-encoge { to { opacity: 0; transform: scale(.7); } }
+  @keyframes cargador-portal { 85% { opacity: 1; } to { --cargador-hueco: 150%; opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cargador *, .cargador { animation: none !important; }
+    .cargador:not(.is-rapido) .cargador__m-trazo { fill-opacity: 1; stroke-dashoffset: 0; }
+    .cargador.is-saliendo { -webkit-mask: none; mask: none; opacity: 0; transition: opacity .3s; }
+  }
+</style>

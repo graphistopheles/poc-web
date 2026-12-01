@@ -91,3 +91,8 @@ asistente:
     - ¿Cómo protegen los datos?
     - Conocer a los agentes IA
   nota: Sol responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.
+
+# Pantalla de carga con el isotipo (aparece al entrar a cada página)
+cargador:
+  texto: Preparando tu experiencia
+  etiqueta: Cargando Medismart

@@ -19,7 +19,10 @@ initHeader();
 
 // Espera la fuente (máx. 1s) para que SplitText mida líneas reales
 const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]);
-fontsReady.then(() => {
+// El intro arranca cuando el cargador abre el portal (src/components/Cargador.astro)
+const cargadorListo = window.__cargador?.listo ?? Promise.resolve();
+const arranque = Promise.all([fontsReady, cargadorListo]);
+arranque.then(() => {
   intro();
   reveals();
   if (!reduce) motion();

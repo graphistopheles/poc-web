@@ -7,7 +7,7 @@ export async function pagina(id: string) {
   return e.data;
 }
 
-export async function sitio(id: 'general' | 'navegacion' | 'footer' | 'banda-demo' | 'asistente') {
+export async function sitio(id: 'general' | 'navegacion' | 'footer' | 'banda-demo' | 'asistente' | 'cargador') {
   const e = await getEntry('sitio', id);
   if (!e) throw new Error(`Falta el bloque "${id}" en src/content/sitio.yaml`);
   return e.data;

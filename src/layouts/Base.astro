@@ -4,6 +4,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Catalina from '../components/Catalina.astro';
+import Cargador from '../components/Cargador.astro';
 import { sitio } from '../lib/contenido';
 
 interface Props {
@@ -26,6 +27,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <meta name="description" content={seo.descripcion} />
   <meta name="theme-color" content={general.colorTema} />
   <link rel="icon" href="/assets/brand/iso.svg" type="image/svg+xml" />
+  <!-- Antes de pintar: activa los estados iniciales de las animaciones y el cargador
+       (evita el salto de contenido visible → oculto → animado). Red de seguridad: 6 s. -->
+  <script is:inline>
+    document.documentElement.classList.add('js', 'cargando');
+    setTimeout(function () { document.documentElement.classList.remove('cargando'); }, 6000);
+  </script>
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={seo.titulo} />
   <meta property="og:description" content={seo.descripcion} />
@@ -33,6 +40,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <slot name="head" />
 </head>
 <body data-page={pagina}>
+  <Cargador />
   <Header />
   <main id="main">
     <slot />
