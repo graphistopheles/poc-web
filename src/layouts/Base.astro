@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Catalina from '../components/Catalina.astro';
 import Cargador from '../components/Cargador.astro';
+import CargadorEstilos from '../components/CargadorEstilos.astro';
 import { sitio } from '../lib/contenido';
 
 interface Props {
@@ -33,6 +34,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     document.documentElement.classList.add('js', 'cargando');
     setTimeout(function () { document.documentElement.classList.remove('cargando'); }, 6000);
   </script>
+  <CargadorEstilos />
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={seo.titulo} />
   <meta property="og:description" content={seo.descripcion} />

@@ -1,0 +1,74 @@
+---
+/* Estilos críticos del cargador. Se incluyen en el <head> (Base.astro) para
+   que se apliquen antes de pintar el isotipo: si llegaran después, el SVG se
+   vería un instante a todo el ancho de la pantalla. */
+---
+<style is:inline>
+  html.cargando { overflow: hidden; }
+  .cargador { display: none; }
+  html.cargando .cargador, .cargador.is-saliendo {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(48% 42% at 50% 46%, rgba(117, 86, 215, .28), transparent 70%),
+      #030c43;
+    color: #f8f8f8;
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .cargador__centro { display: grid; justify-items: center; gap: 24px; }
+  .cargador__iso { width: clamp(112px, 22vw, 168px); height: auto; overflow: visible; animation: cargador-flota 2.4s ease-in-out infinite; }
+
+  /* "m": se dibuja el contorno y luego se rellena */
+  .cargador__m-trazo { fill: #fff; stroke: #fff; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .cargador:not(.is-rapido) .cargador__m-trazo { fill-opacity: 0; stroke-dashoffset: 1; animation: cargador-traza .9s cubic-bezier(.65,0,.35,1) forwards, cargador-rellena .4s .75s ease-out forwards; }
+
+  /* Sonrisa */
+  .cargador__pista { fill: rgba(248, 248, 248, .12); }
+  .cargador__relleno { fill: url(#cargador-grad); }
+  .cargador__sonrisa { transform-box: fill-box; transform-origin: 50% 0%; }
+  .cargador__chispa { transition: opacity .25s; }
+  .cargador__chispa circle:first-child { animation: cargador-titila .7s ease-in-out infinite alternate; }
+
+  /* Texto y porcentaje */
+  .cargador__texto { margin: 0; font-size: 14px; line-height: 24px; letter-spacing: .02em; color: rgba(248, 248, 248, .72); }
+  .cargador__texto b { font-weight: 700; color: #f8f8f8; font-variant-numeric: tabular-nums; }
+  .cargador__texto [data-pct] { display: inline-block; min-width: 3ch; text-align: right; }
+
+  /* Final: la sonrisa se agranda, la m da un saltito y sale el confeti */
+  .cargador.is-listo .cargador__chispa { opacity: 0; }
+  .cargador.is-listo .cargador__sonrisa { animation: cargador-sonrie .6s cubic-bezier(.34,1.56,.64,1); }
+  .cargador.is-listo .cargador__m { animation: cargador-salta .6s cubic-bezier(.34,1.56,.64,1); }
+  .cargador__confeti > * { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .cargador.is-listo .cargador__confeti > * { animation: cargador-confeti .9s var(--d) cubic-bezier(.16,1,.3,1) forwards; }
+  .cargador__m { transform-box: fill-box; transform-origin: 50% 100%; }
+
+  /* Salida: la marca se encoge y se abre un portal que revela la página */
+  @property --cargador-hueco { syntax: '<length-percentage>'; inherits: false; initial-value: 0%; }
+  .cargador.is-saliendo {
+    pointer-events: none;
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--cargador-hueco), #000 calc(var(--cargador-hueco) + 1px));
+            mask: radial-gradient(circle at 50% 50%, transparent var(--cargador-hueco), #000 calc(var(--cargador-hueco) + 1px));
+    animation: cargador-portal .8s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  .cargador.is-saliendo .cargador__centro { animation: cargador-encoge .35s ease-in forwards; }
+
+  @keyframes cargador-flota { 50% { transform: translateY(-6px); } }
+  @keyframes cargador-traza { to { stroke-dashoffset: 0; } }
+  @keyframes cargador-rellena { to { fill-opacity: 1; } }
+  @keyframes cargador-titila { from { opacity: .55; } to { opacity: 1; } }
+  @keyframes cargador-sonrie { 0% { transform: scale(1); } 40% { transform: scale(1.14, 1.3); } 100% { transform: scale(1); } }
+  @keyframes cargador-salta { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(2px) scale(1.04, .94); } 60% { transform: translateY(-7px) scale(.98, 1.04); } }
+  @keyframes cargador-confeti {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) * 4)) scale(1); }
+  }
+  @keyframes cargador-encoge { to { opacity: 0; transform: scale(.7); } }
+  @keyframes cargador-portal { 85% { opacity: 1; } to { --cargador-hueco: 150%; opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cargador *, .cargador { animation: none !important; }
+    .cargador:not(.is-rapido) .cargador__m-trazo { fill-opacity: 1; stroke-dashoffset: 0; }
+    .cargador.is-saliendo { -webkit-mask: none; mask: none; opacity: 0; transition: opacity .3s; }
+  }
+</style>
