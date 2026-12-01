@@ -28,7 +28,7 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const rango = (p, a, b) => clamp((p - a) / (b - a));
 
 export const FASES = { ensamble: [0.06, 0.43], isotipo: [0.43, 0.6], grilla: [0.6, 0.86], equipo: 0.86 };
-const COLORES = { violeta: [117, 86, 215], cielo: [82, 157, 232], navy: '#030c43', borde: '#529de8' };
+const COLORES = { violeta: [117, 86, 215], cielo: [82, 157, 232], navy: '#030c43' };
 const ASPECTO = 1.25; // alto / ancho de cada retrato (4:5)
 
 export function cargarImagen(url) {
@@ -205,6 +205,7 @@ export class MosaicoEquipo {
       pose: per.poses.includes('frente') ? 'frente' : per.poses[i % per.poses.length],
       prev: null,
       giro: 1,                                   // 0 → 1 durante el giro
+      borde: 0,                                  // opacidad del borde de hover (0 → 1)
       proximo: 2000 + Math.random() * 5000,
     }));
 
@@ -323,6 +324,11 @@ export class MosaicoEquipo {
     const enEquipo = this.pv >= FASES.equipo;
     this.estado.forEach((st, i) => {
       if (st.giro < 1) st.giro = this.reducido ? 1 : Math.min(1, st.giro + dt / 650);
+      // fade in / fade out del borde de hover (200 ms)
+      const meta = this.hover === i && enEquipo ? 1 : 0;
+      if (st.borde !== meta) {
+        st.borde = this.reducido ? meta : clamp(st.borde + Math.sign(meta - st.borde) * (dt / 200));
+      }
       if (!enEquipo) return;
       st.proximo -= dt;
       const per = this.personas[i];
@@ -422,8 +428,10 @@ export class MosaicoEquipo {
           if (st.giro < 0.5 && st.prev) pose = st.prev;
         }
       }
-      const hov = pz.grilla && this.hover === pz.quien && p >= FASES.equipo;
-      const zoom = hov ? 1.04 : 1;
+      // borde de hover: siempre presente, transparente salvo en hover; sin zoom
+      // para que el retrato no cambie de tamaño
+      const bordeA = pz.grilla ? easeInOut(this.estado[pz.quien].borde) : 0;
+      const zoom = 1;
       const cx = x + w / 2, cy = y + h / 2;
       const ww = w * escalaX * zoom, hh = h * zoom;
 
@@ -450,9 +458,9 @@ export class MosaicoEquipo {
           }
           ctx.fill();
         }
-        if (hov) {
+        if (pz.grilla && p >= FASES.equipo) {
           ctx.lineWidth = 3;
-          ctx.strokeStyle = COLORES.borde;
+          ctx.strokeStyle = `rgba(${COLORES.cielo.join(',')},${bordeA})`;
           ctx.beginPath();
           ctx.roundRect(cx - ww / 2, cy - hh / 2, ww, hh, radio);
           ctx.stroke();
