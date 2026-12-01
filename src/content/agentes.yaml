@@ -76,8 +76,8 @@
   origenNombre: "De la salud mental y de lo que abraza. Su forma orgánica, sin ángulos y algo imperfecta, es humana como la conversación."
   despliegue: [Módulo de salud mental]
 
-- id: cora
-  nombre: Cora
+- id: pia
+  nombre: Pía
   rol: Paciente crónico
   plataforma: Bienestar continuo · paciente crónico
   persona: Constante, atenta y proactiva. No se le pasa nada, pero lo recuerda con cariño y celebra cada avance.
@@ -90,7 +90,7 @@
   rasgos: [Recordatorio, Constante, Motivadora]
   publico: Paciente crónico
   forma: Cápsula
-  origenNombre: "De crónico y de corazón. Su forma de cápsula recuerda el tratamiento que casi todo paciente crónico toma de forma permanente."
+  origenNombre: "De píldora. Su forma de cápsula recuerda el tratamiento que casi todo paciente crónico toma de forma permanente."
   despliegue: [Módulo de paciente crónico]
 
 - id: dalia

@@ -27,7 +27,7 @@
     features:
       - { titulo: Medicina general 24/7, texto: "Videoconsulta en minutos, todos los días del año." }
       - { titulo: Salud mental, texto: "Psicólogos, programas preventivos y apoyo CEAL-SM." }
-      - { titulo: Pacientes crónicos, texto: "Controles, recordatorios y seguimiento con Cora." }
+      - { titulo: Pacientes crónicos, texto: "Controles, recordatorios y seguimiento con Pía." }
       - { titulo: Exámenes y chequeos, texto: "Órdenes médicas y lectura simple con Clara." }
     tarjeta: { icono: video, titulo: Médico disponible, detalle: Espera promedio · menos de 5 min, posicion: at-tr }
     pasos:

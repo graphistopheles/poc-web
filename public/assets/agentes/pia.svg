@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="260 245 1399 1399">
+  
+  <defs>
+    <filter id="pia-blurBig" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="pia-blurMid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="pia-blurSm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="pia-innerShadow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="pia-smileGlow" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Grano de cristal esmerilado (opcional: borrar el grupo #grain si el destino no soporta filtros) -->
+    <filter id="pia-frost" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.12"/>
+    </filter>
+    <radialGradient id="pia-shadowG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4A4FA8" stop-opacity=".55"/><stop offset="1" stop-color="#4A4FA8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pia-reflG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7FD8F8" stop-opacity=".85"/><stop offset="1" stop-color="#7FD8F8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pia-causticG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#9BE8FF" stop-opacity="0"/>
+    </radialGradient>
+<linearGradient id="pia-aBase" x1="460" y1="500" x2="1460" y2="1400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E7E3F8" stop-opacity="1"/><stop offset="0.5" stop-color="#D7DAF4" stop-opacity="1"/><stop offset="1" stop-color="#CFE6F6" stop-opacity="1"/></linearGradient>
+<radialGradient id="pia-aPurple" cx="760" cy="1000" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A55EA" stop-opacity="1"/><stop offset="0.55" stop-color="#9E78EC" stop-opacity="0.6"/><stop offset="1" stop-color="#B79AF0" stop-opacity="0"/></radialGradient>
+<radialGradient id="pia-aCyan" cx="1190" cy="900" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3FCFD2" stop-opacity="0.95"/><stop offset="0.55" stop-color="#67C6E6" stop-opacity="0.55"/><stop offset="1" stop-color="#8FD0F0" stop-opacity="0"/></radialGradient>
+<radialGradient id="pia-aBlue" cx="980" cy="1100" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6E9AE6" stop-opacity="0.8"/><stop offset="1" stop-color="#6E9AE6" stop-opacity="0"/></radialGradient>
+<linearGradient id="pia-aRimLow" x1="600" y1="1150" x2="1400" y2="1400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9B8F6" stop-opacity="1"/><stop offset="0.5" stop-color="#B8D2F6" stop-opacity="1"/><stop offset="1" stop-color="#A8E6F6" stop-opacity="1"/></linearGradient>
+<clipPath id="pia-aClip"><path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z"/></clipPath>
+<clipPath id="pia-body"><rect x="380" y="360" width="1170" height="1160"/></clipPath>
+  </defs>
+  <g id="pia-shadow">
+    <ellipse cx="1150" cy="1580" rx="470" ry="62" fill="url(#pia-shadowG)" filter="url(#pia-blurMid)"/>
+    <ellipse cx="1150" cy="1605" rx="305" ry="21" fill="#3A3F9A" opacity=".18" filter="url(#pia-blurBig)"/>
+    <ellipse cx="990" cy="1565" rx="330" ry="48" fill="url(#pia-reflG)" filter="url(#pia-blurMid)"/>
+    <ellipse cx="960" cy="1561" rx="158" ry="20" fill="url(#pia-causticG)" filter="url(#pia-blurSm)"/>
+  </g>
+  <g id="pia-alma">
+    <!-- halo lila exterior (el render brilla hacia afuera) -->
+    <path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z" fill="none" stroke="#D9B8FF" stroke-opacity=".55" stroke-width="40" filter="url(#pia-blurMid)"/>
+    <!-- grosor: canto inferior más claro -->
+    <path d="M508.5 900.1 C399.7 760.8 424.4 559.7 563.7 450.9 C702.9 342.1 904 366.8 1012.8 506.1 C1431.5 1041.9 1431.5 1041.9 1431.5 1041.9 C1540.3 1181.2 1515.6 1382.3 1376.3 1491.1 C1237.1 1599.9 1036 1575.2 927.2 1435.9 Z" fill="url(#pia-aRimLow)" opacity=".75" filter="url(#pia-blurSm)"/>
+    <path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z" fill="url(#pia-aBase)"/>
+    <g clip-path="url(#pia-aClip)">
+      <path d="M608.7 864.1 C526.4 774.4 545.1 644.8 650.5 574.8 C755.8 504.7 907.9 520.6 990.2 610.3 C1307 955.4 1307 955.4 1307 955.4 C1389.3 1045.1 1370.6 1174.6 1265.2 1244.7 C1159.9 1314.7 1007.8 1298.8 925.5 1209.1 Z" fill="url(#pia-aBlue)" filter="url(#pia-blurBig)"/>
+      <rect x="380" y="360" width="1170" height="1160" fill="url(#pia-aPurple)"/>
+      <rect x="380" y="360" width="1170" height="1160" fill="url(#pia-aCyan)"/>
+      <!-- borde esmerilado y volumen -->
+      <path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z" fill="none" stroke="#F4F2FC" stroke-opacity=".7" stroke-width="170" filter="url(#pia-blurBig)"/>
+      <path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="40" filter="url(#pia-blurMid)"/>
+      <path d="M560 1240 C 700 1360 1000 1400 1260 1330" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="30" filter="url(#pia-blurMid)"/>
+      <path d="M1380 820 C 1440 960 1430 1110 1370 1220" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="18" filter="url(#pia-blurSm)"/>
+      <ellipse cx="760" cy="640" rx="210" ry="60" fill="#FFFFFF" opacity=".45" filter="url(#pia-blurBig)" transform="rotate(-18 760 640)"/>
+      <ellipse cx="1150" cy="1330" rx="160" ry="34" fill="#BFF4FF" opacity=".55" filter="url(#pia-blurMid)" transform="rotate(-12 1150 1330)"/>
+    </g>
+    <path d="M502.5 884.1 C393.7 744.8 418.4 543.7 557.7 434.9 C696.9 326.1 898 350.8 1006.8 490.1 C1425.5 1025.9 1425.5 1025.9 1425.5 1025.9 C1534.3 1165.2 1509.6 1366.3 1370.3 1475.1 C1231.1 1583.9 1030 1559.2 921.2 1419.9 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3"/>
+  <g id="pia-grain" clip-path="url(#pia-aClip)" opacity="0.55">
+    <rect x="380" y="360" width="1170" height="1160" filter="url(#pia-frost)"/>
+  </g>
+  <g id="pia-smile" transform="translate(37 -30)" fill="none" stroke-linecap="round">
+    <path d="M815 945 C 842 1022 1012 1030 1040 965" stroke="#C28BFF" stroke-width="28" opacity=".9" filter="url(#pia-smileGlow)"/>
+    <path d="M815 945 C 842 1022 1012 1030 1040 965" stroke="#F1E4FF" stroke-width="22"/>
+    <path d="M815 945 C 842 1022 1012 1030 1040 965" stroke="#FFFFFF" stroke-width="10"/>
+    <path d="M833 958 C 865 1010 995 1015 1022 975" stroke="#FFFFFF" stroke-width="3" opacity=".9"/>
+  </g>
+  </g>
+</svg>

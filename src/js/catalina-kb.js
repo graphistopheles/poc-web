@@ -58,10 +58,10 @@ const KB = [
     chips: ['¿Se integra con nuestros sistemas?', 'Quiero agendar una demo'],
   },
   {
-    k: ['agente', 'agentes', ' ia', 'inteligencia artificial', 'familia', 'teo', 'sara', 'alma', 'noelia', ' cora ', 'dalia', 'lia', 'clara', 'aida', 'catalina', ' sol ', 'asistente'],
+    k: ['agente', 'agentes', ' ia', 'inteligencia artificial', 'familia', 'teo', 'sara', 'alma', 'noelia', ' cora ', ' pia ', 'dalia', 'lia', 'clara', 'aida', 'catalina', ' sol ', 'asistente'],
     a: `<p>¡Te presento a mi familia! Cada uno tiene un oficio:</p>
         <ul><li><b>Teo</b> · teleperitaje</li><li><b>Sara</b> · agenda de centros médicos</li>
-        <li><b>Alma</b> · salud mental</li><li><b>Cora</b> · pacientes crónicos</li>
+        <li><b>Alma</b> · salud mental</li><li><b>Pía</b> · pacientes crónicos</li>
         <li><b>Dalia</b> · cargas y enrolamiento</li><li><b>Lía</b> · citas por WhatsApp</li>
         <li><b>Clara</b> · lectura de exámenes</li></ul>
         <p>Y yo, Sol, junto todo en un solo lugar. Todas somos asistentes IA: orientamos y acompañamos, pero nunca diagnosticamos ni reemplazamos a un profesional. ${L('/agentes-ia', 'Conócenos')}</p>`,
