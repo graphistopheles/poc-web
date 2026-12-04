@@ -6,9 +6,9 @@ seo:
 hero:
   asistente: WikiDoc es nuestra biblioteca de salud. Todo revisado por el equipo médico.
   chip: WikiDoc
-  titulo: Salud, bienestar e innovación, <span class="grad-text">explicados simple.</span>
-  lead: Artículos escritos y revisados por nuestro equipo médico para personas, líderes y equipos de RR.HH.
-  buscador: "Busca un tema: estrés, licencias, prevención…"
+  titulo: Nuestro blog de <span class="grad-text">salud y bienestar.</span>
+  lead: Artículos escritos y revisados por nuestro equipo médico, dirigidos a pacientes, líderes y equipos de RR. HH.
+  buscador: "Busca un tema: telemedicina, licencias, prevención…"
 
 listado:
   asistente: ¿Buscas algo en particular? Prueba los filtros o pregúntame.
@@ -23,7 +23,7 @@ listado:
 newsletter:
   eyebrow: Newsletter
   titulo: Salud laboral en tu correo, una vez al mes.
-  texto: Tendencias, datos y guías prácticas para líderes de personas. Sin spam.
+  texto: Recibe nuestras novedades, tendencias y guías prácticas para potenciar el bienestar de tu equipo.
   placeholder: nombre@tuempresa.com
   boton: Suscribirme
   gracias: ¡Listo, te suscribiste!

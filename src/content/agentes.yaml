@@ -136,7 +136,7 @@
   donde: { titulo: Seguimiento, texto: "Compara resultados en el tiempo con tablas y gráficos para llegar mejor preparado al próximo control." }
   limites: La información está protegida y solo el paciente decide con quién compartirla. Interpreta para orientar, no reemplaza la evaluación de un profesional de salud.
   frases:
-    - Tu colesterol LDL está sobre el rango de referencia. Te sugiero comentarlo con tu médico.
+    - Tu colesterol LDL supera el rango de referencia. Coméntalo con tu médico.
     - Tus otros 18 valores están dentro del rango normal.
   rasgos: [Médica, Rigurosa, Clara]
   publico: Paciente

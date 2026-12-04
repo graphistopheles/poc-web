@@ -7,7 +7,7 @@ seo:
 hero:
   migas: [Servicios, Agentes IA]
   titulo: "Sol y su familia: IA que <span class=\"grad-text\">acompaña.</span>"
-  lead: Asistentes digitales que orientan, recuerdan y facilitan la experiencia de salud de cada persona. Cada uno con un oficio, todos con el mismo cuidado.
+  lead: Asistentes digitales que orientan, recuerdan y facilitan la experiencia de salud de cada persona. Cada uno con un oficio, todos con la misma sonrisa.
 
 familia:
   asistente: Elige a cualquiera de mi familia para conocer su oficio. Yo me quedo aquí por si me necesitas.
@@ -18,25 +18,25 @@ familia:
 funciones:
   asistente: "Así trabajamos: beneficios, soporte, orientación y conexión con cada servicio."
   eyebrow: Conoce sus funciones
-  titulo: Menos trámites. Más cuidado.
-  lead: Los agentes resuelven lo cotidiano para que las personas lleguen antes al profesional que necesitan.
+  titulo: Menos trámites. Más bienestar.
+  lead: Los agentes resuelven la gestión diaria para que las personas lleguen antes al profesional que necesitan.
   bento:
-    - { icono: sparkles, titulo: Beneficios, texto: "Explican en simple qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: sol, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Farmacias, ancho: true, lavanda: true }
-    - { icono: headset, titulo: Soporte, texto: "Responden dudas 24/7 y escalan a una persona del equipo cuando hace falta.", agente: lia, tarjeta: ¿Confirmamos tu hora?, detalle: Lía · WhatsApp · ahora }
-    - { icono: target, titulo: Orientación, texto: "Guían a cada persona hacia la atención correcta según lo que siente o necesita.", agente: alma, tarjeta: Respira. Sin apuro., detalle: Alma · ejercicio guiado de 3 min }
-    - { icono: layers, titulo: Conexión con nuestras soluciones, texto: "Conectan telemedicina, exámenes, farmacias y bienestar en un solo recorrido, sin saltar entre apps.", agente: clara, tarjeta: Tus exámenes están listos, detalle: Clara te los explica en palabras simples, ancho: true, lavanda: true }
+    - { icono: sparkles, titulo: Beneficios, texto: "Explican qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: sol, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Farmacias, ancho: true, lavanda: true }
+    - { icono: headset, titulo: Soporte, texto: "Resuelven dudas 24/7 y derivan a nuestro equipo cuando es necesario.", agente: lia, tarjeta: ¿Confirmo tu cita médica?, detalle: Lía · WhatsApp · ahora }
+    - { icono: target, titulo: Orientación, texto: "Guían a cada persona hacia la atención más adecuada según sus necesidades.", agente: alma, tarjeta: Te sugiero hablar con un psicólogo, detalle: Alma · Orientación profesional }
+    - { icono: layers, titulo: Conexión con nuestras soluciones, texto: "Facilitan la interacción con los servicios de nuestro ecosistema en todo momento.", agente: clara, tarjeta: Tus exámenes están listos, detalle: Clara te los explica en palabras simples, ancho: true, lavanda: true }
 
 smartcheck:
   asistente: Siempre trabajamos con supervisión médica. La IA ayuda; las decisiones clínicas son de los profesionales.
   titulo: Un chequeo preventivo que cabe en el bolsillo.
-  lead: SmartCheck evalúa factores de riesgo en minutos desde el celular y convierte los resultados en un plan de acción para cada colaborador.
+  lead: Con SmartCheck, tus colaboradores pueden medir sus signos vitales en 30 segundos con la cámara de un dispositivo.
   checks:
-    - Cuestionario guiado de pocos minutos
-    - Plan de acción personal y recordatorios
-    - Alertas tempranas agregadas para el equipo de salud
+    - Chequeo rápido y sencillo
+    - Informe con los resultados de la medición
+    - Posibilidad de revisar los resultados con un profesional de la salud
   ilustracion: /assets/brand/grafico2.svg
   ilustracionAlt: Ilustración isométrica de un chequeo de salud digital
   principios:
-    - { icono: stethoscope, titulo: Supervisión médica, texto: "Los agentes no diagnostican: orientan y derivan. Las decisiones clínicas son siempre de profesionales." }
+    - { icono: stethoscope, titulo: Supervisión médica, texto: "Nuestras herramientas con IA orientan y acompañan, no reemplazan el diagnóstico ni el criterio médico." }
     - { icono: message-circle, titulo: Transparencia, texto: "Cada persona sabe cuándo conversa con una IA y puede pedir hablar con alguien del equipo." }
-    - { icono: lock, titulo: Privacidad, texto: "Los datos se usan solo para cuidar a la persona, bajo la Ley 21.719 de protección de datos." }
+    - { icono: lock, titulo: Privacidad, texto: "Los datos personales y de salud se usan solo para cuidar a la persona, bajo la Ley 21.719 de protección de datos." }

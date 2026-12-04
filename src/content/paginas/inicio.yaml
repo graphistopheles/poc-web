@@ -8,7 +8,7 @@ hero:
   asistente: "Hola, soy Sol. Te acompaño en este recorrido: pregúntame lo que quieras sobre Medismart."
   chip: { texto: Nuevo · Sol y su familia de agentes IA, href: /agentes-ia }
   titulo: Cuando tu equipo está bien, tu empresa <span class="grad-text">avanza.</span>
-  lead: Telemedicina 24/7, salud mental, seguimiento de crónicos y asistentes con IA en un solo ecosistema. Lo implementamos en semanas; tu gente lo siente desde el primer día.
+  lead: Telemedicina 24/7, salud mental, seguimiento de pacientes crónicos y asistentes con IA, integrados en un ecosistema de salud digital para cuidar a tus colaboradores.
   botonAsistente: Conversa con Sol
   preguntaAsistente: ¿Qué incluye Medismart Empresas?
   checks:
@@ -30,31 +30,31 @@ confianza:
 cifras:
   asistente: Estos números son personas reales que hoy tienen un médico a un toque.
   eyebrow: Cifras Medismart
-  frase: Desde la primera consulta hasta el impacto en tu organización, ya acompañamos a millones de personas en Latinoamérica.
+  frase: "Impulsamos la salud digital en tu empresa: ya acompañamos a millones de personas en Latinoamérica."
   mostrar: [personas, paises, especialidades, atencion]
 
 ecosistema:
   asistente: Cuatro pilares, una sola experiencia. ¿Te cuento cuál le sirve más a tu equipo?
   preguntaAsistente: ¿Cuál pilar le sirve más a mi empresa?
   eyebrow: Nuestro ecosistema de salud digital
-  titulo: Cuatro pilares. Una sola experiencia para tu gente.
-  lead: Cada pilar resuelve un momento distinto en la vida de tus colaboradores. Juntos, forman una red que previene, acompaña y resuelve.
+  titulo: Cuatro pilares. Una mejor salud para tu equipo.
+  lead: Cada pilar incluye servicios que responden a diversas necesidades de salud. Juntos, forman una red que previene, acompaña y resuelve.
 
 agentes:
   asistente: Esta es mi familia. Cada uno tiene un oficio distinto, y todos trabajamos para tu equipo.
   eyebrow: Innovación y tecnología
   titulo: Conoce a Sol y su familia de asistentes IA.
-  lead: Cada agente tiene un oficio. Juntos agendan, recuerdan, explican y acompañan, para que tus equipos de salud y de personas se enfoquen en lo importante.
+  lead: Cada agente tiene un oficio. Juntos agendan, recuerdan, explican y acompañan, simplificando la gestión diaria de tu equipo.
   smartcheck:
     titulo: Un chequeo preventivo que cabe en el bolsillo.
-    texto: SmartCheck evalúa factores de riesgo en minutos desde el celular y convierte los resultados en un plan de acción para cada colaborador, con alertas tempranas para tu equipo de salud.
-    boton: Explorar agentes IA
+    texto: SmartCheck permite a tus colaboradores medir sus signos vitales en 30 segundos con la cámara de cualquier dispositivo, facilitando la detección temprana de alteraciones de salud.
+    boton: Conoce nuestra tecnología
 
 personas:
   asistente: Detrás de cada respuesta mía hay un equipo humano de primer nivel.
   eyebrow: Las personas detrás de Medismart
-  titulo: Tecnología con rostro humano.
-  lead: "Médicos, psicólogas, enfermeras, ingenieros y diseñadores con un mismo propósito: que cuidarse sea simple."
+  titulo: Una forma más humana de cuidar.
+  lead: "Médicos, psicólogos, enfermeros, ingenieros y diseñadores con un mismo propósito: que cuidarse sea más simple."
   enlace: { texto: Conoce a nuestro equipo, href: /nuestro-equipo }
   fotos:
     - { etiqueta: Equipo médico, src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=80", alt: Médica del equipo Medismart, ancho: 600, alto: 720 }
@@ -66,8 +66,9 @@ cierre:
   asistente: ¿Lo agendamos? Te tomará menos de un minuto.
   preguntaAsistente: Quiero agendar una demo
   eyebrow: Agenda una demo
-  titulo: 30 minutos para ver cómo cuidar mejor a tu equipo.
-  lead: Conoce la plataforma funcionando, explora el dashboard de RR.HH. y descubre métricas de bienestar de tu industria. Sin compromiso.
+  titulo: Conoce nuestra plataforma en una sesión de 30 min.
+  lead: Descubre la plataforma en funcionamiento, explora el dashboard de RR.HH. y revisa métricas de bienestar de tu industria.
+  boton: Agendar demo
   botonAsistente: Pregúntale a Sol
   datos:
     - { icono: clock, texto: 30 minutos }

@@ -18,7 +18,7 @@
   categoria: salud
   lectura: 5 min
   titulo: "Hipertensión: el enemigo silencioso que se controla con hábitos"
-  resumen: Qué cifras mirar, cada cuánto medirse y cuándo consultar.
+  resumen: Conoce los valores de presión arterial y cuándo consultar.
   foto: https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80
   href: "#"
 
@@ -34,15 +34,15 @@
   categoria: innovacion
   lectura: 4 min
   titulo: "IA en salud: qué puede hacer un asistente y qué no"
-  resumen: Los límites claros que nos pusimos al diseñar a Sol y su familia.
+  resumen: Los límites claros que abordamos al diseñar a Sol y su familia.
   foto: https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=900&q=80
   href: "#"
 
 - id: pausas-activas
   categoria: bienestar
   lectura: 3 min
-  titulo: "Pausas activas: tres minutos que cambian la jornada"
-  resumen: Ejercicios simples para hacer en el escritorio o en terreno.
+  titulo: "Pausas activas: tres minutos que cambian el día"
+  resumen: Ejercicios simples para hacer durante la jornada laboral.
   foto: https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=80
   href: "#"
 

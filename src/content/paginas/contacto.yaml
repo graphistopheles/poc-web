@@ -11,12 +11,12 @@ hero:
 
 formulario:
   titulo: Agenda tu demo de 30 minutos
-  subtitulo: Sin compromiso · confirmación inmediata
+  subtitulo: 100 % online · Confirmación inmediata
   rangos: [1 a 50, 51 a 200, 201 a 500, 501 a 1.000, Más de 1.000]
-  placeholderMensaje: "Ej: reducir ausentismo, sumar salud mental, beneficio para turnos…"
+  placeholderMensaje: "Ej: reducir el ausentismo, fortalecer la salud mental, ampliar los beneficios de salud…"
   privacidad: Acepto la política de privacidad y el tratamiento de mis datos de contacto.
-  boton: Agendar mi demo
-  micro: Recibirás la invitación en tu calendario de trabajo.
+  boton: Agendar demo
+  micro: Recibirás la invitación en tu calendario corporativo.
   exito:
     titulo: ¡Listo! Tu demo está en camino.
     texto: Te enviamos la invitación a tu correo. Mientras tanto, puedes conocer a la familia de agentes IA.
@@ -26,9 +26,9 @@ formulario:
 pasos:
   asistente: ¿Prefieres resolver una duda rápida? Escríbeme y te respondo al tiro.
   eyebrow: Qué pasa después
-  titulo: De la demo al lanzamiento en semanas.
+  titulo: De la demo al lanzamiento en pocas semanas.
   items:
     - { titulo: Demo de 30 minutos, texto: "Conoces la plataforma y el dashboard de RR.HH." }
-    - { titulo: Propuesta a medida, texto: "Elegimos juntos los pilares para tu dotación." }
-    - { titulo: Implementación, texto: "Entre 2 y 4 semanas, con un equipo dedicado." }
-    - { titulo: Lanzamiento, texto: "Comunicación interna y tu equipo atendiéndose 24/7." }
+    - { titulo: Propuesta a medida, texto: "Elegimos juntos los servicios que tu empresa necesita." }
+    - { titulo: Implementación, texto: "Entre 2 y 4 semanas, con un equipo especializado." }
+    - { titulo: Lanzamiento, texto: "Activamos los servicios y apoyamos la comunicación interna." }

@@ -193,7 +193,7 @@ const letras = ['a', 'b', 'c', 'd'];
       <h2 class="t-display" data-split set:html={cierre.titulo} />
       <p class="t-lead" data-reveal>{cierre.lead}</p>
       <div class="cta__actions" data-reveal>
-        <a class="btn btn--light btn--lg" href={g.urlDemo} data-magnetic>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
+        <a class="btn btn--light btn--lg" href={g.urlDemo} data-magnetic>{cierre.boton ?? g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
         <button class="btn btn--ghost btn--lg btn--catalina" type="button" data-cata-open data-cata-ask={cierre.preguntaAsistente}>
           <span class="btn__av"><img src="/assets/agentes/sol.svg" width="40" height="40" alt="" /></span>{cierre.botonAsistente}
         </button>

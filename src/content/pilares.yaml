@@ -9,7 +9,7 @@
   icono: stethoscope
   titulo: Telemedicina y prevención
   nombreCorto: Telemedicina y prevención
-  resumen: Un médico a un toque, a cualquier hora. Atención inmediata, salud mental y seguimiento continuo para que nadie postergue su salud.
+  resumen: Un médico a un clic, a cualquier hora. Atención inmediata, salud mental y seguimiento continuo para cuidar a tu equipo.
   foto: https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80
   home:
     alt: Médico usando su celular para una consulta remota
@@ -23,48 +23,48 @@
   servicios:
     alt: Médico atendiendo desde su celular
     asistente: "Medicina general 24/7: tu equipo se atiende en minutos, sin salir de su lugar."
-    lead: Un médico a un toque, a cualquier hora. Atención inmediata, salud mental y seguimiento continuo para que nadie postergue su salud.
+    lead: Un médico a un clic de distancia. Atención inmediata, salud mental y prevención para cuidar a tu equipo.
     features:
-      - { titulo: Medicina general 24/7, texto: "Videoconsulta en minutos, todos los días del año." }
-      - { titulo: Salud mental, texto: "Psicólogos, programas preventivos y apoyo CEAL-SM." }
-      - { titulo: Pacientes crónicos, texto: "Controles, recordatorios y seguimiento con Pía." }
-      - { titulo: Exámenes y chequeos, texto: "Órdenes médicas y lectura simple con Clara." }
+      - { titulo: Atención médica 24/7, texto: "Videoconsultas en minutos, todos los días del año." }
+      - { titulo: Salud mental laboral, texto: "Psicólogos, programas preventivos y apoyo CEAL-SM." }
+      - { titulo: Pacientes crónicos, texto: "Controles y recordatorios con nuestra asistente Pía." }
+      - { titulo: Exámenes y chequeos, texto: "Lectura de exámenes con nuestra asistente Clara." }
     tarjeta: { icono: video, titulo: Médico disponible, detalle: Espera promedio · menos de 5 min, posicion: at-tr }
     pasos:
       eyebrow: Cómo funciona
       titulo: De la primera consulta al impacto en tu organización.
       items:
-        - { titulo: Ingreso, texto: "El colaborador entra a la app con sus datos, sin trámites." }
-        - { titulo: Agendamiento, texto: "Atención inmediata o con hora, por app o por WhatsApp con Lía." }
+        - { titulo: Ingreso, texto: "El colaborador entra a la plataforma con sus datos." }
+        - { titulo: Agendamiento, texto: "Reserva de hora en la plataforma o por WhatsApp con Lía." }
         - { titulo: Videollamada, texto: "Consulta con un profesional inscrito en la Superintendencia." }
-        - { titulo: Informe médico, texto: "Diagnóstico, receta y licencia electrónica cuando corresponde." }
-        - { titulo: Impacto, texto: "RR.HH. ve métricas agregadas de uso y bienestar." }
+        - { titulo: Informe médico, texto: "Diagnóstico, receta y licencia médica electrónica." }
+        - { titulo: Impacto, texto: "RR. HH. accede a métricas agregadas de uso y bienestar." }
 
 - id: especializadas
   numero: "02"
   icono: file-search
   titulo: Soluciones especializadas
   nombreCorto: Soluciones especializadas
-  resumen: Teleperitaje y herramientas digitales para organizaciones y prestadores que necesitan precisión, trazabilidad y velocidad.
+  resumen: Teleperitaje y herramientas digitales para organizaciones y prestadores que necesitan precisión, trazabilidad y agilidad.
   foto: https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80
   home:
     alt: Profesional de salud revisando información clínica en pantalla
     lista:
-      - Teleperitaje médico a distancia
+      - Teleperitaje médico online
       - Monitoreo inteligente de licencias médicas
-      - Software para centros médicos
+      - Software de gestión para centros médicos
       - Reportería para equipos de RR.HH.
     enlace: Conocer Soluciones especializadas
     tarjeta: { icono: scan-line, titulo: Caso LM-20481, detalle: En seguimiento · Informe listo }
   servicios:
     alt: Profesional revisando información clínica
     asistente: Teo, mi hermano, es experto en teleperitaje. Ordena cada caso con precisión.
-    lead: Teleperitaje y herramientas digitales para organizaciones y prestadores que necesitan precisión, trazabilidad y velocidad.
+    lead: Teleperitaje y herramientas digitales para optimizar los procesos de organizaciones y prestadores de salud.
     features:
-      - { titulo: Teleperitaje médico, texto: "Evaluaciones a distancia con informes completos." }
+      - { titulo: Teleperitaje médico, texto: "Evaluaciones online con informes detallados." }
       - { titulo: Monitoreo de licencias, texto: "Seguimiento inteligente de licencias médicas." }
-      - { titulo: SaaS para centros médicos, texto: "Agenda y atención en orden con Sara." }
-      - { titulo: Reportería, texto: "Paneles de gestión para RR.HH. y prestadores." }
+      - { titulo: SaaS para centros médicos, texto: "Gestión de agendas y atenciones con nuestra asistente Sara." }
+      - { titulo: Reportes de gestión, texto: "Paneles de gestión para RR.HH. y prestadores." }
     tarjeta: { imagen: /assets/agentes/teo.svg, titulo: Caso LM-20481 · completo, detalle: Teo preparó el informe pericial, posicion: at-bl }
 
 - id: mascotas
@@ -72,25 +72,25 @@
   icono: paw-print
   titulo: Salud y bienestar animal
   nombreCorto: Bienestar animal
-  resumen: Porque las mascotas también son familia. Con Mundo Mascotas, tu equipo cuida a quienes lo esperan en casa.
+  resumen: Porque las mascotas también son familia. Con Mundo Mascotas, tu equipo cuida a quienes los esperan en casa.
   foto: https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1200&q=80
   home:
     alt: Perro sonriente sobre fondo azul
     lista:
-      - Orientación veterinaria remota
+      - Orientación veterinaria online
       - Controles, vacunas y recordatorios
       - Beneficios en red de convenios
-    enlace: Conocer Bienestar animal
+    enlace: Conocer Salud y bienestar animal
     tarjeta: { icono: calendar-check, titulo: Control veterinario, detalle: Vie 15 abr · 10:00 · Tobby }
   servicios:
     alt: Perro sonriente
     asistente: ¡Las mascotas también son familia! Este beneficio encanta a los equipos.
-    lead: Porque las mascotas también son familia. Con los servicios y programas de Mundo Mascotas, tu equipo cuida a quienes lo esperan en casa.
+    lead: El bienestar de tu equipo también incluye a sus mascotas. Con Mundo Mascotas, cuidamos a sus compañeros de vida.
     features:
-      - { titulo: Orientación veterinaria, texto: "Consultas remotas para resolver dudas a tiempo." }
-      - { titulo: Controles y vacunas, texto: "Recordatorios para no olvidar ninguna fecha." }
+      - { titulo: Orientación veterinaria, texto: "Atenciones online para resolver dudas a tiempo." }
+      - { titulo: Controles y vacunas, texto: "Recordatorios para no olvidar sus citas veterinarias." }
       - { titulo: Red de convenios, texto: "Beneficios en clínicas y tiendas asociadas." }
-      - { titulo: Programas de bienestar, texto: "Contenidos y campañas para tenencia responsable." }
+      - { titulo: Programas de bienestar, texto: "Contenidos y campañas de tenencia responsable." }
     tarjeta: { icono: calendar-check, titulo: Control veterinario, detalle: Vie 15 abr · 10:00 · Tobby, posicion: at-tr }
 
 - id: farmacias
@@ -98,23 +98,23 @@
   icono: pill
   titulo: Farmacias y servicios complementarios
   nombreCorto: Farmacias y complementarios
-  resumen: Medicamentos y beneficios sin vueltas. Del diagnóstico a la receta y de la receta a la puerta de la casa.
+  resumen: Medicamentos y beneficios al alcance de tu equipo, desde la receta médica hasta el despacho a domicilio.
   foto: https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80
   home:
     alt: Medicamentos sobre fondo naranjo
     lista:
-      - Descuentos en farmacias en convenio
-      - Recetas electrónicas y despacho
-      - Beneficios y servicios complementarios
+      - Descuentos en farmacias asociadas
+      - Recetas electrónicas
+      - Envío de medicamentos a domicilio
     enlace: Conocer Farmacias y servicios
-    tarjeta: { icono: pill, titulo: Tu receta está lista, detalle: Despacho hoy · 18:00 a 20:00 }
+    tarjeta: { icono: pill, titulo: Tu pedido está listo, detalle: Despacho hoy · 18:00 a 20:00 }
   servicios:
     alt: Medicamentos
     asistente: De la receta a la puerta de la casa, sin vueltas.
-    lead: Acceso a medicamentos, beneficios y otras soluciones que completan el cuidado de tu equipo.
+    lead: Acceso a medicamentos y beneficios para completar el cuidado de tu equipo.
     features:
-      - { titulo: Descuentos en farmacias, texto: "Precios preferentes en farmacias en convenio." }
+      - { titulo: Descuentos en farmacias, texto: "Precios preferentes en farmacias asociadas." }
       - { titulo: Receta electrónica, texto: "Emitida en la consulta, lista para usar." }
       - { titulo: Despacho a domicilio, texto: "Medicamentos en la puerta de la casa." }
       - { titulo: Servicios complementarios, texto: "Beneficios adicionales para cada etapa." }
-    tarjeta: { icono: pill, titulo: Tu receta está lista, detalle: Despacho hoy · 18:00 a 20:00, posicion: at-bl }
+    tarjeta: { icono: pill, titulo: Tu pedido está listo, detalle: Despacho hoy · 18:00 a 20:00, posicion: at-bl }
