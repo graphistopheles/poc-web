@@ -76,6 +76,7 @@ footer:
 # Banda de cierre que aparece al final de varias páginas
 banda-demo:
   asistente: ¿Te ayudo a agendar una demo? Son solo 30 minutos.
+  asistenteCorto: Agenda una demo conmigo
   titulo: Revisa cómo se vería Medismart en tu empresa.
   texto: En una demo de 30 minutos, conoce nuestra plataforma en funcionamiento y explora el dashboard de RR. HH.
   botonAsistente: Pregúntale a Sol
@@ -91,6 +92,10 @@ asistente:
     - ¿Cómo protegen los datos?
     - Conocer a los agentes IA
   nota: Sol responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.
+  # Barra inferior de Sol en mobile (en desktop Sol sigue flotando con su burbuja)
+  barra:
+    modo: contexto            # contexto: frase corta por sección (asistenteCorto) · generico: siempre la misma
+    generico: Pregúntame lo que necesites   # máx. ~28 caracteres para que quepa en una línea
 
 # Pantalla de carga con el isotipo (aparece al entrar a cada página)
 cargador:

@@ -5,6 +5,7 @@ seo:
 
 hero:
   asistente: WikiDoc es nuestra biblioteca de salud. Todo revisado por el equipo médico.
+  asistenteCorto: Pregúntame sobre salud
   chip: WikiDoc
   titulo: Nuestro blog de <span class="grad-text">salud y bienestar.</span>
   lead: Artículos escritos y revisados por nuestro equipo médico, dirigidos a pacientes, líderes y equipos de RR. HH.
@@ -12,6 +13,7 @@ hero:
 
 listado:
   asistente: ¿Buscas algo en particular? Prueba los filtros o pregúntame.
+  asistenteCorto: ¿Buscas un tema?
   leer: Leer artículo
   vacio: No encontramos artículos con ese término. Prueba con otra palabra o pregúntale a Sol.
   categorias:

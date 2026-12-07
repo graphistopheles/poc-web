@@ -5,6 +5,7 @@ seo:
 
 hero:
   asistente: Bienvenido. Aquí te cuento quiénes somos y por qué las empresas confían en nosotros.
+  asistenteCorto: ¿Quiénes somos?
   migas: [Sobre nosotros]
   titulo: Hacemos que cuidarse sea <span class="grad-text">simple.</span>
   lead: Nacimos para acercar la salud a las personas, estén donde estén. Hoy somos el aliado de salud digital de empresas y aseguradoras en Latinoamérica.
@@ -19,6 +20,7 @@ subnav:
 
 quienesSomos:
   asistente: "Todo empezó con una idea simple: que nadie postergue su salud por falta de tiempo."
+  asistenteCorto: Conoce nuestra historia
   eyebrow: ¿Quiénes somos?
   titulo: Acercamos la salud a tu organización.
   lead: Somos un ecosistema de salud digital que une telemedicina, prevención y tecnología en una sola experiencia.
@@ -34,6 +36,7 @@ quienesSomos:
 # Sección de equipo por áreas (se mantiene aquí; el mosaico completo vive en /nuestro-equipo)
 equipo:
   asistente: Este es el equipo que me enseña todo lo que sé.
+  asistenteCorto: Pregúntame por el equipo
   eyebrow: Nuestro equipo
   titulo: Las personas detrás de Medismart.
   lead: "Profesionales de distintas disciplinas unidos por un mismo compromiso: el bienestar de cada usuario."
@@ -46,6 +49,7 @@ equipo:
 
 impacto:
   asistente: Mueve los controles y mira cuánto podría ahorrar tu empresa en ausentismo.
+  asistenteCorto: Calcula tu ahorro
   preguntaAsistente: ¿Cómo se calcula el ahorro por ausentismo?
   eyebrow: Nuestro impacto
   titulo: Cuidar a tu equipo es una buena inversión.
@@ -59,12 +63,14 @@ impacto:
 
 casos:
   asistente: Estas historias son mis favoritas. Equipos que hoy se sienten más cuidados.
+  asistenteCorto: Conoce casos de éxito
   eyebrow: Casos de éxito
   titulo: Empresas que ya ven resultados.
   lead: "Distintas industrias, un mismo resultado: más acceso a la salud y menos ausencias laborales."
 
 ciberseguridad:
   asistente: Tus datos están protegidos por diseño. La empresa nunca ve fichas clínicas individuales.
+  asistenteCorto: ¿Cómo cuidamos los datos?
   preguntaAsistente: ¿Cómo protegen los datos?
   eyebrow: Ciberseguridad
   titulo: Tus datos, siempre protegidos.
@@ -81,6 +87,7 @@ ciberseguridad:
 
 actualidad:
   asistente: Lo último de Medismart. ¡Mi familia sale en las noticias!
+  asistenteCorto: Lo último de Medismart
   eyebrow: Actualidad Medismart
   titulo: Sigue de cerca nuestras novedades.
   enlace: { texto: Revisa nuestras Redes Sociales, href: /wikidoc }

@@ -60,7 +60,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   const mq = matchMedia('(max-width: 39.99rem)');
   const isMobile = () => mq.matches;
   const inBar = () => isMobile() && !!dockSlot;
-  const freeSize = () => (inBar() ? 52 : isMobile() ? 72 : 96);
+  const freeSize = () => (inBar() ? 48 : isMobile() ? 72 : 96);
   function slotPoint() {
     const r = dockSlot.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -220,7 +220,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   if (!perches.length) {
     // Páginas internas: saluda al llegar
     const first = document.querySelector('[data-cata-say]');
-    gsap.delayedCall(1.6, () => first && say(first.dataset.cataSay, first.dataset.cataAsk));
+    gsap.delayedCall(1.6, () => first && say(first.dataset.cataSay, first.dataset.cataAsk, first.dataset.cataShort));
   }
 
   /* ---------- Gestos del personaje ---------- */
@@ -282,18 +282,23 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   st.dismissedTexts = new Set();
 
   // En mobile, la frase de cada sección se muestra dentro de la barra inferior
+  // Dos variantes en prueba (data-mode en .cdock, ver sitio.yaml → asistente.barra):
+  //  - contexto: frase corta de cada sección (data-cata-short); si no hay, la genérica
+  //  - generico: siempre la misma frase; solo cambia la pregunta que abre el panel
   let dockSwap;
-  function sayInBar(text, ask) {
-    if (!text || text === dockText.textContent) return;
+  const dockGeneric = dockBar?.dataset.generic || '';
+  function sayInBar(text, ask, short) {
     dockBtn.dataset.cataAsk = ask || '';
+    text = dockBar.dataset.mode === 'contexto' ? (short || dockGeneric) : dockGeneric;
+    if (!text || text === dockText.textContent) return;
     clearTimeout(dockSwap);
     if (reduce) { dockText.textContent = text; return; }
     dockText.classList.add('is-swap');
     dockSwap = setTimeout(() => { dockText.textContent = text; dockText.classList.remove('is-swap'); }, 200);
   }
 
-  function say(text, ask = '') {
-    if (inBar()) { sayInBar(text, ask); return; }
+  function say(text, ask = '', short = '') {
+    if (inBar()) { sayInBar(text, ask, short); return; }
     if (!text || st.open || st.muted || Date.now() < st.dismissedUntil || st.dismissedTexts.has(text)) return;
     if (!st.docked) { st.pendingSay = { text, ask }; return; }
     if (text === st.lastSay && bubble.classList.contains('is-on')) return;
@@ -360,8 +365,8 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
       trigger: sec,
       start: 'top 55%',
       end: 'bottom 55%',
-      onEnter: () => st.shown && say(sec.dataset.cataSay, sec.dataset.cataAsk),
-      onEnterBack: () => st.shown && say(sec.dataset.cataSay, sec.dataset.cataAsk),
+      onEnter: () => st.shown && say(sec.dataset.cataSay, sec.dataset.cataAsk, sec.dataset.cataShort),
+      onEnterBack: () => st.shown && say(sec.dataset.cataSay, sec.dataset.cataAsk, sec.dataset.cataShort),
     });
   });
 

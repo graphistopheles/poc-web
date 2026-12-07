@@ -11,12 +11,14 @@ hero:
 
 familia:
   asistente: Elige a cualquiera de mi familia para conocer su oficio. Yo me quedo aquí por si me necesitas.
+  asistenteCorto: Conoce a mi familia IA
   eyebrow: Sol y la familia
   titulo: Un oficio para cada momento de la salud.
   lead: Selecciona un agente para conocer su personalidad, qué hace y en qué canales acompaña a tu equipo.
 
 funciones:
   asistente: "Así trabajamos: beneficios, soporte, orientación y conexión con cada servicio."
+  asistenteCorto: ¿Qué hacen los agentes?
   eyebrow: Conoce sus funciones
   titulo: Menos trámites. Más bienestar.
   lead: Los agentes resuelven la gestión diaria para que las personas lleguen antes al profesional que necesitan.
@@ -28,6 +30,7 @@ funciones:
 
 smartcheck:
   asistente: Siempre trabajamos con supervisión médica. La IA ayuda; las decisiones clínicas son de los profesionales.
+  asistenteCorto: ¿Quién supervisa a la IA?
   titulo: Un chequeo preventivo que cabe en el bolsillo.
   lead: Con SmartCheck, tus colaboradores pueden medir sus signos vitales en 30 segundos con la cámara de un dispositivo.
   checks:

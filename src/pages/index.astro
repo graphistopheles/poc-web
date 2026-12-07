@@ -16,7 +16,7 @@ const letras = ['a', 'b', 'c', 'd'];
 ---
 <Base seo={p.seo} pagina="home">
   <!-- 1 · BIENVENIDA + CATALINA -->
-  <section class="hero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente}>
+  <section class="hero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente} data-cata-short={hero.asistenteCorto}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
 
@@ -70,7 +70,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 2 · ORGANIZACIONES QUE CONFÍAN EN NOSOTROS -->
-  <section class="trust" data-theme="light" data-cata-say={confianza.asistente}>
+  <section class="trust" data-theme="light" data-cata-say={confianza.asistente} data-cata-short={confianza.asistenteCorto}>
     <div class="container trust__inner">
       <p class="trust__label" data-reveal>{confianza.etiqueta}</p>
       <div class="marquee trust__marquee" data-marquee>
@@ -82,7 +82,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 3 · CIFRAS MEDISMART -->
-  <section class="sec figures" data-theme="light" data-cata-say={p.cifras.asistente}>
+  <section class="sec figures" data-theme="light" data-cata-say={p.cifras.asistente} data-cata-short={p.cifras.asistenteCorto}>
     <div class="container">
       <p class="eyebrow" data-reveal>{p.cifras.eyebrow}</p>
       <p class="figures__statement t-h1" data-scrub-words>{p.cifras.frase}</p>
@@ -91,7 +91,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 4 · NUESTRO ECOSISTEMA DE SALUD DIGITAL -->
-  <section class="sec eco" id="ecosistema" data-theme="light" data-cata-say={ecosistema.asistente} data-cata-ask={ecosistema.preguntaAsistente}>
+  <section class="sec eco" id="ecosistema" data-theme="light" data-cata-say={ecosistema.asistente} data-cata-short={ecosistema.asistenteCorto} data-cata-ask={ecosistema.preguntaAsistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{ecosistema.eyebrow}</p>
@@ -122,7 +122,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 5 · INNOVACIÓN Y TECNOLOGÍA · AGENTES IA -->
-  <section class="sec sec--lg family theme-dark grain" id="agentes" data-theme="dark" data-cata-say={p.agentes.asistente}>
+  <section class="sec sec--lg family theme-dark grain" id="agentes" data-theme="dark" data-cata-say={p.agentes.asistente} data-cata-short={p.agentes.asistenteCorto}>
     <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
     <div class="container family__inner">
       <div class="sec-head sec-head--center">
@@ -163,7 +163,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 6 · LAS PERSONAS DETRÁS DE MEDISMART -->
-  <section class="sec people" data-theme="light" data-cata-say={personas.asistente}>
+  <section class="sec people" data-theme="light" data-cata-say={personas.asistente} data-cata-short={personas.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{personas.eyebrow}</p>
@@ -186,7 +186,7 @@ const letras = ['a', 'b', 'c', 'd'];
   </section>
 
   <!-- 7 · CIERRE · AGENDA UNA DEMO -->
-  <section class="sec sec--lg cta theme-dark grain" data-theme="dark" data-cata-say={cierre.asistente} data-cata-ask={cierre.preguntaAsistente}>
+  <section class="sec sec--lg cta theme-dark grain" data-theme="dark" data-cata-say={cierre.asistente} data-cata-short={cierre.asistenteCorto} data-cata-ask={cierre.preguntaAsistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="container container--narrow cta__inner">
       <p class="eyebrow" data-reveal>{cierre.eyebrow}</p>

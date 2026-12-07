@@ -6,6 +6,7 @@ seo:
 
 hero:
   asistente: "Hola, soy Sol. Te acompaño en este recorrido: pregúntame lo que quieras sobre Medismart."
+  asistenteCorto: Pregúntame sobre Medismart
   chip: { texto: Nuevo · Sol y su familia de agentes IA, href: /agentes-ia }
   titulo: Cuando tu equipo está bien, tu empresa <span class="grad-text">avanza.</span>
   lead: Telemedicina 24/7, salud mental, seguimiento de pacientes crónicos y asistentes con IA, integrados en un ecosistema de salud digital para cuidar a tus colaboradores.
@@ -25,16 +26,19 @@ hero:
 
 confianza:
   asistente: Aseguradoras y empresas líderes ya confían en nosotros para cuidar a su gente.
+  asistenteCorto: ¿Con quién trabajamos?
   etiqueta: Organizaciones que confían en nosotros
 
 cifras:
   asistente: Estos números son personas reales que hoy tienen un médico a un toque.
+  asistenteCorto: Pregúntame por las cifras
   eyebrow: Cifras Medismart
   frase: "Impulsamos la salud digital en tu empresa: ya acompañamos a millones de personas en Latinoamérica."
   mostrar: [personas, paises, especialidades, atencion]
 
 ecosistema:
   asistente: Cuatro pilares, una sola experiencia. ¿Te cuento cuál le sirve más a tu equipo?
+  asistenteCorto: ¿Qué pilar te sirve más?
   preguntaAsistente: ¿Cuál pilar le sirve más a mi empresa?
   eyebrow: Nuestro ecosistema de salud digital
   titulo: Cuatro pilares. Una mejor salud para tu equipo.
@@ -42,6 +46,7 @@ ecosistema:
 
 agentes:
   asistente: Esta es mi familia. Cada uno tiene un oficio distinto, y todos trabajamos para tu equipo.
+  asistenteCorto: Conoce a los agentes IA
   eyebrow: Innovación y tecnología
   titulo: Conoce a Sol y su familia de asistentes IA.
   lead: Cada agente tiene un oficio. Juntos agendan, recuerdan, explican y acompañan, simplificando la gestión diaria de tu equipo.
@@ -52,6 +57,7 @@ agentes:
 
 personas:
   asistente: Detrás de cada respuesta mía hay un equipo humano de primer nivel.
+  asistenteCorto: Pregúntame por el equipo
   eyebrow: Las personas detrás de Medismart
   titulo: Una forma más humana de cuidar.
   lead: "Médicos, psicólogos, enfermeros, ingenieros y diseñadores con un mismo propósito: que cuidarse sea más simple."
@@ -64,6 +70,7 @@ personas:
 
 cierre:
   asistente: ¿Lo agendamos? Te tomará menos de un minuto.
+  asistenteCorto: Agenda una demo conmigo
   preguntaAsistente: Quiero agendar una demo
   eyebrow: Agenda una demo
   titulo: Conoce nuestra plataforma en una sesión de 30 min.

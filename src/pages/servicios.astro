@@ -14,7 +14,7 @@ const pilares = await getPilares();
 const { hero } = p;
 ---
 <Base seo={p.seo} pagina="servicios">
-  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente} data-cata-ask={hero.preguntaAsistente}>
+  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente} data-cata-short={hero.asistenteCorto} data-cata-ask={hero.preguntaAsistente}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container phero__inner">
@@ -36,7 +36,7 @@ const { hero } = p;
   </nav>
 
   {pilares.map(({ id, data: pl }, i) => (
-    <section class="sec pillar" id={id} data-theme="light" data-cata-say={pl.servicios.asistente}>
+    <section class="sec pillar" id={id} data-theme="light" data-cata-say={pl.servicios.asistente} data-cata-short={pl.servicios.asistenteCorto}>
       <div class="container">
         <div class:list={['split', { 'split--rev': i % 2 === 1 }]}>
           <div class="split__copy">
@@ -67,7 +67,7 @@ const { hero } = p;
   ))}
 
   <!-- FAQ -->
-  <section class="sec" data-theme="light" data-cata-say={p.faq.asistente}>
+  <section class="sec" data-theme="light" data-cata-say={p.faq.asistente} data-cata-short={p.faq.asistenteCorto}>
     <div class="container">
       <div class="split" style="align-items: start">
         <div class="split__copy">

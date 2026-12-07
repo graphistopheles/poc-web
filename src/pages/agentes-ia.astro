@@ -40,7 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- Sol y la familia -->
-  <section class="sec" id="familia" data-theme="light" data-cata-say={familia.asistente}>
+  <section class="sec" id="familia" data-theme="light" data-cata-say={familia.asistente} data-cata-short={familia.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{familia.eyebrow}</p>
@@ -85,7 +85,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- Conoce sus funciones -->
-  <section class="sec" data-theme="light" data-cata-say={funciones.asistente}>
+  <section class="sec" data-theme="light" data-cata-say={funciones.asistente} data-cata-short={funciones.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{funciones.eyebrow}</p>
@@ -104,7 +104,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- SmartCheck + IA responsable -->
-  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={sc.asistente}>
+  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={sc.asistente} data-cata-short={sc.asistenteCorto}>
     <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
     <div class="container" style="position: relative; z-index: 2">
       <div class="split">

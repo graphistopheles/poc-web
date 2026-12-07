@@ -23,6 +23,7 @@
   servicios:
     alt: Médico atendiendo desde su celular
     asistente: "Medicina general 24/7: tu equipo se atiende en minutos, sin salir de su lugar."
+    asistenteCorto: Pregunta por telemedicina
     lead: Un médico a un clic de distancia. Atención inmediata, salud mental y prevención para cuidar a tu equipo.
     features:
       - { titulo: Atención médica 24/7, texto: "Videoconsultas en minutos, todos los días del año." }
@@ -59,6 +60,7 @@
   servicios:
     alt: Profesional revisando información clínica
     asistente: Teo, mi hermano, es experto en teleperitaje. Ordena cada caso con precisión.
+    asistenteCorto: ¿Qué es el teleperitaje?
     lead: Teleperitaje y herramientas digitales para optimizar los procesos de organizaciones y prestadores de salud.
     features:
       - { titulo: Teleperitaje médico, texto: "Evaluaciones online con informes detallados." }
@@ -85,6 +87,7 @@
   servicios:
     alt: Perro sonriente
     asistente: ¡Las mascotas también son familia! Este beneficio encanta a los equipos.
+    asistenteCorto: Pregunta por mascotas
     lead: El bienestar de tu equipo también incluye a sus mascotas. Con Mundo Mascotas, cuidamos a sus compañeros de vida.
     features:
       - { titulo: Orientación veterinaria, texto: "Atenciones online para resolver dudas a tiempo." }
@@ -111,6 +114,7 @@
   servicios:
     alt: Medicamentos
     asistente: De la receta a la puerta de la casa, sin vueltas.
+    asistenteCorto: ¿Cómo llegan los remedios?
     lead: Acceso a medicamentos y beneficios para completar el cuidado de tu equipo.
     features:
       - { titulo: Descuentos en farmacias, texto: "Precios preferentes en farmacias asociadas." }

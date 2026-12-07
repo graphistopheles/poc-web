@@ -56,6 +56,7 @@ const pilares = defineCollection({
     servicios: z.object({
       alt: z.string(),
       asistente: z.string(),
+      asistenteCorto: z.string().optional(), // frase de la barra de Sol en mobile
       lead: z.string(),
       features: z.array(z.object({ titulo: z.string(), texto: z.string() })),
       tarjeta: tarjetaUi,

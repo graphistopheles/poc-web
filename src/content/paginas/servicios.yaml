@@ -6,6 +6,7 @@ seo:
 
 hero:
   asistente: Estos son los cuatro pilares. Si quieres, te ayudo a elegir por dónde partir.
+  asistenteCorto: ¿Por qué pilar partimos?
   preguntaAsistente: ¿Cuál pilar le sirve más a mi empresa?
   migas: [Servicios, Soluciones de salud]
   titulo: Cuatro pilares para cuidar la salud de tu <span class="grad-text">equipo.</span>
@@ -13,6 +14,7 @@ hero:
 
 faq:
   asistente: ¿Te quedó alguna duda? Puedes preguntarme directamente.
+  asistenteCorto: ¿Te quedó alguna duda?
   eyebrow: Preguntas frecuentes
   titulo: Lo que suelen preguntarnos.
   lead: ¿No encuentras tu respuesta? Sol está disponible para ayudarte.

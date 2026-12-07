@@ -5,6 +5,7 @@ seo:
 
 hero:
   asistente: Completa el formulario y te confirmamos la demo al instante. ¡Yo te espero allí!
+  asistenteCorto: Te ayudo con la demo
   migas: [Contacto]
   titulo: Conversemos sobre la salud de tu <span class="grad-text">equipo.</span>
   lead: Agenda una demo de 30 minutos o escríbenos por el canal que prefieras. Te respondemos en menos de un día hábil.
@@ -25,6 +26,7 @@ formulario:
 
 pasos:
   asistente: ¿Prefieres resolver una duda rápida? Escríbeme y te respondo al tiro.
+  asistenteCorto: ¿Una duda? Pregúntame
   eyebrow: Qué pasa después
   titulo: De la demo al lanzamiento en pocas semanas.
   items:

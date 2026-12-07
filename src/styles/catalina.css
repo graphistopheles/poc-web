@@ -226,15 +226,16 @@
 .cpanel__note { padding: var(--s-1) var(--s-3) var(--s-2); font-size: var(--fs-xs); line-height: var(--lh-xs); color: color-mix(in oklab, var(--navy) 48%, var(--paper)); text-align: center; }
 
 /* ---------- Barra inferior (solo mobile) ----------
-   Misma cápsula de vidrio que el header al hacer scroll. Sol se posa en
-   .cdock__slot y se queda quieta: sin deriva ni bamboleo. */
+   Espejo de la barra del header al hacer scroll: misma cápsula de vidrio,
+   8px a los lados, 16px al borde, 64px de alto y 16px de aire interior.
+   Sol se posa en .cdock__slot y se queda quieta: sin deriva ni bamboleo. */
 .cdock { display: none; }
 @media (max-width: 39.99rem) {
   .cdock {
     display: block;
     position: fixed; z-index: var(--z-header);
     left: var(--s-1); right: var(--s-1);
-    bottom: max(var(--s-1), env(safe-area-inset-bottom));
+    bottom: max(var(--s-2), env(safe-area-inset-bottom));
     opacity: 0; visibility: hidden;
     transform: translateY(calc(100% + var(--s-2)));
     transition: transform var(--t-slow) var(--ease-out), opacity var(--t-med) var(--ease-out), visibility 0s linear var(--t-slow);
@@ -242,9 +243,9 @@
   .cdock.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   body.is-locked .cdock, .mosaico-en-escena .cdock { opacity: 0; visibility: hidden; transform: translateY(calc(100% + var(--s-2))); }
   .cdock__bar {
-    display: flex; align-items: center; gap: var(--s-1);
-    width: 100%; min-height: var(--s-8);
-    padding: var(--s-1) var(--s-1) var(--s-1) 0;
+    display: flex; align-items: center; gap: 0.75rem;
+    width: 100%; height: var(--s-8);
+    padding: 0 var(--s-2);
     border-radius: var(--r-pill);
     background: color-mix(in oklab, var(--navy) 72%, transparent);
     border: 1px solid color-mix(in oklab, var(--paper) 10%, transparent);
@@ -256,21 +257,20 @@
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  .cdock__slot { flex: none; align-self: stretch; width: var(--s-7); margin: calc(-1 * var(--s-1)) 0; } /* Sol (JS) se centra aquí */
+  .cdock__slot { flex: none; width: var(--h-sm); height: var(--h-sm); } /* Sol (JS) se centra aquí */
   .cdock__txt { flex: 1; min-width: 0; display: grid; }
   .cdock__name { font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--w-title); }
   .cdock__name span { color: color-mix(in oklab, var(--paper) 64%, transparent); font-weight: var(--w-semi); }
   .cdock__msg {
     font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--w-semi);
     color: color-mix(in oklab, var(--paper) 88%, transparent);
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
-    overflow: hidden; text-wrap: pretty;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     transition: opacity var(--t-med);
   }
   .cdock__msg.is-swap { opacity: 0; }
   .cdock__go {
     flex: none; display: grid; place-items: center;
-    width: var(--h-md); height: var(--h-md); border-radius: 50%;
+    width: var(--h-sm); height: var(--h-sm); border-radius: 50%;
     background: var(--grad-brand-d); color: var(--white);
   }
   .cdock__go svg { width: var(--s-2); height: var(--s-2); }

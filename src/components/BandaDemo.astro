@@ -5,7 +5,7 @@ import { sitio } from '../lib/contenido';
 const b = await sitio('banda-demo');
 const g = await sitio('general');
 ---
-<section class="sec" data-theme="light" data-cata-say={b.asistente} data-cata-ask="Quiero agendar una demo">
+<section class="sec" data-theme="light" data-cata-say={b.asistente} data-cata-short={b.asistenteCorto} data-cata-ask="Quiero agendar una demo">
   <div class="container">
     <div class="band" data-reveal>
       <div class="band__copy">

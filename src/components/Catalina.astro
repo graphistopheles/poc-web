@@ -22,12 +22,12 @@ const c = await sitio('asistente');
 
 <!-- Mobile: barra inferior donde Sol se queda quieta (sin deriva por la pantalla).
      En desktop no se muestra y Sol sigue flotando como siempre. -->
-<div class="cdock" data-cata-dock>
+<div class="cdock" data-cata-dock data-mode={c.barra?.modo ?? 'contexto'} data-generic={c.barra?.generico}>
   <button class="cdock__bar" type="button" data-cata-open data-cata-ask="" aria-controls="cata-panel">
     <span class="cdock__slot" data-cata-slot aria-hidden="true"></span>
     <span class="cdock__txt">
       <span class="cdock__name">{c.nombre} <span>· Asistente IA</span></span>
-      <span class="cdock__msg" data-cata-dock-text>{c.saludoBurbuja}</span>
+      <span class="cdock__msg" data-cata-dock-text>{c.barra?.generico ?? c.saludoBurbuja}</span>
     </span>
     <span class="cdock__go" aria-hidden="true"><Icono n="arrow-up-right" /></span>
   </button>

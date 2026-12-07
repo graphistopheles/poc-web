@@ -45,7 +45,7 @@ const resumen = `${personas.length} personas · ${conPersonas.length} ${conPerso
 <Base seo={p.seo} pagina="sobre-nosotros">
   <link slot="head" rel="preload" as="image" href={manifiesto.poses.derecha ?? Object.values(manifiesto.poses)[0]} />
 
-  <section class="phero theme-dark grain qs-hero" data-theme="dark" data-cata-say={hero.asistente}>
+  <section class="phero theme-dark grain qs-hero" data-theme="dark" data-cata-say={hero.asistente} data-cata-short={hero.asistenteCorto}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="container phero__inner">
@@ -82,7 +82,7 @@ const resumen = `${personas.length} personas · ${conPersonas.length} ${conPerso
     <h2>Equipo Medismart</h2>
   </section>
 
-  <section class="sec" data-theme="light" data-cata-say={cierre.asistente}>
+  <section class="sec" data-theme="light" data-cata-say={cierre.asistente} data-cata-short={cierre.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{cierre.eyebrow}</p>
