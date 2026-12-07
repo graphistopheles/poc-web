@@ -12,3 +12,5 @@ Diagrama Contenidos Sitio Web.png
 public/equipo/
 src/generated/
 .astro/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

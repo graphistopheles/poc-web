@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "nielsen-heuristics-audit": {
+      "commit": "ac3023830834f9c7c181649f31fbfd48c91837d3",
+      "computedHash": "fb1d7ee4affd82d50e461abd9b5786670b8392582fd5f1a015735f6fccc3edd8",
+      "skillPath": "skills/nielsen-heuristics-audit/SKILL.md",
+      "source": "mastepanoski/claude-skills",
+      "sourceType": "github"
+    },
+    "ui-design-review": {
+      "commit": "ac3023830834f9c7c181649f31fbfd48c91837d3",
+      "computedHash": "7e0c92b137cbcca16a15adb6a727b13ded8aa11cacaa8ab021af4becff2f4915",
+      "skillPath": "skills/ui-design-review/SKILL.md",
+      "source": "mastepanoski/claude-skills",
+      "sourceType": "github"
+    },
+    "wcag-accessibility-audit": {
+      "commit": "ac3023830834f9c7c181649f31fbfd48c91837d3",
+      "computedHash": "2f0683dcb123313bf6ff6a26d2fe87e3c7d3a1d08f2df8be15cb7cddf5ea778e",
+      "skillPath": "skills/wcag-accessibility-audit/SKILL.md",
+      "source": "mastepanoski/claude-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
