@@ -12,7 +12,7 @@ general:
   urlDemo: /contacto#demo
   textoDemo: Agenda una demo
   contacto:
-    correo: contacto.empresas@medismart.live
+    correo: contacto@medismart.live
     whatsapp: "56948042543" # sin + ni espacios (se usa en wa.me)
     whatsappVisible: +56 9 4804 2543
     telefono: "+56948042543"
@@ -115,8 +115,11 @@ footer:
     - { titulo: Contacto, href: /contacto }
   legal:
     - { titulo: Política de privacidad, href: /politica-de-privacidad }
-    - { titulo: Términos y condiciones, href: "#" }   # pendiente: falta el texto
-    - { titulo: Tratamiento de datos, href: "/politica-de-privacidad#datos-personales" }   # sección I de la política
+    - { titulo: Términos y condiciones, href: "#" } # pendiente: falta el texto
+    - {
+        titulo: Tratamiento de datos,
+        href: "/politica-de-privacidad#datos-personales",
+      } # sección I de la política
   certificaciones: [CENS, RNPI, Ley 21.719, Ley 21.541]
   uptime: Uptime 99,9%
   redes:

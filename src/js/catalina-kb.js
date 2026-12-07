@@ -114,7 +114,7 @@ const KB = [
   },
   {
     k: ['contacto', 'telefono', 'whatsapp', 'correo', 'email', 'mail', 'hablar', 'ejecutivo', 'horario'],
-    a: `<p>Puedes escribirnos o llamarnos:</p><ul><li>Correo: ${L('mailto:contacto.empresas@medismart.live', 'contacto.empresas@medismart.live')}</li><li>WhatsApp y línea corporativa: +56 9 4804 2543</li><li>Lunes a viernes, de 8:00 a 20:00 h</li></ul>`,
+    a: `<p>Puedes escribirnos o llamarnos:</p><ul><li>Correo: ${L('mailto:contacto@medismart.live', 'contacto@medismart.live')}</li><li>WhatsApp y línea corporativa: +56 9 4804 2543</li><li>Lunes a viernes, de 8:00 a 20:00 h</li></ul>`,
     chips: ['Quiero agendar una demo'],
   },
   {
