@@ -292,6 +292,12 @@
 .ag-facts dt { display: flex; align-items: center; gap: var(--s-1); font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--w-title); color: var(--sky); }
 .ag-facts dt svg { width: 1rem; height: 1rem; }
 .ag-facts dd { margin: 0 0 0 var(--s-3); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-inv-2); }
+/* Texto distinto en mobile (mismo corte que la barra de Sol en catalina.js) */
+.ag-facts .solo-mobile { display: none; }
+@media (max-width: 39.99rem) {
+  .ag-facts .solo-desktop { display: none; }
+  .ag-facts .solo-mobile { display: inline; }
+}
 .ag-detail__origen {
   font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--tx-inv-3);
   padding-top: var(--s-2); border-top: 1px solid var(--line-inv); max-width: 60ch;

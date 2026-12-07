@@ -80,7 +80,8 @@ const agentes = defineCollection({
     plataforma: z.string(),                // dónde trabaja (línea superior de la ficha)
     persona: z.string(),
     queHace: z.string(),
-    donde: z.object({ titulo: z.string(), texto: z.string() }),
+    // textoMobile: versión para pantallas chicas, donde el asistente se comporta distinto
+    donde: z.object({ titulo: z.string(), texto: z.string(), textoMobile: z.string().optional() }),
     limites: z.string(),
     frases: z.array(z.string()).min(1),
     rasgos: z.array(z.string()),

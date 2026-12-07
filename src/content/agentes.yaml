@@ -12,9 +12,9 @@
   rol: Concierge del paciente
   plataforma: Concierge de plataforma
   persona: "La mamá de la familia: cuida, escucha y junta todo lo que el paciente necesita en un solo lugar."
-  queHace: Ayuda de forma transversal. Orienta al paciente sobre sus especialistas, su agenda y su información, y conecta con las otras asistentes cuando hace falta.
-  donde: { titulo: Dónde vive, texto: "En la plataforma del paciente y en el sitio web de Medismart, donde flota como ayuda sin tapar el contenido." }
-  limites: Orienta, pero el diagnóstico es del médico. Si algo es urgente, deriva de inmediato.
+  queHace: Ayuda de forma transversal. Orienta al paciente sobre sus especialistas, su agenda y su información, y conecta con los otros asistentes cuando hace falta.
+  donde: { titulo: Dónde vive, texto: "En la plataforma del paciente y en el sitio web de Medismart, donde flota dinámicamente por la pantalla.", textoMobile: "En la plataforma del paciente y en el sitio web de Medismart, donde te espera en la barra inferior de la pantalla." }
+  limites: Orienta al usuario, pero el diagnóstico corresponde al médico. Ante una urgencia, deriva de inmediato.
   frases:
     - Cuéntame qué necesitas, yo me encargo de ordenarlo.
     - Tranquilo, aquí tienes tus recetas, tus horas y tus resultados en un solo lugar.
@@ -31,7 +31,7 @@
   plataforma: Plataforma de teleperitaje
   persona: Serio, preciso y directo. Respeta el tiempo de quien trabaja con él.
   queHace: Revisa que la documentación esté completa, prepara cada caso para la videoconsulta y muestra en qué etapa está y cuáles son los próximos pasos.
-  donde: { titulo: Dónde vive, texto: "Solo dentro de la plataforma de teleperitaje. Trabaja con peritos y administradores de isapres; no tiene relación directa con pacientes." }
+  donde: { titulo: Dónde vive, texto: "Dentro de la plataforma de teleperitaje. Trabaja con peritos y administradores de isapres; no tiene relación directa con pacientes." }
   limites: Orienta el proceso. La evaluación y el informe los emite siempre un perito médico.
   frases:
     - "Caso completo. Falta un documento: certificado de alta."
@@ -46,9 +46,9 @@
   nombre: Sara
   rol: SaaS de centros médicos
   plataforma: SaaS de centros médicos
-  persona: Formal, organizada y confiable. Sabe de medicina lo justo y de orden todo.
+  persona: Formal, organizada y confiable. Sabe de gestión médica y tiene todo en orden.
   queHace: Agenda y reagenda citas, busca pacientes, avisa de conflictos de horario y muestra los pendientes del día, pagos por cobrar y convenios por vencer.
-  donde: { titulo: Dónde vive, texto: "Solo dentro del SaaS de centros médicos, para el equipo administrativo y clínico del centro." }
+  donde: { titulo: Dónde vive, texto: "Dentro del SaaS de centros médicos, para el equipo administrativo y clínico del centro." }
   limites: Trabaja solo con datos administrativos. Nunca accede a información clínica.
   frases:
     - Buenos días. Tiene 3 conflictos de horario y 2 convenios por vencer.
@@ -65,7 +65,7 @@
   plataforma: Módulo de salud mental
   persona: Cercana, empática y dulce. Habla suave, no juzga y deja que cada persona vaya a su ritmo.
   queHace: Acompaña con ejercicios de respiración, registro de ánimo y recursos para el día a día.
-  donde: { titulo: Dónde vive, texto: "Solo dentro del módulo de salud mental." }
+  donde: { titulo: Dónde vive, texto: "En nuestra plataforma, dentro del módulo de salud mental." }
   limites: No reemplaza una terapia. Si la persona está en crisis, la conecta con ayuda profesional o un número de urgencia.
   frases:
     - Aquí puedes contar cómo te sientes, a tu ritmo.
@@ -80,9 +80,9 @@
   nombre: Pía
   rol: Paciente crónico
   plataforma: Bienestar continuo · paciente crónico
-  persona: Constante, atenta y proactiva. No se le pasa nada, pero lo recuerda con cariño y celebra cada avance.
+  persona: Constante, atenta y proactiva. Tiene excelente memoria, te recuerda todo y celebra cada avance.
   queHace: Recuerda medicamentos, exámenes y controles, y ayuda a registrar presión, glicemia o peso. Muestra la evolución con gráficos simples y felicita cuando se cumplen hitos.
-  donde: { titulo: Dónde vive, texto: "Dentro del módulo de paciente crónico." }
+  donde: { titulo: Dónde vive, texto: "En nuestra plataforma, dentro del módulo Bienestar Continuo." }
   limites: Acompaña, pero cualquier cambio en el tratamiento lo decide el médico.
   frases:
     - "Son las 8: toca tu pastilla de la presión."
@@ -115,7 +115,7 @@
   rol: Citas por WhatsApp
   plataforma: Recordatorio de citas · WhatsApp
   persona: Cercana y simpática. Escribe como alguien que te quiere ver llegar a tu hora, con algún emoticón pero sin perder la seriedad.
-  queHace: Recuerda al paciente sus citas por mensaje y le deja confirmar o reagendar con una respuesta simple.
+  queHace: Recuerda al paciente sus citas por mensaje y permite confirmar o reagendar con una respuesta simple.
   donde: { titulo: Dónde vive, texto: "En WhatsApp, de cara al paciente. Es un producto autónomo: no necesita abrir ninguna plataforma." }
   limites: Solo gestiona citas. No da orientación clínica; si preguntan por síntomas, deriva a Sol o al médico.
   frases:
@@ -124,14 +124,14 @@
   rasgos: [Simpática, Cercana, Breve]
   publico: Paciente
   forma: Burbuja de chat
-  origenNombre: Un nombre corto y cercano para un producto autónomo, como un mensaje de alguien conocido.
+  origenNombre: Un nombre corto y cercano que evoca la naturalidad de conversar con alguien conocido.
   despliegue: [WhatsApp]
 
 - id: clara
   nombre: Clara
   rol: Lectura de exámenes
   plataforma: Lectura de exámenes
-  persona: "La más médica de la familia: rigurosa y ordenada, pero traduce lo técnico a palabras simples."
+  persona: "La más médica de la familia: rigurosa y ordenada, traduce lo técnico a palabras simples."
   queHace: Lee exámenes de sangre, orina e imágenes en segundos, marca qué valores están dentro del rango normal y cuáles requieren atención, y sugiere qué preguntarle al médico.
   donde: { titulo: Seguimiento, texto: "Compara resultados en el tiempo con tablas y gráficos para llegar mejor preparado al próximo control." }
   limites: La información está protegida y solo el paciente decide con quién compartirla. Interpreta para orientar, no reemplaza la evaluación de un profesional de salud.

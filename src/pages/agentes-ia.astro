@@ -72,8 +72,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 {a.frases.map((f) => <p class="bubble bubble--brand">“{f}”</p>)}
               </div>
               <dl class="ag-facts" data-anim>
-                <div><dt><Icono n="crosshair" />Qué hago</dt><dd>{a.queHace}</dd></div>
-                <div><dt><Icono n={a.donde.titulo === 'Seguimiento' ? 'chart-line' : 'map-pin'} />{a.donde.titulo}</dt><dd>{a.donde.texto}</dd></div>
+                <div><dt><Icono n="crosshair" />Qué hace</dt><dd>{a.queHace}</dd></div>
+                <div><dt><Icono n={a.donde.titulo === 'Seguimiento' ? 'chart-line' : 'map-pin'} />{a.donde.titulo}</dt><dd>{a.donde.textoMobile ? <Fragment><span class="solo-desktop">{a.donde.texto}</span><span class="solo-mobile">{a.donde.textoMobile}</span></Fragment> : a.donde.texto}</dd></div>
                 <div><dt><Icono n="shield-check" />Confianza y límites</dt><dd>{a.limites}</dd></div>
               </dl>
               <p class="ag-detail__origen" data-anim><b>Por qué {a.nombre} · {a.forma}.</b> {a.origenNombre}</p>
