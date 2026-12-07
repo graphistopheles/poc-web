@@ -65,7 +65,8 @@
 }
 @media (max-width: 40rem) {
   .hero { padding-top: var(--s-16); }
-  .hero__ctas { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero__ctas { flex-direction: column; align-items: center; width: 100%; }
+  .hero__ctas .btn { width: 100%; } /* ancho completo hasta el tope de 20rem de .btn, centrado */
   .hero__checks { flex-direction: column; align-items: center; }
   .hero__stage { height: 28rem; margin-top: var(--s-6); }
   .hero__card--call { left: var(--s-2); bottom: var(--s-2); }
@@ -239,7 +240,7 @@
 .cta__facts svg { width: var(--s-2); height: var(--s-2); color: var(--sky); }
 .cta .aurora .a1 { left: 10%; top: auto; bottom: -24rem; }
 .cta .aurora .a2 { right: 0; top: -16rem; }
-@media (max-width: 40rem) { .cta__actions { flex-direction: column; align-items: stretch; width: 100%; } }
+@media (max-width: 40rem) { .cta__actions { flex-direction: column; align-items: center; width: 100%; } .cta__actions .btn { width: 100%; } }
 @media (max-width: 40rem) {
   .agent__role { letter-spacing: 0.08em; }
   .agent__quote { font-size: var(--fs-xs); line-height: var(--lh-xs); }

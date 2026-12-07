@@ -309,3 +309,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cata__ping::after, .msg__typing i { animation: none; }
 }
+
+/* Con el menú móvil abierto (también en tablet), Sol no flota sobre el menú */
+body.menu-abierto .cata { opacity: 0; visibility: hidden; pointer-events: none; }

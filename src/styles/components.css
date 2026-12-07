@@ -43,6 +43,8 @@
 .btn--sm { height: var(--h-sm); padding: 0 var(--s-2); }
 .btn--lg { height: var(--h-lg); padding: 0 var(--s-4); font-size: var(--fs-body); }
 .btn--block { width: 100%; }
+/* En mobile ningún botón supera los 20rem (320px), aunque sea de ancho completo */
+@media (max-width: 39.99rem) { .btn { max-width: 20rem; } }
 
 .btn--light { --btn-bg: var(--paper); --btn-fg: var(--navy); }
 .btn--light:hover { --btn-fg: var(--white); }

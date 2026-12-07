@@ -37,6 +37,7 @@ export function initHeader() {
     burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     mnav.hidden = !open;
     document.body.classList.toggle('is-locked', open);
+    document.body.classList.toggle('menu-abierto', open); // oculta a Sol mientras el menú está abierto
     hd.classList.toggle('is-menu', open);
     if (open) hd.classList.remove('is-light', 'is-hidden');
     else syncTheme();
