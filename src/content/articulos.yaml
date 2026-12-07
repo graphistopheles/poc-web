@@ -1,63 +1,67 @@
 # =========================================================================
 # ARTÍCULOS DE WIKIDOC
-# `categoria` debe ser una de las claves definidas en paginas/wikidoc.yaml
-# (salud, bienestar, innovacion, empresas). `destacado: true` lo muestra
-# arriba en grande (solo uno).
+# Cada artículo tiene su texto en src/content/wikidoc/<id>.md y se publica
+# en /wikidoc/<id>. `categoria` debe ser una de las claves definidas en
+# paginas/wikidoc.yaml (salud, bienestar, innovacion, empresas).
+# `destacado: true` lo muestra arriba en grande (solo uno).
+# `fuente` es la URL original en medismart.live: se usa como canonical mientras
+# paginas/wikidoc.yaml → articulo.canonicalEnOrigen sea true, y sirve de mapa
+# para las redirecciones 301 cuando este sitio reemplace a medismart.live.
 # =========================================================================
 
-- id: salud-mental-lideres
+- id: como-proteger-a-tu-equipo-del-burnout
   destacado: true
-  categoria: bienestar
-  lectura: 8 min de lectura
-  titulo: "Salud mental en el trabajo: cinco señales que un buen líder no debería ignorar"
-  resumen: Cambios de ánimo, aislamiento, errores frecuentes. Cómo reconocerlas a tiempo y qué conversación abrir con tu equipo.
-  foto: https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80
-  href: "#"
-
-- id: hipertension
-  categoria: salud
-  lectura: 5 min
-  titulo: "Hipertensión: el enemigo silencioso que se controla con hábitos"
-  resumen: Conoce los valores de presión arterial y cuándo consultar.
-  foto: https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80
-  href: "#"
-
-- id: ausentismo
   categoria: empresas
-  lectura: 6 min
-  titulo: "Ausentismo laboral: cómo medirlo y por dónde empezar a reducirlo"
-  resumen: Indicadores clave para RR.HH. y acciones de impacto rápido.
-  foto: https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80
-  href: "#"
+  lectura: 2 min de lectura
+  titulo: Cómo proteger a tu equipo del burnout
+  resumen: El agotamiento crónico afecta la productividad y la motivación. Cuatro estrategias para prevenirlo o enfrentarlo en tu organización.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/67052e1c5cdd70fabfa60c14_67052ddc73fe86d1ffbb6a00_Im%25C3%25A1genes%2520Blog%2520(12).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/como-proteger-a-tu-equipo-del-burnout
 
-- id: ia-en-salud
-  categoria: innovacion
-  lectura: 4 min
-  titulo: "IA en salud: qué puede hacer un asistente y qué no"
-  resumen: Los límites claros que abordamos al diseñar a Sol y su familia.
-  foto: https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=900&q=80
-  href: "#"
+- id: cuida-tu-corazon-reduce-el-riesgo-cardiovascular
+  categoria: salud
+  lectura: 2 min
+  titulo: "Cuida tu corazón: reduce el riesgo cardiovascular"
+  resumen: Las enfermedades cardiovasculares son la principal causa de muerte. Qué hábitos y exámenes ayudan a prevenirlas.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/66c49c0969b2b43daf86cc8d_66c49b92c6a44a9497e71544_Im%25C3%25A1genes%2520Blog%2520(9).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/cuida-tu-corazon-reduce-el-riesgo-cardiovascular
 
-- id: pausas-activas
+- id: bienestar-integral-la-importancia-de-la-salud-fisica-y-mental
   categoria: bienestar
+  lectura: 2 min
+  titulo: "Bienestar integral: la importancia de la salud física y mental"
+  resumen: Tres formas de mejorar el ambiente laboral, la productividad y la satisfacción de tus colaboradores.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/66ce093025284bc1dce34879_66ce08ee83bdb8d9e7f697d1_Im%25C3%25A1genes%2520Blog%2520(9).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/bienestar-integral-la-importancia-de-la-salud-fisica-y-mental
+
+- id: como-reconocer-y-actuar-ante-un-acv
+  categoria: salud
+  lectura: 2 min
+  titulo: Cómo reconocer y actuar ante un ACV
+  resumen: Los signos de alerta, qué hacer mientras llega la ayuda y cómo prevenir un accidente cerebrovascular.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/67167859ef59739a81021b95_671677920ceaa50dabb6c9be_Im%25C3%25A1genes%2520Blog%2520(14).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/como-reconocer-y-actuar-ante-un-acv
+
+- id: la-conexion-entre-salud-reproductiva-y-productividad-laboral
+  categoria: empresas
   lectura: 3 min
-  titulo: "Pausas activas: tres minutos que cambian el día"
-  resumen: Ejercicios simples para hacer durante la jornada laboral.
-  foto: https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=900&q=80
-  href: "#"
+  titulo: La conexión entre salud reproductiva y productividad laboral
+  resumen: Cómo influye en el ausentismo, el rendimiento y el bienestar emocional, y qué pueden hacer las empresas para apoyarla.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/668d715d00eaa0259680f030_Im%C3%A1genes%20Blog%20(4).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/la-conexion-entre-salud-reproductiva-y-productividad-laboral
 
-- id: diabetes
+- id: alergias-primaverales-por-mascotas
   categoria: salud
-  lectura: 7 min
-  titulo: "Diabetes tipo 2: acompañamiento que sí funciona"
-  resumen: El rol de los recordatorios y el seguimiento continuo.
-  foto: https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=80
-  href: "#"
+  lectura: 2 min
+  titulo: Alergias primaverales por mascotas
+  resumen: Síntomas, consejos para convivir con tus mascotas y cuándo consultar a un profesional.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/670ffd00ca86f59031cce956_670fea1d22ace20572d28762_Im%25C3%25A1genes%2520Blog%2520(13).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/alergias-primaverales-por-mascotas
 
-- id: ceal-sm
-  categoria: empresas
-  lectura: 5 min
-  titulo: "Protocolo CEAL-SM: guía práctica para tu empresa"
-  resumen: Pasos, plazos y cómo apoyarte en tu programa de bienestar.
-  foto: https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80
-  href: "#"
+- id: con-respeto-cuidamos-mejor
+  categoria: bienestar
+  lectura: 1 min
+  titulo: Con respeto, cuidamos mejor
+  resumen: Recomendaciones para una mejor consulta y una relación de confianza con quienes nos cuidan.
+  foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/6717f2b854f3b1498d8f1c30_6717f233c3705902558b5153_Im%25C3%25A1genes%2520Blog%2520(16).png
+  fuente: https://www.medismart.live/contenidos-biblioteca/con-respeto-cuidamos-mejor

@@ -1,0 +1,7 @@
+Las enfermedades cardiovasculares son la principal causa de muerte en muchas regiones, incluidas América Latina y Chile. Según la Organización Mundial de la Salud (OMS), aproximadamente 17.9 millones de personas mueren cada año a causa de enfermedades cardiovasculares, lo que representa el 31% de todas las muertes a nivel mundial.
+
+Estas cifras demuestran la urgencia de adoptar medidas preventivas, como llevar una dieta equilibrada, realizar ejercicio regularmente y controlar los niveles de estrés. Estos pequeños cambios en el estilo de vida pueden tener un gran impacto en la salud de tu corazón. En el Mes del Corazón, es crucial tomar conciencia de la importancia de prevenir estos riesgos para asegurar una vida larga y saludable.
+
+Siempre es una buena oportunidad para realizar un chequeo médico completo y evaluar tu riesgo cardiovascular. Exámenes como el electrocardiograma, las pruebas de esfuerzo y las mediciones de colesterol y presión arterial son fundamentales para detectar problemas a tiempo. La prevención es clave, y conocer tu estado de salud te permite tomar decisiones informadas para proteger tu corazón.
+
+No esperes a que sea demasiado tarde. Cada día cuenta en la prevención de las enfermedades cardiovasculares. Al tomar medidas hoy, como [agendar consulta médica y exámenes preventivos](https://medical.medismart.live/account/loginpaciente?ReturnUrl=%2F), proteges tu vida e inspiras a quienes te rodean a hacer lo mismo. ¡Cuida tu corazón, porque un corazón saludable es la base de una vida plena y feliz!

@@ -392,28 +392,55 @@ a.channel:hover > svg:last-child { transform: translate(0.125rem, -0.125rem); co
 .legal__help { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-2); }
 .legal__help a { display: block; margin-top: 0.25rem; color: var(--violet); font-weight: var(--w-title); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 
-.legal__body { max-width: 46rem; color: var(--tx-2); font-size: var(--fs-body); line-height: 1.75rem; }
-.legal__body > * + * { margin-top: var(--s-2); }
-.legal__body h2 {
+.legal__body { max-width: 46rem; }
+.prose { color: var(--tx-2); font-size: var(--fs-body); line-height: 1.75rem; }
+.prose > * + * { margin-top: var(--s-2); }
+.prose h2 {
   margin-top: var(--s-10); padding-top: var(--s-4);
   border-top: 1px solid var(--line);
   scroll-margin-top: var(--s-12);
   font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-title); letter-spacing: var(--ls-title);
   color: var(--navy); text-wrap: balance;
 }
-.legal__body > h2:first-of-type { margin-top: var(--s-6); }
-.legal__body h3 {
+.prose > h2:first-of-type { margin-top: var(--s-6); }
+.prose h3 {
   margin-top: var(--s-5);
   scroll-margin-top: var(--s-12);
   font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--w-title);
   color: var(--navy);
 }
-.legal__body h2 + *, .legal__body h3 + * { margin-top: var(--s-2); }
-.legal__body strong { color: var(--navy); font-weight: var(--w-title); }
-.legal__body a { color: var(--violet); font-weight: var(--w-semi); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-.legal__body ul { display: grid; gap: 0.25rem; padding-left: var(--s-3); list-style: disc; }
-.legal__body li::marker { color: var(--violet); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--s-2); }
+.prose strong { color: var(--navy); font-weight: var(--w-title); }
+.prose a { color: var(--violet); font-weight: var(--w-semi); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.prose ul { display: grid; gap: 0.25rem; padding-left: var(--s-3); list-style: disc; }
+.prose li::marker { color: var(--violet); }
 @media (max-width: 64rem) {
   .legal { grid-template-columns: 1fr; gap: var(--s-4); }
   .legal__toc { position: static; padding: var(--s-3); border-radius: var(--r-3); background: var(--white); box-shadow: 0 0 0 1px var(--line); }
 }
+
+/* ---------- Artículo de WikiDoc ---------- */
+.phero__inner--art { grid-template-columns: minmax(0, 52rem); }
+.phero__inner--art .t-h1 { text-wrap: balance; }
+.art { padding-top: 0; }
+.art__wrap { display: grid; justify-items: center; gap: var(--s-8); }
+.art__cover { width: 100%; max-width: 64rem; aspect-ratio: 16 / 9; margin-top: calc(var(--s-6) * -1); box-shadow: 0 var(--s-2) var(--s-6) rgb(10 12 40 / 0.12); }
+.art__body, .art__foot { width: 100%; max-width: 44rem; }
+.art__body > :first-child { margin-top: 0; }
+.art__body > p:first-child { font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--navy); }
+.art__foot { display: grid; gap: var(--s-2); justify-items: start; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.art__note { display: flex; gap: var(--s-1); align-items: flex-start; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-2); }
+.art__note svg { flex: none; width: var(--s-2); height: var(--s-2); margin-top: 0.2rem; color: var(--violet); }
+.art__src { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-2); }
+.art__src a { color: var(--violet); font-weight: var(--w-semi); text-decoration: underline; text-underline-offset: 0.2em; }
+.art__back { margin-top: var(--s-1); }
+.art__back:hover svg { transform: translateX(-0.25rem); }
+.art__more-t { margin-bottom: var(--s-5); color: var(--navy); }
+@media (max-width: 64rem) {
+  .art__cover { margin-top: calc(var(--s-4) * -1); }
+  .art__wrap { gap: var(--s-6); }
+}
+/* En artículos cortos los títulos van más juntos y un paso más chicos que en el texto legal */
+.art__body h2 { margin-top: var(--s-6); padding-top: var(--s-4); font-size: max(var(--fs-h4), 1.5rem); line-height: 2rem; }
+.art__body > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.art__body h3 { margin-top: var(--s-4); font-size: var(--fs-lead); line-height: var(--lh-lead); }

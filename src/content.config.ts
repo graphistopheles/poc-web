@@ -102,7 +102,8 @@ const articulos = defineCollection({
     titulo: z.string(),
     resumen: z.string(),
     foto: z.string(),
-    href: z.string().default('#'),
+    /** URL original del artículo en medismart.live */
+    fuente: z.string().url().optional(),
   }),
 });
 

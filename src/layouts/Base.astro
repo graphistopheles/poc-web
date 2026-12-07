@@ -14,10 +14,16 @@ interface Props {
   pagina: string;
   /** false para páginas que no muestran al asistente flotante */
   catalina?: boolean;
+  /** URL canónica distinta a la propia (p. ej. contenido publicado primero en otro sitio) */
+  canonical?: string;
+  /** Imagen para compartir en redes (og:image) */
+  imagen?: string;
+  /** og:type: website (por defecto) o article */
+  tipo?: 'website' | 'article';
 }
-const { seo, pagina, catalina = true } = Astro.props;
+const { seo, pagina, catalina = true, imagen, tipo = 'website' } = Astro.props;
 const general = await sitio('general');
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
 ---
 <!doctype html>
 <html lang="es">
@@ -39,6 +45,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <meta property="og:title" content={seo.titulo} />
   <meta property="og:description" content={seo.descripcion} />
   <meta property="og:locale" content="es_CL" />
+  <meta property="og:type" content={tipo} />
+  {imagen && <meta property="og:image" content={imagen} />}
   <slot name="head" />
 </head>
 <body data-page={pagina}>

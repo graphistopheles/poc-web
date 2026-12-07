@@ -12,6 +12,7 @@ hero:
   buscador: "Busca un tema: telemedicina, licencias, prevención…"
 
 listado:
+  titulo: Artículos
   asistente: ¿Buscas algo en particular? Prueba los filtros o pregúntame.
   asistenteCorto: ¿Buscas un tema?
   leer: Leer artículo
@@ -29,3 +30,20 @@ newsletter:
   placeholder: nombre@tuempresa.com
   boton: Suscribirme
   gracias: ¡Listo, te suscribiste!
+
+# Página de cada artículo (/wikidoc/<id>). El texto está en src/content/wikidoc/<id>.md
+articulo:
+  # Mientras medismart.live siga publicando estos artículos, la versión original
+  # es la canónica para Google (evita contenido duplicado) y se muestra el aviso
+  # "Publicado originalmente en…". Cuando este sitio reemplace a medismart.live,
+  # cambia a false: cada artículo pasa a ser su propio canonical y el aviso se oculta.
+  # En ese momento, medismart.live debe redirigir (301) cada URL de `fuente`
+  # (articulos.yaml) a /wikidoc/<id>.
+  canonicalEnOrigen: true
+  asistente: ¿Te quedó alguna duda sobre este tema? Pregúntame y lo vemos juntos.
+  asistenteCorto: ¿Dudas del artículo?
+  volver: Volver a WikiDoc
+  fuente: Publicado originalmente en la biblioteca de
+  fuenteSitio: medismart.live
+  aviso: Este contenido es informativo y no reemplaza una consulta con un profesional de la salud.
+  masTitulo: Sigue leyendo
