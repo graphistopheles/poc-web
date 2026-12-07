@@ -110,8 +110,19 @@ function calculator(gsap) {
   const clp = (n) => '$' + Math.round(n).toLocaleString('es-CL');
   const num = (n) => Math.round(n).toLocaleString('es-CL');
   const shown = { cost: 0, save: 0, days: 0 };
+  // Lectores de pantalla: un solo anuncio con el resultado final, 600 ms después
+  // del último cambio (no cada cuadro de la animación ni cada paso del control).
+  const status = c.querySelector('[data-calc-status]');
+  let announceTimer;
+  function announce(t) {
+    if (!status) return;
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      status.textContent = `Costo anual estimado: ${clp(t.cost)}. Ahorro potencial: ${clp(t.save)}. Días recuperados: ${num(t.days)}.`;
+    }, 600);
+  }
 
-  function update() {
+  function update(e) {
     const p = +f.people.value, s = +f.salary.value, d = +f.days.value;
     Object.entries(f).forEach(([k, el]) => {
       const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
@@ -131,6 +142,7 @@ function calculator(gsap) {
         out.daysBack.textContent = num(shown.days);
       },
     });
+    if (e) announce(target); // al cargar la página no se anuncia nada
   }
   Object.values(f).forEach((el) => el.addEventListener('input', update));
   update();

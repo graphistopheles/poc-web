@@ -117,7 +117,10 @@ const calc = impacto.calculadora;
             <div class="calc__scale"><span>1 día</span><span>30 días</span></div>
           </div>
         </form>
-        <div class="calc__out" aria-live="polite">
+        <!-- Los números visibles se animan: solo esta línea oculta se anuncia,
+             con el resultado final y cuando el usuario deja de mover el control -->
+        <p class="sr-only" aria-live="polite" aria-atomic="true" data-calc-status></p>
+        <div class="calc__out">
           <div>
             <p class="calc__k">Costo anual estimado del ausentismo</p>
             <p class="calc__big" data-out="cost">$0</p>
