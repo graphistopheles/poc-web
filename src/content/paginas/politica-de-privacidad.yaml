@@ -1,0 +1,23 @@
+# Política de privacidad y uso de cookies
+# El texto legal vive en src/content/legal/politica-de-privacidad.md
+
+seo:
+  titulo: Política de privacidad y uso de cookies · Medismart Empresas
+  descripcion: Cómo Medismart recolecta, trata y protege tus datos personales, qué cookies usa el sitio y cuáles son tus derechos como titular de los datos.
+
+hero:
+  migas: [Política de privacidad]
+  chip: Información legal
+  titulo: Política de privacidad y uso de cookies
+  lead: La presente Política de Privacidad tiene por finalidad informar a los usuarios del tratamiento de los datos personales que se recogen a través de nuestra web, en cumplimiento con la Ley de protección de datos personales.
+  actualizada: Elaborada el 17 de enero de 2023
+
+# Índice lateral: cada entrada apunta al id de un título del texto legal
+indice:
+  titulo: En esta página
+  enlaces:
+    - { texto: Datos personales, href: "#datos-personales" }
+    - { texto: Política de cookies, href: "#cookies" }
+    - { texto: Aceptación y cambios, href: "#aceptacion" }
+  contacto: "¿Dudas sobre tus datos? Escríbenos a"
+  correo: contacto@medismart.live

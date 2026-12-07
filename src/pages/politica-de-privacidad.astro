@@ -1,0 +1,43 @@
+---
+/* Política de privacidad y uso de cookies
+   Textos de la página: src/content/paginas/politica-de-privacidad.yaml
+   Texto legal: src/content/legal/politica-de-privacidad.md */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import { pagina } from '../lib/contenido';
+import { Content as Politica } from '../content/legal/politica-de-privacidad.md';
+
+const p = await pagina('politica-de-privacidad');
+const { hero, indice } = p;
+---
+<Base seo={p.seo} pagina="legal" catalina={false}>
+  <section class="phero theme-dark grain" data-theme="dark">
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a3"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <Migas items={hero.migas} />
+        <span class="chip chip--violet" data-hero-in><Icono n="shield-check" />{hero.chip}</span>
+        <h1 class="t-h1" data-split set:html={hero.titulo} />
+        <p class="t-lead" data-hero-in>{hero.lead}</p>
+        <p class="legal-date" data-hero-in><Icono n="calendar-check" />{hero.actualizada}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="light">
+    <div class="container legal">
+      <aside class="legal__toc">
+        <nav aria-labelledby="legal-toc">
+          <p class="legal__toc-t" id="legal-toc">{indice.titulo}</p>
+          <ol>{indice.enlaces.map((e: any) => <li><a href={e.href}>{e.texto}</a></li>)}</ol>
+        </nav>
+        <p class="legal__help">{indice.contacto} <a href={`mailto:${indice.correo}`}>{indice.correo}</a></p>
+      </aside>
+      <article class="legal__body">
+        <Politica />
+      </article>
+    </div>
+  </section>
+</Base>

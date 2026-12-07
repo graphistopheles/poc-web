@@ -12,4 +12,7 @@ export default defineConfig({
     '/equipo': '/nuestro-equipo',
   },
   devToolbar: { enabled: false },
+  // Sin GFM: evita que el texto legal convierta "WWW.MEDISMART.LIVE" en enlaces
+  // automáticos (se tragaban las comillas). Los enlaces se escriben explícitos.
+  markdown: { gfm: false },
 });

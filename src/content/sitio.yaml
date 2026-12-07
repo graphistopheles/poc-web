@@ -13,7 +13,7 @@ general:
   textoDemo: Agenda una demo
   contacto:
     correo: contacto.empresas@medismart.live
-    whatsapp: "56948042543"          # sin + ni espacios (se usa en wa.me)
+    whatsapp: "56948042543" # sin + ni espacios (se usa en wa.me)
     whatsappVisible: +56 9 4804 2543
     telefono: "+56948042543"
     telefonoVisible: +56 9 4804 2543
@@ -27,17 +27,58 @@ navegacion:
       titulo: Sobre nosotros
       ancho: true
       items:
-        - { titulo: "¿Quiénes somos?", detalle: Nuestra historia y propósito, href: /sobre-nosotros#quienes-somos, icono: heart-handshake }
-        - { titulo: Nuestro equipo, detalle: Las personas detrás de Medismart, href: /nuestro-equipo, icono: users }
-        - { titulo: Nuestro impacto, detalle: Cifras y calculadora de ausentismo, href: /sobre-nosotros#impacto, icono: calculator }
-        - { titulo: Casos de éxito, detalle: Empresas que ya cuidan a su gente, href: /sobre-nosotros#casos, icono: quote }
-        - { titulo: Ciberseguridad, detalle: "Tus datos, protegidos por diseño", href: /sobre-nosotros#ciberseguridad, icono: shield-check }
-        - { titulo: Actualidad Medismart, detalle: Noticias y lanzamientos, href: /sobre-nosotros#actualidad, icono: newspaper }
+        - {
+            titulo: "¿Quiénes somos?",
+            detalle: Nuestra historia y propósito,
+            href: /sobre-nosotros#quienes-somos,
+            icono: heart-handshake,
+          }
+        - {
+            titulo: Nuestro equipo,
+            detalle: Las personas detrás de Medismart,
+            href: /nuestro-equipo,
+            icono: users,
+          }
+        - {
+            titulo: Nuestro impacto,
+            detalle: Cifras y calculadora de ausentismo,
+            href: /sobre-nosotros#impacto,
+            icono: calculator,
+          }
+        - {
+            titulo: Casos de éxito,
+            detalle: Empresas que ya cuidan a su gente,
+            href: /sobre-nosotros#casos,
+            icono: quote,
+          }
+        - {
+            titulo: Ciberseguridad,
+            detalle: "Tus datos, protegidos por diseño",
+            href: /sobre-nosotros#ciberseguridad,
+            icono: shield-check,
+          }
+        - {
+            titulo: Actualidad Medismart,
+            detalle: Noticias y lanzamientos,
+            href: /sobre-nosotros#actualidad,
+            icono: newspaper,
+          }
     - id: servicios
       titulo: Servicios
       items:
-        - { titulo: Soluciones de salud, detalle: Cuatro pilares para el bienestar de tu equipo, href: /servicios, icono: heart-pulse }
-        - { titulo: Agentes IA, detalle: Conoce a Sol y su familia, href: /agentes-ia, imagen: /assets/agentes/sol.svg, destacado: true }
+        - {
+            titulo: Soluciones de salud,
+            detalle: Cuatro pilares para el bienestar de tu equipo,
+            href: /servicios,
+            icono: heart-pulse,
+          }
+        - {
+            titulo: Agentes IA,
+            detalle: Conoce a Sol y su familia,
+            href: /agentes-ia,
+            imagen: /assets/agentes/sol.svg,
+            destacado: true,
+          }
   enlaces:
     - { id: wikidoc, titulo: WikiDoc, href: /wikidoc }
     - { id: contacto, titulo: Contacto, href: /contacto }
@@ -48,8 +89,20 @@ navegacion:
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   paises:
-    - { titulo: Chile, detalle: Medismart Empresas, href: /, actual: true, bandera: cl }
-    - { titulo: Otros países, detalle: Medismart Latinoamérica, href: "https://medismart.live", externo: true, icono: globe }
+    - {
+        titulo: Chile,
+        detalle: Medismart Empresas,
+        href: /,
+        actual: true,
+        bandera: cl,
+      }
+    - {
+        titulo: Otros países,
+        detalle: Medismart Latinoamérica,
+        href: "https://medismart.live",
+        externo: true,
+        icono: globe,
+      }
 
 footer:
   descripcion: Salud digital 360° para las personas que mueven tu empresa. Telemedicina, bienestar y una familia de asistentes con IA, en un solo ecosistema.
@@ -61,15 +114,27 @@ footer:
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   legal:
-    - { titulo: Política de privacidad, href: "#" }
-    - { titulo: Términos y condiciones, href: "#" }
-    - { titulo: Tratamiento de datos, href: "#" }
+    - { titulo: Política de privacidad, href: /politica-de-privacidad }
+    - { titulo: Términos y condiciones, href: "#" }   # pendiente: falta el texto
+    - { titulo: Tratamiento de datos, href: "/politica-de-privacidad#datos-personales" }   # sección I de la política
   certificaciones: [CENS, RNPI, Ley 21.719, Ley 21.541]
   uptime: Uptime 99,9%
   redes:
-    - { red: linkedin, titulo: LinkedIn, href: "https://www.linkedin.com" }
-    - { red: instagram, titulo: Instagram, href: "https://www.instagram.com" }
-    - { red: youtube, titulo: YouTube, href: "https://www.youtube.com" }
+    - {
+        red: linkedin,
+        titulo: LinkedIn,
+        href: "https://www.linkedin.com/company/medismartlive/posts/?feedView=all",
+      }
+    - {
+        red: instagram,
+        titulo: Instagram,
+        href: "https://www.instagram.com/medismart.live/",
+      }
+    - {
+        red: youtube,
+        titulo: YouTube,
+        href: "https://www.youtube.com/@Medismart-live/videos",
+      }
   aviso: "<strong>En caso de emergencia o riesgo vital, llama al 131 (SAMU)</strong> o acude al servicio de urgencia más cercano. Medismart es una plataforma ambulatoria complementaria. Prestaciones de telemedicina conforme a la Ley N° 21.541."
   copyright: © 2026 Medismart.live · Todos los derechos reservados.
 
@@ -83,7 +148,7 @@ banda-demo:
 
 # Agente flotante y su panel de conversación
 asistente:
-  nombre: Sol                 # nombre visible del asistente flotante (ver agentes.yaml)
+  nombre: Sol # nombre visible del asistente flotante (ver agentes.yaml)
   saludoBurbuja: Hola, soy Sol. Te acompaño en este recorrido.
   intro: "Junto todo en un solo lugar: servicios, agentes IA, implementación y seguridad. Pregúntame lo que necesites saber sobre Medismart Empresas."
   sugerencias:
@@ -94,8 +159,8 @@ asistente:
   nota: Sol responde con información general de Medismart. No entrega diagnósticos. Ante una emergencia, llama al 131.
   # Barra inferior de Sol en mobile (en desktop Sol sigue flotando con su burbuja)
   barra:
-    modo: contexto            # contexto: frase corta por sección (asistenteCorto) · generico: siempre la misma
-    generico: Pregúntame lo que necesites   # máx. ~28 caracteres para que quepa en una línea
+    modo: contexto # contexto: frase corta por sección (asistenteCorto) · generico: siempre la misma
+    generico: Pregúntame lo que necesites # máx. ~28 caracteres para que quepa en una línea
 
 # Pantalla de carga con el isotipo (aparece al entrar a cada página)
 cargador:
