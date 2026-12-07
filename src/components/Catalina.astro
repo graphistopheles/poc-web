@@ -34,8 +34,9 @@ const c = await sitio('asistente');
 </div>
 
 <div class="cpanel-scrim" data-cata-close hidden></div>
-<aside class="cpanel" id="cata-panel" aria-label={`Conversación con ${c.nombre}`} aria-modal="true" role="dialog" hidden>
+<aside class="cpanel" id="cata-panel" aria-label={`Conversación con ${c.nombre}`} aria-modal="true" role="dialog" tabindex="-1" hidden>
   <header class="cpanel__head">
+    <span class="cpanel__grip" aria-hidden="true"></span>
     <div class="cpanel__av" aria-hidden="true"><img src="/assets/agentes/sol.svg" width="56" height="56" alt="" /></div>
     <div class="cpanel__who">
       <p class="cpanel__name">{c.nombre} <span class="ia-tag">IA</span></p>

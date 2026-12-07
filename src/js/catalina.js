@@ -194,6 +194,10 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
     if (shadow) shadow.style.opacity = String(0.7 - Math.sin(st.t * W) * 0.2);
 
     if (inBar() && bubble.classList.contains('is-on')) hideBubble(true);
+    // La barra aparece cuando Sol baja hacia ella: mientras está posada en el
+    // hero, una barra vacía competiría con el botón "Conversa con Sol".
+    const barOn = st.w < 0.5;
+    if (dockBar && barOn !== st.barOn) { st.barOn = barOn; dockBar.classList.toggle('is-on', barOn); }
     const docked = st.w < 0.02;
     if (docked !== st.docked) {
       st.docked = docked;
@@ -206,7 +210,6 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   /* ---------- Aparición ---------- */
   function appear() {
     gsap.set(wrap, { opacity: 1 });
-    dockBar?.classList.add('is-on');
     gsap.ticker.add(frame);
     if (reduce) { st.shown = true; return; }
     gsap.from(body, { scale: 0, rotate: -24, duration: 1.2, ease: 'elastic.out(1, 0.6)', transformOrigin: '50% 60%' });
@@ -394,7 +397,10 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
       { x: 0, y: 0, yPercent: 0, duration: reduce ? 0 : 0.8, ease: 'expo.out' });
     gsap.to(btn, { opacity: 0, duration: 0.3 });
     gsap.from(panel.querySelectorAll('.cpanel__head, .cpanel__intro, .cpanel__sug, .cpanel__form'), { opacity: 0, y: 16, stagger: 0.05, duration: 0.6, delay: 0.2, ease: 'power3.out' });
-    setTimeout(() => input.focus({ preventScroll: true }), 300);
+    // Con mouse, el foco va directo al campo. En pantallas táctiles eso abriría
+    // el teclado y taparía el saludo y las sugerencias: el foco va al diálogo.
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    setTimeout(() => (fine ? input : panel).focus({ preventScroll: true }), 300);
     if (ask) setTimeout(() => send(ask), 500);
   }
   function closePanel() {
@@ -409,6 +415,30 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
     gsap.delayedCall(0.5, () => hug());
     lastFocus?.focus?.({ preventScroll: true });
   }
+
+  // Mobile: la ✕ queda lejos del pulgar, así que el panel también se cierra
+  // deslizando la cabecera hacia abajo (o tocando la franja oscura de arriba).
+  const head = panel.querySelector('.cpanel__head');
+  let drag = null;
+  head.addEventListener('pointerdown', (e) => {
+    if (!isMobile() || !st.open || e.button > 0 || e.target.closest('button')) return;
+    drag = { y: e.clientY, dy: 0, id: e.pointerId };
+    try { head.setPointerCapture(e.pointerId); } catch { /* evento sintético */ }
+  });
+  head.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dy = Math.max(0, e.clientY - drag.y);
+    gsap.set(panel, { y: drag.dy });
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const { dy } = drag;
+    drag = null;
+    if (dy > 96) closePanel();
+    else gsap.to(panel, { y: 0, duration: 0.4, ease: 'expo.out' });
+  };
+  head.addEventListener('pointerup', endDrag);
+  head.addEventListener('pointercancel', endDrag);
 
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-cata-open]');
