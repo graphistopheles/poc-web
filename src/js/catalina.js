@@ -24,6 +24,11 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   const cubes = { TL: q('cTL'), TR: q('cTR'), BL: q('cBL'), BR: q('cBR') };
   const smile = q('smile');
   const shadow = q('shadow');
+  // Mobile: barra inferior donde Sol se queda quieta (ver .cdock en catalina.css)
+  const dockBar = document.querySelector('[data-cata-dock]');
+  const dockSlot = dockBar?.querySelector('[data-cata-slot]');
+  const dockText = dockBar?.querySelector('[data-cata-dock-text]');
+  const dockBtn = dockBar?.querySelector('[data-cata-open]');
 
   const perches = [...document.querySelectorAll('[data-cata-perch]')].map((el) => ({
     el,
@@ -52,8 +57,14 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
      hacer click en ella o en la ✕ de su burbuja. */
   const free = { x: 0, y: 0, vx: 0, vy: 0, k: 1, ready: false };
   const ROAM = !reduce;
-  const isMobile = () => innerWidth < 640;
-  const freeSize = () => (isMobile() ? 72 : 96);
+  const mq = matchMedia('(max-width: 39.99rem)');
+  const isMobile = () => mq.matches;
+  const inBar = () => isMobile() && !!dockSlot;
+  const freeSize = () => (inBar() ? 52 : isMobile() ? 72 : 96);
+  function slotPoint() {
+    const r = dockSlot.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
   const speed = () => (isMobile() ? 48 : 80); // px/s (Pilo ≈ 110; algo más calmo)
   function bounds(size) {
     const m = isMobile() ? 16 : 24;
@@ -71,6 +82,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   }
   function dock() {
     const size = freeSize();
+    if (inBar()) { const p = slotPoint(); return { x: p.x, y: p.y, size }; }
     const b = bounds(size);
     if (!free.ready) { // primer punto: esquina inferior derecha, rumbo arriba-izquierda
       free.x = b.maxX; free.y = b.maxY; setHeading(gsap.utils.random(205, 245)); free.ready = true;
@@ -86,6 +98,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   function stepFree(dt, perchW) {
     const size = freeSize();
     const b = bounds(size);
+    if (inBar()) { const p = slotPoint(); free.x = p.x; free.y = p.y; free.k = 0; return; }
     if (!free.ready) dock();
     // Mientras está posada, su punto libre la acompaña: al soltarse, parte desde ahí
     if (perchW > 0.6 && st.perch) {
@@ -162,13 +175,15 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
 
     // Bamboleo tipo Pilo: ±4px y ±4° en ciclos de 1,6 s (ω = 2π / 1,6)
     const W = 3.93;
+    // En mobile no hay bamboleo: varios usuarios pidieron menos movimiento
+    const calm = reduce || inBar();
     const amp = 4 - e;
-    const fy = reduce ? 0 : Math.sin(st.t * W) * amp;
+    const fy = calm ? 0 : Math.sin(st.t * W) * amp;
     const vel = (st.w - prevW) / Math.max(dt, 1) * 1000;
     prevW = st.w;
     // se inclina hacia donde viaja (hasta 6°) y al despegar de una percha
     const lean = (free.vx / speed()) * 6 * free.k * (1 - e);
-    const tr = reduce ? 0 : Math.sin(st.t * W) * 4 + lean + gsap.utils.clamp(-18, 18, vel * -12);
+    const tr = reduce ? 0 : (calm ? 0 : Math.sin(st.t * W) * 4) + lean + gsap.utils.clamp(-18, 18, vel * -12);
     st.r += (tr - st.r) * 0.12;
 
     // El contenedor (y la burbuja) quedan quietos; solo el personaje flota.
@@ -178,6 +193,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
     btn.style.transform = `translateY(${fy.toFixed(1)}px) scale(${st.s.toFixed(4)}) rotate(${st.r.toFixed(2)}deg)`;
     if (shadow) shadow.style.opacity = String(0.7 - Math.sin(st.t * W) * 0.2);
 
+    if (inBar() && bubble.classList.contains('is-on')) hideBubble(true);
     const docked = st.w < 0.02;
     if (docked !== st.docked) {
       st.docked = docked;
@@ -190,6 +206,7 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   /* ---------- Aparición ---------- */
   function appear() {
     gsap.set(wrap, { opacity: 1 });
+    dockBar?.classList.add('is-on');
     gsap.ticker.add(frame);
     if (reduce) { st.shown = true; return; }
     gsap.from(body, { scale: 0, rotate: -24, duration: 1.2, ease: 'elastic.out(1, 0.6)', transformOrigin: '50% 60%' });
@@ -264,7 +281,19 @@ export function initCatalina({ gsap, ScrollTrigger, reduce }) {
   st.dismissCount = 0;
   st.dismissedTexts = new Set();
 
+  // En mobile, la frase de cada sección se muestra dentro de la barra inferior
+  let dockSwap;
+  function sayInBar(text, ask) {
+    if (!text || text === dockText.textContent) return;
+    dockBtn.dataset.cataAsk = ask || '';
+    clearTimeout(dockSwap);
+    if (reduce) { dockText.textContent = text; return; }
+    dockText.classList.add('is-swap');
+    dockSwap = setTimeout(() => { dockText.textContent = text; dockText.classList.remove('is-swap'); }, 200);
+  }
+
   function say(text, ask = '') {
+    if (inBar()) { sayInBar(text, ask); return; }
     if (!text || st.open || st.muted || Date.now() < st.dismissedUntil || st.dismissedTexts.has(text)) return;
     if (!st.docked) { st.pendingSay = { text, ask }; return; }
     if (text === st.lastSay && bubble.classList.contains('is-on')) return;
