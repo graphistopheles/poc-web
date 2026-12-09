@@ -193,7 +193,8 @@
   .smart { flex-direction: column; align-items: flex-start; padding: var(--s-4); }
 }
 @media (max-width: 40rem) {
-  .agent { padding: var(--s-3) var(--s-2); border-radius: var(--r-3); }
+  .agent { padding: var(--s-6) var(--s-2) var(--s-3); border-radius: var(--r-3); }
+  .agent__soon { right: auto; left: 50%; transform: translateX(-50%); }
   .agent__stage { width: 6rem; height: 6rem; }
   .agent__img { width: 5.5rem; height: 5.5rem; }
   .agent__img--ghost, .agent__perch { width: 6rem; height: 6rem; }

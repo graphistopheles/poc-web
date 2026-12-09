@@ -95,6 +95,16 @@
   background: #2fd38a; box-shadow: 0 0 0 0.25rem color-mix(in oklab, #2fd38a 24%, transparent);
 }
 
+/* Badge "Próximamente" (agentes IA) */
+.soon-tag {
+  display: inline-flex; align-items: center; height: var(--s-3); padding: 0 var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--violet); color: var(--paper);
+  font-size: 0.625rem; line-height: 1; font-weight: var(--w-x); letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; vertical-align: middle;
+}
+.agent__soon { position: absolute; top: var(--s-2); right: var(--s-2); z-index: 1; }
+
 /* ---------- Íconos en contenedor ---------- */
 .ico {
   display: grid; place-items: center;

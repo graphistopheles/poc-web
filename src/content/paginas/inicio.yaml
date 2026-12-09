@@ -7,7 +7,7 @@ seo:
 hero:
   asistente: "Hola, soy Sol. Te acompaño en este recorrido: pregúntame lo que quieras sobre Medismart."
   asistenteCorto: Pregúntame sobre Medismart
-  chip: { texto: Nuevo · Sol y su familia de agentes IA, href: /agentes-ia }
+  chip: { texto: Nuevo · Sol y su familia de agentes IA, href: /agentes-ia, oculto: true } # quitar `oculto` para volver a mostrarlo
   titulo: Cuando tu equipo está bien, tu empresa <span class="grad-text">avanza.</span>
   lead: Telemedicina 24/7, salud mental, seguimiento de pacientes crónicos y asistentes con IA, integrados en un ecosistema de salud digital para cuidar a tus colaboradores.
   botonAsistente: Conversa con Sol
@@ -37,11 +37,11 @@ cifras:
   mostrar: [personas, paises, especialidades, atencion]
 
 ecosistema:
-  asistente: Cuatro pilares, una sola experiencia. ¿Te cuento cuál le sirve más a tu equipo?
+  asistente: Tres pilares, una sola experiencia. ¿Te cuento cuál le sirve más a tu equipo?
   asistenteCorto: ¿Qué pilar te sirve más?
   preguntaAsistente: ¿Cuál pilar le sirve más a mi empresa?
   eyebrow: Nuestro ecosistema de salud digital
-  titulo: Cuatro pilares. Una mejor salud para tu equipo.
+  titulo: Tres pilares. Una mejor salud para tu equipo.
   lead: Cada pilar incluye servicios que responden a diversas necesidades de salud. Juntos, forman una red que previene, acompaña y resuelve.
 
 agentes:

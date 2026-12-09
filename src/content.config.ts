@@ -46,6 +46,7 @@ const pilares = defineCollection({
   loader: lista('src/content/pilares.yaml'),
   schema: z.object({
     ...orden,
+    oculto: z.boolean().optional(), // true = no se muestra en el sitio
     numero: z.string(),
     icono: z.string(),
     titulo: z.string(),

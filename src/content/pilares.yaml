@@ -1,5 +1,5 @@
 # =========================================================================
-# LOS CUATRO PILARES DEL ECOSISTEMA
+# LOS PILARES DEL ECOSISTEMA (los marcados `oculto: true` no se muestran)
 # Se usan en la Home (tarjetas apiladas) y en /servicios (una sección por
 # pilar). `home` y `servicios` guardan los textos propios de cada página.
 # =========================================================================
@@ -97,6 +97,7 @@
     tarjeta: { icono: calendar-check, titulo: Control veterinario, detalle: Vie 15 abr · 10:00 · Tobby, posicion: at-tr }
 
 - id: farmacias
+  oculto: true # escondido del sitio; quitar esta línea para volver a mostrarlo
   numero: "04"
   icono: pill
   titulo: Farmacias y servicios complementarios

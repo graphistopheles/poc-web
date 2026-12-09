@@ -23,9 +23,11 @@ const letras = ['a', 'b', 'c', 'd'];
 
     <div class="container hero__inner">
       <div class="hero__copy">
-        <a class="chip chip--violet hero__chip" href={hero.chip.href} data-hero-in>
-          <Icono n="sparkles" /> {hero.chip.texto} <Icono n="arrow-right" />
-        </a>
+        {!hero.chip.oculto && (
+          <a class="chip chip--violet hero__chip" href={hero.chip.href} data-hero-in>
+            <Icono n="sparkles" /> {hero.chip.texto} <Icono n="arrow-right" />
+          </a>
+        )}
         <h1 class="t-display hero__title" data-split set:html={hero.titulo} />
         <p class="t-lead hero__lead" data-hero-in>{hero.lead}</p>
         <div class="hero__ctas" data-hero-in>
@@ -135,6 +137,7 @@ const letras = ['a', 'b', 'c', 'd'];
       <ul class="family__grid" data-family>
         {agentes.map(({ id, data: a }) => a.lider ? (
           <li class="agent agent--lead">
+            <span class="soon-tag agent__soon">Próximamente</span>
             <div class="agent__stage"><div class="agent__perch" data-cata-perch="family" data-perch-size="152" aria-hidden="true"></div><img class="agent__img agent__img--ghost" src={`/assets/agentes/${id}.svg`} width="152" height="152" alt="" /></div>
             <p class="agent__role">{a.rol}</p>
             <h3 class="agent__name">{a.nombre} <span class="ia-tag">IA</span></h3>
@@ -142,6 +145,7 @@ const letras = ['a', 'b', 'c', 'd'];
           </li>
         ) : (
           <li class="agent">
+            <span class="soon-tag agent__soon">Próximamente</span>
             <div class="agent__stage"><img class="agent__img" src={`/assets/agentes/${id}.svg`} width="136" height="136" alt={`${a.nombre}, agente IA`} loading="lazy" /></div>
             <p class="agent__role">{a.rol}</p>
             <h3 class="agent__name">{a.nombre} <span class="ia-tag">IA</span></h3>

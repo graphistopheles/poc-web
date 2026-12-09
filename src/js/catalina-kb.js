@@ -16,11 +16,10 @@ const KB = [
   },
   {
     k: ['incluye', 'ofrecen', 'servicio', 'servicios', 'que es medismart', 'que hacen', 'pilares', 'plataforma', 'solucion', 'soluciones'],
-    a: `<p>Medismart Empresas es un ecosistema de salud digital 360° con cuatro pilares:</p>
+    a: `<p>Medismart Empresas es un ecosistema de salud digital 360° con tres pilares:</p>
         <ul><li><b>Telemedicina y prevención:</b> medicina general 24/7, salud mental, crónicos y exámenes.</li>
         <li><b>Soluciones especializadas:</b> teleperitaje y monitoreo de licencias médicas.</li>
-        <li><b>Bienestar animal:</b> programas de Mundo Mascotas.</li>
-        <li><b>Farmacias y complementarios:</b> descuentos, recetas y despacho.</li></ul>
+        <li><b>Bienestar animal:</b> programas de Mundo Mascotas.</li></ul>
         <p>Todo en una sola app para tus colaboradores y un dashboard para RR.HH. ${L('/servicios', 'Ver soluciones')}</p>`,
     chips: ['¿Cuál pilar le sirve más a mi empresa?', '¿Cuánto tarda la implementación?', 'Quiero agendar una demo'],
   },
@@ -29,7 +28,7 @@ const KB = [
     a: `<p>Depende de tu equipo. Te dejo una guía rápida:</p>
         <ul><li>¿Mucho ausentismo o licencias? Empieza por <b>Telemedicina</b> y <b>Soluciones especializadas</b>.</li>
         <li>¿Equipos con alta carga emocional? Suma <b>salud mental</b> con Alma.</li>
-        <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> y <b>Farmacias</b> encantan.</li></ul>
+        <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> encanta.</li></ul>
         <p>En una demo armamos la combinación exacta para tu dotación. ${L('/contacto#demo', 'Agendar demo')}</p>`,
     chips: ['¿Cuánto cuesta?', 'Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
   },
@@ -95,11 +94,6 @@ const KB = [
   {
     k: ['mascota', 'mascotas', 'perro', 'gato', 'veterinari', 'animal', 'mundo mascotas'],
     a: '<p>Con <b>Mundo Mascotas</b> tu equipo accede a orientación veterinaria remota, recordatorios de controles y vacunas, y beneficios en una red de convenios. Porque las mascotas también son familia.</p>',
-    chips: ['¿Qué incluye Medismart Empresas?'],
-  },
-  {
-    k: ['farmacia', 'medicamento', 'remedio', 'receta', 'despacho'],
-    a: '<p>En el pilar de <b>Farmacias y servicios complementarios</b> tu equipo tiene descuentos en farmacias en convenio, recetas electrónicas y despacho a domicilio.</p>',
     chips: ['¿Qué incluye Medismart Empresas?'],
   },
   {

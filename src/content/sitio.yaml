@@ -68,7 +68,7 @@ navegacion:
       items:
         - {
             titulo: Soluciones de salud,
-            detalle: Cuatro pilares para el bienestar de tu equipo,
+            detalle: Tres pilares para el bienestar de tu equipo,
             href: /servicios,
             icono: heart-pulse,
           }

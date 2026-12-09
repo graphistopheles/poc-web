@@ -2,14 +2,14 @@
 # Los textos de cada pilar están en src/content/pilares.yaml
 seo:
   titulo: Soluciones de salud · Medismart Empresas
-  descripcion: "Telemedicina y prevención, soluciones especializadas, bienestar animal y farmacias: cuatro pilares de salud digital para tu empresa."
+  descripcion: "Telemedicina y prevención, soluciones especializadas y bienestar animal: tres pilares de salud digital para tu empresa."
 
 hero:
-  asistente: Estos son los cuatro pilares. Si quieres, te ayudo a elegir por dónde partir.
+  asistente: Estos son los tres pilares. Si quieres, te ayudo a elegir por dónde partir.
   asistenteCorto: ¿Por qué pilar partimos?
   preguntaAsistente: ¿Cuál pilar le sirve más a mi empresa?
   migas: [Servicios, Soluciones de salud]
-  titulo: Cuatro pilares para cuidar la salud de tu <span class="grad-text">equipo.</span>
+  titulo: Tres pilares para cuidar la salud de tu <span class="grad-text">equipo.</span>
   lead: Desde la atención médica 24/7 hasta el despacho de medicamentos a domicilio. Elige las soluciones que mejor respondan a las necesidades de tu organización.
 
 faq:
