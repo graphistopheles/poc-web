@@ -10,7 +10,7 @@
   titulo: Telemedicina y prevención
   nombreCorto: Telemedicina y prevención
   resumen: Un médico a un clic, a cualquier hora. Atención inmediata, salud mental y seguimiento continuo para cuidar a tu equipo.
-  foto: https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80
+  foto: /assets/fotos/pilar-telemedicina.webp
   home:
     alt: Médico usando su celular para una consulta remota
     lista:
@@ -47,7 +47,7 @@
   titulo: Soluciones especializadas
   nombreCorto: Soluciones especializadas
   resumen: Teleperitaje y herramientas digitales para organizaciones y prestadores que necesitan precisión, trazabilidad y agilidad.
-  foto: https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80
+  foto: /assets/fotos/pilar-soluciones.webp
   home:
     alt: Profesional de salud revisando información clínica en pantalla
     lista:
@@ -75,7 +75,7 @@
   titulo: Salud y bienestar animal
   nombreCorto: Bienestar animal
   resumen: Porque las mascotas también son familia. Con Mundo Mascotas, tu equipo cuida a quienes los esperan en casa.
-  foto: https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1200&q=80
+  foto: /assets/fotos/pilar-mascotas.webp
   home:
     alt: Perro sonriente sobre fondo azul
     lista:
@@ -102,7 +102,7 @@
   titulo: Farmacias y servicios complementarios
   nombreCorto: Farmacias y complementarios
   resumen: Medicamentos y beneficios al alcance de tu equipo, desde la receta médica hasta el despacho a domicilio.
-  foto: https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80
+  foto: /assets/fotos/pilar-farmacias.webp
   home:
     alt: Medicamentos sobre fondo naranjo
     lista:

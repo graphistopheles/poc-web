@@ -5,6 +5,7 @@ import Icono from '../components/Icono.astro';
 import Cifras from '../components/Cifras.astro';
 import TarjetaUi from '../components/TarjetaUi.astro';
 import { pagina, sitio, lista, agentes as getAgentes, pilares as getPilares } from '../lib/contenido';
+import Foto from '../components/Foto.astro';
 
 const p = await pagina('inicio');
 const g = await sitio('general');
@@ -41,7 +42,7 @@ const letras = ['a', 'b', 'c', 'd'];
 
       <div class="hero__stage" data-hero-stage>
         <div class="photo photo--lg hero__photo">
-          <img src={hero.foto} width="1280" height="640" alt={hero.fotoAlt} fetchpriority="high" data-hero-img />
+          <Foto src={hero.foto} width="1280" height="640" alt={hero.fotoAlt} fetchpriority="high" data-hero-img />
         </div>
 
         <div class="ui-card hero__card hero__card--call" data-hero-card>
@@ -112,7 +113,7 @@ const letras = ['a', 'b', 'c', 'd'];
               <a class="link-arrow" href={`/servicios#${id}`}><span>{pl.home.enlace}</span><Icono n="arrow-right" /></a>
             </div>
             <div class="eco__media">
-              <div class="photo"><img src={pl.foto} width="600" height="640" alt={pl.home.alt} loading="lazy" /></div>
+              <div class="photo"><Foto src={pl.foto} width="600" height="640" alt={pl.home.alt} loading="lazy" /></div>
               <TarjetaUi t={pl.home.tarjeta} class="eco__ui" />
             </div>
           </li>
@@ -177,7 +178,7 @@ const letras = ['a', 'b', 'c', 'd'];
       <div class="people__mosaic">
         {personas.fotos.slice(0, 4).map((f: any, i: number) => (
           <figure class={`people__tile people__tile--${letras[i]}`}>
-            <div class="photo" data-parallax><img src={f.src} width={f.ancho} height={f.alto} alt={f.alt} loading="lazy" /></div>
+            <div class="photo" data-parallax><Foto src={f.src} width={f.ancho} height={f.alto} alt={f.alt} loading="lazy" /></div>
             <figcaption class="chip">{f.etiqueta}</figcaption>
           </figure>
         ))}

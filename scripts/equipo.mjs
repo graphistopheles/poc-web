@@ -3,8 +3,9 @@
    -------------------------------------------------------------------------
    Entrada:  src/content/equipo/personas.yaml
              public/assets/team/{front,side-a,side-b}/<id>.(webp|jpg|jpeg|png)
-   Salida:   public/equipo/sprite-<pose>.webp   una celda 4:5 por persona
-             public/equipo/medio/<id>.webp      foto grande para la ficha
+   Salida:   public/equipo/sprite-<pose>.(avif|webp)   una celda 4:5 por persona
+             public/equipo/medio/<id>.(avif|webp)      foto grande para la ficha
+             (AVIF primero; WebP queda de respaldo para navegadores sin AVIF)
              src/generated/equipo-sprites.json  posición de cada persona
    Se ejecuta solo antes de `npm run dev` y `npm run build`. Si nada cambió,
    no vuelve a procesar.  Forzar:  npm run equipo -- --force
@@ -62,7 +63,7 @@ const conFotos = filas.filter((f) => Object.values(f.fotos).some(Boolean));
 
 // ¿Cambió algo desde la última vez?
 const huella = createHash('sha1');
-huella.update(JSON.stringify({ CELDA, MEDIO, v: 2, ids: conFotos.map((f) => f.id) }));
+huella.update(JSON.stringify({ CELDA, MEDIO, v: 3, ids: conFotos.map((f) => f.id) }));
 for (const f of conFotos) {
   for (const p of Object.values(f.fotos)) {
     if (!p) continue;
@@ -74,7 +75,7 @@ const firma = huella.digest('hex');
 if (!force && existsSync(MANIFIESTO)) {
   try {
     const previo = JSON.parse(await readFile(MANIFIESTO, 'utf8'));
-    if (previo.firma === firma && existsSync(join(SALIDA, 'sprite-derecha.webp'))) {
+    if (previo.firma === firma && existsSync(join(SALIDA, 'sprite-derecha.avif'))) {
       console.log(`[equipo] sin cambios (${conFotos.length} personas)`);
       process.exit(0);
     }
@@ -116,21 +117,29 @@ for (const pose of poses) {
       top: Math.floor(i / cols) * CELDA.h,
     })),
   );
-  await sharp({ create: { width: cols * CELDA.w, height: rows * CELDA.h, channels: 3, background: '#c9cfdf' } })
+  const lienzo = await sharp({ create: { width: cols * CELDA.w, height: rows * CELDA.h, channels: 3, background: '#c9cfdf' } })
     .composite(capas)
-    .webp({ quality: 74, effort: 5 })
-    .toFile(join(SALIDA, `sprite-${pose}.webp`));
+    .png()
+    .toBuffer();
+  await Promise.all([
+    sharp(lienzo).avif({ quality: 50, effort: 6 }).toFile(join(SALIDA, `sprite-${pose}.avif`)),
+    sharp(lienzo).webp({ quality: 74, effort: 5 }).toFile(join(SALIDA, `sprite-${pose}.webp`)),
+  ]);
 }
 
 // Foto de la ficha: de frente si existe; si no, el perfil que mira a la derecha
 await Promise.all(
-  conFotos.map((f) =>
-    sharp(f.fotos.frente || f.fotos.derecha || f.fotos.izquierda)
+  conFotos.map(async (f) => {
+    const medio = await sharp(f.fotos.frente || f.fotos.derecha || f.fotos.izquierda)
       .rotate()
       .resize(MEDIO.w, MEDIO.h, { fit: 'cover', position: 'top' })
-      .webp({ quality: 78 })
-      .toFile(join(SALIDA, 'medio', `${f.id}.webp`)),
-  ),
+      .png()
+      .toBuffer();
+    await Promise.all([
+      sharp(medio).avif({ quality: 52, effort: 6 }).toFile(join(SALIDA, 'medio', `${f.id}.avif`)),
+      sharp(medio).webp({ quality: 78 }).toFile(join(SALIDA, 'medio', `${f.id}.webp`)),
+    ]);
+  }),
 );
 
 const manifiesto = {
@@ -139,19 +148,25 @@ const manifiesto = {
   cols,
   rows,
   poses: Object.fromEntries(poses.map((p) => [p, `/equipo/sprite-${p}.webp`])),
+  posesAvif: Object.fromEntries(poses.map((p) => [p, `/equipo/sprite-${p}.avif`])),
   personas: Object.fromEntries(
     conFotos.map((f, i) => [
       f.id,
-      { celda: i, poses: poses.filter((p) => f.fotos[p]), medio: `/equipo/medio/${f.id}.webp` },
+      {
+        celda: i,
+        poses: poses.filter((p) => f.fotos[p]),
+        medio: `/equipo/medio/${f.id}.webp`,
+        medioAvif: `/equipo/medio/${f.id}.avif`,
+      },
     ]),
   ),
 };
 await writeFile(MANIFIESTO, JSON.stringify(manifiesto, null, 2));
 
-const pesos = await Promise.all(poses.map(async (p) => (await stat(join(SALIDA, `sprite-${p}.webp`))).size));
+const pesos = await Promise.all(poses.map(async (p) => (await stat(join(SALIDA, `sprite-${p}.avif`))).size));
 console.log(
   `[equipo] ${total} personas · sprites ${cols}×${rows} (${poses.join(', ')}) · ` +
-    pesos.map((b) => `${Math.round(b / 1024)} KB`).join(' / '),
+    pesos.map((b) => `${Math.round(b / 1024)} KB`).join(' / ') + ' (AVIF)',
 );
 if (!poses.includes('frente')) console.log('[equipo] aún no hay fotos de frente (public/assets/team/front): se usan los perfiles');
 if (avisos.length) console.warn('[equipo] avisos:\n' + avisos.join('\n'));

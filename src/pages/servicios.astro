@@ -6,6 +6,7 @@ import Migas from '../components/Migas.astro';
 import TarjetaUi from '../components/TarjetaUi.astro';
 import BandaDemo from '../components/BandaDemo.astro';
 import { pagina, sitio, lista, pilares as getPilares } from '../lib/contenido';
+import Foto from '../components/Foto.astro';
 
 const p = await pagina('servicios');
 const g = await sitio('general');
@@ -48,7 +49,7 @@ const { hero } = p;
             </ul>
           </div>
           <div class="split__media">
-            <div class="photo photo--lg"><img src={pl.foto} width="640" height="576" alt={pl.servicios.alt} loading="lazy" /></div>
+            <div class="photo photo--lg"><Foto src={pl.foto} width="640" height="576" alt={pl.servicios.alt} loading="lazy" /></div>
             <TarjetaUi t={pl.servicios.tarjeta} />
           </div>
         </div>

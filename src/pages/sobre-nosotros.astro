@@ -7,6 +7,7 @@ import Cifras from '../components/Cifras.astro';
 import TarjetaUi from '../components/TarjetaUi.astro';
 import BandaDemo from '../components/BandaDemo.astro';
 import { pagina, sitio, lista } from '../lib/contenido';
+import Foto from '../components/Foto.astro';
 
 const p = await pagina('sobre-nosotros');
 const g = await sitio('general');
@@ -47,7 +48,7 @@ const calc = impacto.calculadora;
           <p class="t-body" data-reveal>{qs.texto}</p>
         </div>
         <div class="split__media">
-          <div class="photo photo--lg"><img src={qs.foto} width="640" height="576" alt={qs.fotoAlt} loading="lazy" /></div>
+          <div class="photo photo--lg"><Foto src={qs.foto} width="640" height="576" alt={qs.fotoAlt} loading="lazy" /></div>
           <TarjetaUi t={{ ...qs.tarjeta, posicion: 'at-bl' }} />
         </div>
       </div>
@@ -74,7 +75,7 @@ const calc = impacto.calculadora;
       <ul class="team" data-reveal-stagger>
         {equipo.tarjetas.map((t: any) => (
           <li class="team__card">
-            <div class="photo"><img src={t.foto} width="300" height="375" alt={t.alt} loading="lazy" /></div>
+            <div class="photo"><Foto src={t.foto} width="300" height="375" alt={t.alt} loading="lazy" /></div>
             <span class="chip chip--violet" style="justify-self:start">{t.area}</span>
             <h3>{t.titulo}</h3>
             <p>{t.texto}</p>
@@ -153,7 +154,7 @@ const calc = impacto.calculadora;
             <p class="case__metric" set:html={c.metrica} />
             <p class="case__mlabel">{c.etiqueta}</p>
             <blockquote>“{c.cita}”</blockquote>
-            <div class="case__who"><img src={c.foto} width="48" height="48" alt="" loading="lazy" /><span><b>{c.cargo}</b><small>{c.empresa}</small></span></div>
+            <div class="case__who"><Foto src={c.foto} width="48" height="48" alt="" loading="lazy" /><span><b>{c.cargo}</b><small>{c.empresa}</small></span></div>
           </li>
         ))}
       </ul>
@@ -190,7 +191,7 @@ const calc = impacto.calculadora;
       <ul class="cards cards--3" data-reveal-stagger>
         {noticias.map((n: any) => (
           <li><a class="post" href={n.href}>
-            <div class="photo post__media"><img src={n.foto} width="400" height="267" alt="" loading="lazy" /></div>
+            <div class="photo post__media"><Foto src={n.foto} width="400" height="267" alt="" loading="lazy" /></div>
             <div class="post__meta"><span class="chip chip--violet">{n.categoria}</span><span class="post__date">{n.fecha}</span></div>
             <h3>{n.titulo}</h3>
             <p>{n.resumen}</p>

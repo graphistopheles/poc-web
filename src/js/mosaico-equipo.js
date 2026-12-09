@@ -46,7 +46,11 @@ export async function cargarEquipo(nodo) {
   const datos = JSON.parse(nodo.textContent);
   const sprites = {};
   await Promise.all(
-    Object.entries(datos.sprites).map(async ([pose, url]) => { sprites[pose] = await cargarImagen(url); }),
+    Object.entries(datos.sprites).map(async ([pose, url]) => {
+      // AVIF primero; si el navegador no lo soporta (o falla), el WebP de respaldo
+      const avif = datos.spritesAvif?.[pose];
+      sprites[pose] = avif ? await cargarImagen(avif).catch(() => cargarImagen(url)) : await cargarImagen(url);
+    }),
   );
   const areasPorClave = Object.fromEntries(datos.areas.map((a) => [a.id, a.nombre]));
   return { ...datos, sprites, areasPorClave, total: datos.personas.length };
@@ -588,6 +592,8 @@ export function crearFicha(equipo, textos = {}) {
 
   function abrir(persona, rect) {
     previo = document.activeElement;
+    if (persona.medioAvif) $('ficha-avif').srcset = persona.medioAvif;
+    else $('ficha-avif').removeAttribute('srcset');
     $('ficha-img').src = persona.medio;
     $('ficha-img').alt = `Retrato de ${persona.nombre}`;
     $('ficha-area').textContent = equipo.areasPorClave[persona.area] ?? '';

@@ -23,7 +23,7 @@ const personas = (await ordenada('personas'))
     // Solo datos públicos: nunca se publica el consentimiento
     return {
       id: x.id, nombre: x.data.nombre, cargo: x.data.cargo, area: x.data.area,
-      frase: x.data.frase, orden: x.data.orden, celda: m.celda, poses: m.poses, medio: m.medio,
+      frase: x.data.frase, orden: x.data.orden, celda: m.celda, poses: m.poses, medio: m.medio, medioAvif: m.medioAvif,
     };
   });
 
@@ -37,13 +37,14 @@ const datos = {
   personas,
   areas: conPersonas,
   sprites: manifiesto.poses,
+  spritesAvif: manifiesto.posesAvif,
   celda: manifiesto.celda,
   cols: manifiesto.cols,
 };
 const resumen = `${personas.length} personas · ${conPersonas.length} ${conPersonas.length === 1 ? 'área' : 'áreas'}`;
 ---
 <Base seo={p.seo} pagina="sobre-nosotros">
-  <link slot="head" rel="preload" as="image" href={manifiesto.poses.derecha ?? Object.values(manifiesto.poses)[0]} />
+  <link slot="head" rel="preload" as="image" type="image/avif" href={manifiesto.posesAvif.derecha ?? Object.values(manifiesto.posesAvif)[0]} />
 
   <section class="phero theme-dark grain qs-hero" data-theme="dark" data-cata-say={hero.asistente} data-cata-short={hero.asistenteCorto}>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -103,7 +104,7 @@ const resumen = `${personas.length} personas · ${conPersonas.length} ${conPerso
   <!-- Ficha individual -->
   <div class="ficha" id="ficha" hidden role="dialog" aria-modal="true" aria-labelledby="ficha-nombre">
     <article class="ficha-card" id="ficha-card">
-      <div class="ficha-foto"><img id="ficha-img" alt="" /></div>
+      <div class="ficha-foto"><picture><source id="ficha-avif" type="image/avif" /><img id="ficha-img" alt="" /></picture></div>
       <div class="ficha-texto">
         <span class="ficha-area" id="ficha-area"></span>
         <h2 id="ficha-nombre"></h2>

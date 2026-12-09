@@ -16,7 +16,7 @@ hero:
     - Implementación en 2 a 4 semanas
     - Integración vía API con RR.HH.
     - Cobertura Fonasa e Isapres
-  foto: https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=2000&q=80
+  foto: /assets/fotos/inicio-hero.webp
   fotoAlt: Equipo de trabajo celebrando en la oficina
   llamada: { titulo: Videoconsulta en curso, detalle: Medicina general · 04:12 }
   kpi: { etiqueta: Bienestar del equipo, valor: 86, chip: +12 pts en 6 meses }
@@ -63,10 +63,10 @@ personas:
   lead: "Médicos, psicólogos, enfermeros, ingenieros y diseñadores con un mismo propósito: que cuidarse sea más simple."
   enlace: { texto: Conoce a nuestro equipo, href: /nuestro-equipo }
   fotos:
-    - { etiqueta: Equipo médico, src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=80", alt: Médica del equipo Medismart, ancho: 600, alto: 720 }
-    - { etiqueta: Salud mental, src: "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80", alt: Dos profesionales conversando frente a un computador, ancho: 600, alto: 400 }
-    - { etiqueta: Enfermería, src: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1200&q=80", alt: Enfermero sonriendo, ancho: 600, alto: 400 }
-    - { etiqueta: Tecnología y producto, src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80", alt: Equipo de tecnología trabajando junto, ancho: 600, alto: 720 }
+    - { etiqueta: Equipo médico, src: "/assets/fotos/equipo-medico.webp", alt: Médica del equipo Medismart, ancho: 600, alto: 720 }
+    - { etiqueta: Salud mental, src: "/assets/fotos/equipo-salud-mental.webp", alt: Dos profesionales conversando frente a un computador, ancho: 600, alto: 400 }
+    - { etiqueta: Enfermería, src: "/assets/fotos/equipo-enfermeria.webp", alt: Enfermero sonriendo, ancho: 600, alto: 400 }
+    - { etiqueta: Tecnología y producto, src: "/assets/fotos/equipo-tecnologia.webp", alt: Equipo de tecnología trabajando junto, ancho: 600, alto: 720 }
 
 cierre:
   asistente: ¿Lo agendamos? Te tomará menos de un minuto.
