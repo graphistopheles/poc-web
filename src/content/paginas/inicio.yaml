@@ -53,7 +53,7 @@ agentes:
   smartcheck:
     titulo: Un chequeo preventivo que cabe en el bolsillo.
     texto: SmartCheck permite a tus colaboradores medir sus signos vitales en 30 segundos con la cámara de cualquier dispositivo, facilitando la detección temprana de alteraciones de salud.
-    boton: Conoce nuestra tecnología
+    boton: Conoce SmartCheck
 
 personas:
   asistente: Detrás de cada respuesta mía hay un equipo humano de primer nivel.

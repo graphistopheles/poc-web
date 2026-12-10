@@ -215,6 +215,12 @@
 }
 .steps b { font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--w-title); letter-spacing: var(--ls-tight); }
 .steps p { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-2); }
+/* SmartCheck: 4 pasos */
+.steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Logo de SmartCheck sobre el hero oscuro */
+.sc-logo { display: inline-flex; align-items: center; height: var(--s-5); padding: 0 var(--s-2); margin-bottom: var(--s-2); border-radius: var(--r-pill); background: var(--paper); }
+.sc-logo img { width: 8rem; height: auto; }
+.sc-ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 @media (max-width: 64rem) { .steps { grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--gap); } .steps::before { display: none; } }
 @media (max-width: 40rem) { .steps { grid-template-columns: 1fr; } }
 

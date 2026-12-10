@@ -79,6 +79,12 @@ navegacion:
             imagen: /assets/agentes/sol.svg,
             destacado: true,
           }
+        - {
+            titulo: SmartCheck,
+            detalle: Chequeo de salud con una selfie,
+            href: /smartcheck,
+            icono: scan-face,
+          }
   enlaces:
     - { id: wikidoc, titulo: WikiDoc, href: /wikidoc }
     - { id: contacto, titulo: Contacto, href: /contacto }
@@ -86,6 +92,7 @@ navegacion:
   movil:
     - { titulo: Soluciones de salud, href: /servicios }
     - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: SmartCheck, href: /smartcheck }
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   paises:
@@ -111,6 +118,7 @@ footer:
     - { titulo: Nuestro equipo, href: /nuestro-equipo }
     - { titulo: Servicios, href: /servicios }
     - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: SmartCheck, href: /smartcheck }
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   legal:

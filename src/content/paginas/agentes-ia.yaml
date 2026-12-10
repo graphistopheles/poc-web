@@ -37,6 +37,7 @@ smartcheck:
     - Chequeo rápido y sencillo
     - Informe con los resultados de la medición
     - Posibilidad de revisar los resultados con un profesional de la salud
+  enlace: { texto: Conoce SmartCheck, href: /smartcheck }
   ilustracion: /assets/brand/grafico2.svg
   ilustracionAlt: Ilustración isométrica de un chequeo de salud digital
   principios:

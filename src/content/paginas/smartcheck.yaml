@@ -1,0 +1,63 @@
+# Servicios › SmartCheck (/smartcheck)
+# Fuente: "Smartcheck 2027" (documento de contenidos)
+seo:
+  titulo: SmartCheck · Chequeo de salud con una selfie · Medismart Empresas
+  descripcion: "SmartCheck evalúa índices de salud fisiológicos y psicológicos con una selfie de 30 segundos: estrés, ritmo cardíaco, piel del rostro y riesgo cardiovascular."
+
+hero:
+  asistente: Con SmartCheck basta una selfie de 30 segundos. ¿Te cuento qué mide?
+  asistenteCorto: ¿Qué mide SmartCheck?
+  preguntaAsistente: ¿Qué es SmartCheck?
+  migas: [Servicios, SmartCheck]
+  titulo: Tu chequeo de salud en una selfie de <span class="grad-text">30 segundos.</span>
+  lead: SmartCheck usa inteligencia artificial para evaluar índices de salud fisiológicos y psicológicos de forma rápida, sencilla y no invasiva, sin salir de casa.
+  boton: Cómo funciona
+
+mide:
+  asistente: Cuatro lecturas en una sola selfie. Rápido y sin agujas.
+  asistenteCorto: Cuatro lecturas, una selfie
+  eyebrow: Qué analiza
+  titulo: Cuatro lecturas de salud en una sola selfie.
+  lead: En 30 segundos, SmartCheck entrega una mirada general a indicadores clave de tu bienestar.
+  items:
+    - { icono: brain, titulo: Estrés mental, texto: "Identifica niveles de estrés que podrían afectar tu bienestar general." }
+    - { icono: heart-pulse, titulo: Ritmo cardíaco, texto: "Evalúa la frecuencia de tus latidos para detectar posibles irregularidades." }
+    - { icono: scan-face, titulo: Piel del rostro, texto: "Analiza la salud de tu piel y posibles signos de envejecimiento o daño." }
+    - { icono: activity, titulo: Riesgo cardiovascular, texto: "Estima indicadores asociados a problemas cardiovasculares para actuar a tiempo." }
+
+funciona:
+  asistente: Solo necesitas un celular o un computador con cámara.
+  asistenteCorto: ¿Cómo se usa?
+  eyebrow: Cómo funciona
+  titulo: Extremadamente simple, de principio a fin.
+  lead: Solo necesitas un teléfono móvil o un computador con cámara.
+  pasos:
+    - { titulo: Abre SmartCheck, texto: "Desde el celular o el computador, dentro del ecosistema Medismart." }
+    - { titulo: Tómate una selfie, texto: "Mira a la cámara durante 30 segundos. Nada más." }
+    - { titulo: La IA analiza, texto: "Algoritmos de inteligencia artificial procesan la captura de forma no invasiva." }
+    - { titulo: Recibe tu informe, texto: "Revisa tus resultados y, si lo necesitas, conversa con un profesional de la salud." }
+
+quien:
+  asistente: SmartCheck es para toda la familia, desde los 13 años.
+  asistenteCorto: ¿Quién puede usarlo?
+  eyebrow: Quién puede usarlo
+  titulo: Para tu equipo y sus familias.
+  lead: SmartCheck es exclusivo para los usuarios del ecosistema de salud de Medismart. Una herramienta ideal para monitorear la salud con regularidad.
+  checks:
+    - Disponible en celulares y computadores de escritorio
+    - Para cualquier persona mayor de 13 años
+    - Exclusivo para usuarios del ecosistema Medismart
+    - Ideal para familias que quieren cuidarse de forma regular
+  ilustracion: /assets/brand/grafico2.svg
+  ilustracionAlt: Ilustración isométrica de un chequeo de salud digital
+
+objetivo:
+  asistente: La idea es prevenir. Y si algo no se ve bien, te conectamos con un profesional.
+  asistenteCorto: Prevenir a tiempo
+  eyebrow: Por qué SmartCheck
+  titulo: Prevenir para decidir mejor.
+  lead: Una evaluación de salud accesible para que cada persona tome decisiones informadas sobre su estilo de vida y mejore sus hábitos día a día.
+  principios:
+    - { icono: shield-plus, titulo: Prevención, texto: "Detectar a tiempo áreas de mejora permite tomar medidas preventivas o correctivas." }
+    - { icono: sparkles, titulo: No invasivo, texto: "Sin agujas, sin equipos ni traslados: solo la cámara de tu dispositivo." }
+    - { icono: stethoscope, titulo: Respaldo médico, texto: "SmartCheck orienta y no reemplaza el diagnóstico ni la evaluación de un profesional de la salud." }

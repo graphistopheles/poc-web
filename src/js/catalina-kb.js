@@ -68,7 +68,7 @@ const KB = [
   },
   {
     k: ['smartcheck', 'smart check', 'chequeo', 'preventivo', 'riesgo'],
-    a: '<p><b>SmartCheck</b> es un chequeo preventivo digital: en pocos minutos, desde el celular, evalúa factores de riesgo y entrega un plan de acción personal. Tu equipo de salud recibe alertas tempranas agregadas para actuar a tiempo.</p>',
+    a: `<p><b>SmartCheck</b> evalúa índices de salud con una selfie de 30 segundos: estrés mental, ritmo cardíaco, piel del rostro e indicadores de riesgo cardiovascular. Funciona en celular o computador con cámara, para mayores de 13 años. Orienta y no reemplaza a un profesional. ${L('/smartcheck', 'Conocer SmartCheck')}</p>`,
     chips: ['Conocer a los agentes IA', 'Quiero agendar una demo'],
   },
   {

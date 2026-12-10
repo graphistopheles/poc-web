@@ -115,6 +115,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <ul class="checks" data-reveal-stagger>
             {sc.checks.map((c: string) => <li><Icono n="check" />{c}</li>)}
           </ul>
+          {sc.enlace && <a class="link-arrow" href={sc.enlace.href} data-reveal><span>{sc.enlace.texto}</span><Icono n="arrow-right" /></a>}
         </div>
         <div class="sec-art" data-reveal><img src={sc.ilustracion} width="560" height="560" alt={sc.ilustracionAlt} loading="lazy" /></div>
       </div>

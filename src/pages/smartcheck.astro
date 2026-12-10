@@ -1,0 +1,98 @@
+---
+/* Servicios › SmartCheck · contenidos en src/content/paginas/smartcheck.yaml */
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Migas from '../components/Migas.astro';
+import BandaDemo from '../components/BandaDemo.astro';
+import { pagina, sitio } from '../lib/contenido';
+
+const p = await pagina('smartcheck');
+const g = await sitio('general');
+const { hero, mide, funciona, quien, objetivo } = p;
+---
+<Base seo={p.seo} pagina="servicios">
+  <section class="phero theme-dark grain" data-theme="dark" data-cata-say={hero.asistente} data-cata-short={hero.asistenteCorto} data-cata-ask={hero.preguntaAsistente}>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="container phero__inner">
+      <div class="phero__copy">
+        <Migas items={hero.migas} />
+        <span class="sc-logo" data-hero-in><img src="/assets/brand/smartcheck.svg" width="128" height="24" alt="SmartCheck" /></span>
+        <h1 class="t-display" data-split set:html={hero.titulo} />
+      </div>
+      <div class="phero__aside" data-hero-in>
+        <p class="t-lead">{hero.lead}</p>
+        <div class="sc-ctas">
+          <a class="btn btn--light" href={g.urlDemo}>{g.textoDemo} <Icono n="arrow-right" class="i-arrow" /></a>
+          <a class="btn btn--ghost" href="#como-funciona">{hero.boton} <Icono n="arrow-down" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué analiza -->
+  <section class="sec" id="que-analiza" data-theme="light" data-cata-say={mide.asistente} data-cata-short={mide.asistenteCorto}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{mide.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={mide.titulo} />
+        <p class="t-lead" data-reveal>{mide.lead}</p>
+      </div>
+      <ul class="cards cards--4" data-reveal-stagger>
+        {mide.items.map((x: any) => (
+          <li class="fcard"><span class="ico ico--soft"><Icono n={x.icono} /></span><h3>{x.titulo}</h3><p>{x.texto}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="sec" id="como-funciona" data-theme="light" data-cata-say={funciona.asistente} data-cata-short={funciona.asistenteCorto}>
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{funciona.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={funciona.titulo} />
+        <p class="t-lead" data-reveal>{funciona.lead}</p>
+      </div>
+      <ol class="steps steps--4" data-reveal-stagger>
+        {funciona.pasos.map((s: any) => <li><b>{s.titulo}</b><p>{s.texto}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Quién puede usarlo -->
+  <section class="sec" id="quien" data-theme="light" data-cata-say={quien.asistente} data-cata-short={quien.asistenteCorto}>
+    <div class="container">
+      <div class="split">
+        <div class="split__copy">
+          <p class="eyebrow" data-reveal>{quien.eyebrow}</p>
+          <h2 class="t-h1" data-split set:html={quien.titulo} />
+          <p class="t-lead" data-reveal>{quien.lead}</p>
+          <ul class="checks" data-reveal-stagger>
+            {quien.checks.map((c: string) => <li><Icono n="check" />{c}</li>)}
+          </ul>
+        </div>
+        <div class="sec-art" data-reveal><img src={quien.ilustracion} width="560" height="560" alt={quien.ilustracionAlt} loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué SmartCheck -->
+  <section class="sec sec--lg theme-dark grain" data-theme="dark" data-cata-say={objetivo.asistente} data-cata-short={objetivo.asistenteCorto}>
+    <div class="aurora aurora--soft" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+    <div class="container" style="position: relative; z-index: 2">
+      <div class="sec-head sec-head--split">
+        <p class="eyebrow" data-reveal>{objetivo.eyebrow}</p>
+        <h2 class="t-h1" data-split set:html={objetivo.titulo} />
+        <p class="t-lead" data-reveal>{objetivo.lead}</p>
+      </div>
+      <ul class="cards cards--3" data-reveal-stagger>
+        {objetivo.principios.map((x: any) => (
+          <li class="fcard"><span class="ico ico--soft"><Icono n={x.icono} /></span><h3>{x.titulo}</h3><p>{x.texto}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BandaDemo />
+</Base>
