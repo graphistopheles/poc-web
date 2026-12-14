@@ -1,4 +1,4 @@
-﻿---
+---
 /* Sobre nosotros · ¿Quiénes somos? · contenidos en src/content/paginas/sobre-nosotros.yaml */
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
@@ -188,7 +188,7 @@ const calc = impacto.calculadora;
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{actualidad.eyebrow}</p>
         <h2 class="t-h1" data-split set:html={actualidad.titulo} />
-        <a class="link-arrow" href={actualidad.enlace.href} data-reveal><span>{actualidad.enlace.texto}</span><Icono n="arrow-right" /></a>
+        <a class="link-arrow link-arrow--end" href={actualidad.enlace.href} target="_blank" rel="noopener noreferrer" data-reveal><span>{actualidad.enlace.texto}</span><Icono n="arrow-right" /></a>
       </div>
       <ul class="cards cards--3" data-reveal-stagger>
         {noticias.map((n: any) => (

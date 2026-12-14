@@ -462,3 +462,12 @@ a.channel:hover > svg:last-child { transform: translate(0.125rem, -0.125rem); co
   .nl-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; }
   .nl-form > * + * { margin-top: 0; }
 }
+
+/* Newsletter: una columna en móvil, dos en desktop */
+.nl-panel { padding: var(--s-6); display: grid; grid-template-columns: 1fr; gap: var(--s-6); align-items: center; }
+@media (min-width: 48rem) {
+  .nl-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Enlace de cabecera alineado a la derecha en desktop */
+@media (min-width: 64rem) { .sec-head--split .link-arrow--end { justify-self: end; } }
