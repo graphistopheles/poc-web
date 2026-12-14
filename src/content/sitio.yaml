@@ -40,18 +40,6 @@ navegacion:
             icono: users,
           }
         - {
-            titulo: Nuestro impacto,
-            detalle: Cifras y calculadora de ausentismo,
-            href: /sobre-nosotros#impacto,
-            icono: calculator,
-          }
-        - {
-            titulo: Casos de éxito,
-            detalle: Empresas que ya cuidan a su gente,
-            href: /sobre-nosotros#casos,
-            icono: quote,
-          }
-        - {
             titulo: Ciberseguridad,
             detalle: "Tus datos, protegidos por diseño",
             href: /sobre-nosotros#ciberseguridad,
@@ -68,7 +56,7 @@ navegacion:
       items:
         - {
             titulo: Soluciones de salud,
-            detalle: Cuatro pilares para el bienestar de tu equipo,
+            detalle: Tres pilares para el bienestar de tu equipo,
             href: /servicios,
             icono: heart-pulse,
           }
@@ -78,6 +66,13 @@ navegacion:
             href: /agentes-ia,
             imagen: /assets/agentes/sol.svg,
             destacado: true,
+            proximamente: true,
+          }
+        - {
+            titulo: SmartCheck,
+            detalle: Chequeo de salud con una selfie,
+            href: /smartcheck,
+            icono: scan-face,
           }
   enlaces:
     - { id: wikidoc, titulo: WikiDoc, href: /wikidoc }
@@ -86,6 +81,7 @@ navegacion:
   movil:
     - { titulo: Soluciones de salud, href: /servicios }
     - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: SmartCheck, href: /smartcheck }
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   paises:
@@ -111,6 +107,7 @@ footer:
     - { titulo: Nuestro equipo, href: /nuestro-equipo }
     - { titulo: Servicios, href: /servicios }
     - { titulo: Agentes IA, href: /agentes-ia }
+    - { titulo: SmartCheck, href: /smartcheck }
     - { titulo: WikiDoc, href: /wikidoc }
     - { titulo: Contacto, href: /contacto }
   legal:

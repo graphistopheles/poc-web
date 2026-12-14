@@ -63,16 +63,16 @@ const categorias = listado.categorias.filter((c: any) => articulos.some((a) => a
 
   <section class="sec sec--flush-top" data-theme="light">
     <div class="container">
-      <div class="panel" style="padding: var(--s-6); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--s-6); align-items: center" data-reveal>
+      <div class="panel nl-panel" data-reveal>
         <div class="stack-2">
           <p class="eyebrow">{nl.eyebrow}</p>
           <h2 class="t-h2">{nl.titulo}</h2>
           <p class="t-body">{nl.texto}</p>
         </div>
-        <form class="stack-2" data-newsletter data-gracias={nl.gracias}>
+        <form class="stack-2 nl-form" data-newsletter data-gracias={nl.gracias}>
           <label class="sr-only" for="nl-email">Correo corporativo</label>
           <input class="input" id="nl-email" type="email" placeholder={nl.placeholder} required />
-          <button class="btn btn--dark btn--block" type="submit">{nl.boton} <Icono n="arrow-right" class="i-arrow" /></button>
+          <button class="btn btn--dark" type="submit">{nl.boton} <Icono n="arrow-right" class="i-arrow" /></button>
         </form>
       </div>
     </div>

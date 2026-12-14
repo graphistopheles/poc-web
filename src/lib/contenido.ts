@@ -35,4 +35,4 @@ export async function ordenada<C extends 'agentes' | 'pilares' | 'articulos' | '
   return xs.sort((a, b) => (a.data as { _orden: number })._orden - (b.data as { _orden: number })._orden);
 }
 export const agentes = () => ordenada('agentes');
-export const pilares = () => ordenada('pilares');
+export const pilares = async () => (await ordenada('pilares')).filter((p) => !p.data.oculto);

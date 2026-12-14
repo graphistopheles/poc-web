@@ -23,7 +23,7 @@ funciones:
   titulo: Menos trámites. Más bienestar.
   lead: Los agentes resuelven la gestión diaria para que las personas lleguen antes al profesional que necesitan.
   bento:
-    - { icono: sparkles, titulo: Beneficios, texto: "Explican qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: sol, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Farmacias, ancho: true, lavanda: true }
+    - { icono: sparkles, titulo: Beneficios, texto: "Explican qué incluye el plan de cada colaborador y cómo usarlo, sin letra chica.", agente: sol, tarjeta: Tienes 3 beneficios activos, detalle: Telemedicina · Salud mental · Mascotas, ancho: true, lavanda: true }
     - { icono: headset, titulo: Soporte, texto: "Resuelven dudas 24/7 y derivan a nuestro equipo cuando es necesario.", agente: lia, tarjeta: ¿Confirmo tu cita médica?, detalle: Lía · WhatsApp · ahora }
     - { icono: target, titulo: Orientación, texto: "Guían a cada persona hacia la atención más adecuada según sus necesidades.", agente: alma, tarjeta: Te sugiero hablar con un psicólogo, detalle: Alma · Orientación profesional }
     - { icono: layers, titulo: Conexión con nuestras soluciones, texto: "Facilitan la interacción con los servicios de nuestro ecosistema en todo momento.", agente: clara, tarjeta: Tus exámenes están listos, detalle: Clara te los explica en palabras simples, ancho: true, lavanda: true }
@@ -37,6 +37,7 @@ smartcheck:
     - Chequeo rápido y sencillo
     - Informe con los resultados de la medición
     - Posibilidad de revisar los resultados con un profesional de la salud
+  enlace: { texto: Conoce SmartCheck, href: /smartcheck }
   ilustracion: /assets/brand/grafico2.svg
   ilustracionAlt: Ilustración isométrica de un chequeo de salud digital
   principios:

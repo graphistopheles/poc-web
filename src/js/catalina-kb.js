@@ -16,11 +16,10 @@ const KB = [
   },
   {
     k: ['incluye', 'ofrecen', 'servicio', 'servicios', 'que es medismart', 'que hacen', 'pilares', 'plataforma', 'solucion', 'soluciones'],
-    a: `<p>Medismart Empresas es un ecosistema de salud digital 360° con cuatro pilares:</p>
+    a: `<p>Medismart Empresas es un ecosistema de salud digital 360° con tres pilares:</p>
         <ul><li><b>Telemedicina y prevención:</b> medicina general 24/7, salud mental, crónicos y exámenes.</li>
         <li><b>Soluciones especializadas:</b> teleperitaje y monitoreo de licencias médicas.</li>
-        <li><b>Bienestar animal:</b> programas de Mundo Mascotas.</li>
-        <li><b>Farmacias y complementarios:</b> descuentos, recetas y despacho.</li></ul>
+        <li><b>Bienestar animal:</b> programas de Mundo Mascotas.</li></ul>
         <p>Todo en una sola app para tus colaboradores y un dashboard para RR.HH. ${L('/servicios', 'Ver soluciones')}</p>`,
     chips: ['¿Cuál pilar le sirve más a mi empresa?', '¿Cuánto tarda la implementación?', 'Quiero agendar una demo'],
   },
@@ -29,9 +28,9 @@ const KB = [
     a: `<p>Depende de tu equipo. Te dejo una guía rápida:</p>
         <ul><li>¿Mucho ausentismo o licencias? Empieza por <b>Telemedicina</b> y <b>Soluciones especializadas</b>.</li>
         <li>¿Equipos con alta carga emocional? Suma <b>salud mental</b> con Alma.</li>
-        <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> y <b>Farmacias</b> encantan.</li></ul>
+        <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> encanta.</li></ul>
         <p>En una demo armamos la combinación exacta para tu dotación. ${L('/contacto#demo', 'Agendar demo')}</p>`,
-    chips: ['¿Cuánto cuesta?', 'Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
+    chips: ['¿Cuánto cuesta?', 'Quiero agendar una demo'],
   },
   {
     k: ['implementacion', 'implementar', 'tarda', 'semanas', 'cuanto tiempo', 'plazo', 'onboarding', 'empezar', 'partir'],
@@ -69,13 +68,13 @@ const KB = [
   },
   {
     k: ['smartcheck', 'smart check', 'chequeo', 'preventivo', 'riesgo'],
-    a: '<p><b>SmartCheck</b> es un chequeo preventivo digital: en pocos minutos, desde el celular, evalúa factores de riesgo y entrega un plan de acción personal. Tu equipo de salud recibe alertas tempranas agregadas para actuar a tiempo.</p>',
+    a: `<p><b>SmartCheck</b> evalúa índices de salud con una selfie de 30 segundos: estrés mental, ritmo cardíaco, piel del rostro e indicadores de riesgo cardiovascular. Funciona en celular o computador con cámara, para mayores de 13 años. Orienta y no reemplaza a un profesional. ${L('/smartcheck', 'Conocer SmartCheck')}</p>`,
     chips: ['Conocer a los agentes IA', 'Quiero agendar una demo'],
   },
   {
     k: ['precio', 'costo', 'cuesta', 'valor', 'cotizar', 'cotizacion', 'plan', 'planes', 'tarifa'],
     a: `<p>El valor depende del tamaño de tu equipo y de los pilares que elijas, por eso armamos cada propuesta a medida. En una demo de 30 minutos te mostramos la plataforma y preparamos tu cotización. ${L('/contacto#demo', 'Agendar demo')}</p>`,
-    chips: ['Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
+    chips: ['Quiero agendar una demo'],
   },
   {
     k: ['demo', 'agendar', 'reunion', 'agenda', 'llamada', 'presentacion', 'conocer la plataforma'],
@@ -98,13 +97,8 @@ const KB = [
     chips: ['¿Qué incluye Medismart Empresas?'],
   },
   {
-    k: ['farmacia', 'medicamento', 'remedio', 'receta', 'despacho'],
-    a: '<p>En el pilar de <b>Farmacias y servicios complementarios</b> tu equipo tiene descuentos en farmacias en convenio, recetas electrónicas y despacho a domicilio.</p>',
-    chips: ['¿Qué incluye Medismart Empresas?'],
-  },
-  {
-    k: ['ausentismo', 'licencia', 'licencias', 'ahorro', 'roi', 'calcular', 'calculadora', 'productividad'],
-    a: `<p>Atender a tiempo reduce días perdidos. Prueba nuestra ${L('/sobre-nosotros#impacto', 'calculadora de ausentismo')} para estimar el ahorro de tu empresa. Y con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad.</p>`,
+    k: ['ausentismo', 'licencia', 'licencias', 'ahorro', 'roi', 'productividad'],
+    a: `<p>Atender a tiempo reduce días perdidos. Con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad. ${L('/contacto#demo', 'Agendar demo')}</p>`,
     chips: ['¿Cuánto cuesta?', 'Quiero agendar una demo'],
   },
   {

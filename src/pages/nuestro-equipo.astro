@@ -22,7 +22,7 @@ const personas = (await ordenada('personas'))
     const m = manifiesto.personas[x.id as keyof typeof manifiesto.personas];
     // Solo datos públicos: nunca se publica el consentimiento
     return {
-      id: x.id, nombre: x.data.nombre, cargo: x.data.cargo, area: x.data.area,
+      id: x.id, nombre: x.data.nombre, cargo: x.data.cargo, correo: x.data.correo, area: x.data.area,
       frase: x.data.frase, orden: x.data.orden, celda: m.celda, poses: m.poses, medio: m.medio, medioAvif: m.medioAvif,
     };
   });
@@ -109,9 +109,10 @@ const resumen = `${personas.length} personas · ${conPersonas.length} ${conPerso
         <span class="ficha-area" id="ficha-area"></span>
         <h2 id="ficha-nombre"></h2>
         <p class="ficha-cargo" id="ficha-cargo"></p>
+        <a class="ficha-correo" id="ficha-correo" hidden></a>
         <p class="ficha-frase" id="ficha-frase"></p>
       </div>
-      <button id="ficha-cerrar" class="ficha-cerrar" type="button"><Icono n="x" /> {ficha.cerrar}</button>
+      <button id="ficha-cerrar" class="ficha-cerrar" type="button" aria-label={ficha.cerrar} title={ficha.cerrar}><Icono n="x" /></button>
     </article>
   </div>
 

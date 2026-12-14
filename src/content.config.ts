@@ -46,6 +46,7 @@ const pilares = defineCollection({
   loader: lista('src/content/pilares.yaml'),
   schema: z.object({
     ...orden,
+    oculto: z.boolean().optional(), // true = no se muestra en el sitio
     numero: z.string(),
     icono: z.string(),
     titulo: z.string(),
@@ -119,6 +120,7 @@ const personas = defineCollection({
     ...orden,
     nombre: z.string().min(1),
     cargo: z.string().default(''),
+    correo: z.string().default(''),
     area: z.string().default('equipo'),
     frase: z.string().max(160, 'La frase debe tener como máximo 160 caracteres').default(''),
     orden: z.number().default(999),

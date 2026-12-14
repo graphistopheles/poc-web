@@ -52,19 +52,19 @@ noticias:
       fecha: Nov 2026
       titulo: Presentamos a la familia de agentes IA de Medismart
       resumen: Sol y siete asistentes más llegan para acompañar a pacientes y empresas.
-      href: /agentes-ia
+      href: /wikidoc/presentamos-a-la-familia-de-agentes-ia-de-medismart
       foto: /assets/fotos/noticia-agentes-ia.webp
     - categoria: Beneficios
       fecha: Oct 2026
       titulo: Mundo Mascotas se suma a nuestro ecosistema
       resumen: El bienestar animal ya es parte de los beneficios más valorados por los equipos.
-      href: /servicios#mascotas
+      href: /wikidoc/mundo-mascotas-se-suma-a-nuestro-ecosistema
       foto: /assets/fotos/noticia-mascotas.webp
     - categoria: Seguridad
       fecha: Sep 2026
       titulo: Listos para la nueva Ley de Protección de Datos
       resumen: ¿Cómo preparamos la plataforma para cumplir con la Ley 21.719?
-      href: /sobre-nosotros#ciberseguridad
+      href: /wikidoc/listos-para-la-nueva-ley-de-proteccion-de-datos
       foto: /assets/fotos/noticia-datos.webp
 
 faq:

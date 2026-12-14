@@ -85,7 +85,7 @@ const calc = impacto.calculadora;
     </div>
   </section>
 
-  <!-- Impacto -->
+  {/* Impacto (oculto temporalmente)
   <section class="sec" id="impacto" data-theme="light" data-cata-say={impacto.asistente} data-cata-short={impacto.asistenteCorto} data-cata-ask={impacto.preguntaAsistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
@@ -138,8 +138,9 @@ const calc = impacto.calculadora;
       </div>
     </div>
   </section>
+  */}
 
-  <!-- Casos de éxito -->
+  {/* Casos de éxito (oculto temporalmente)
   <section class="sec" id="casos" data-theme="light" data-cata-say={p.casos.asistente} data-cata-short={p.casos.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
@@ -160,6 +161,7 @@ const calc = impacto.calculadora;
       </ul>
     </div>
   </section>
+  */}
 
   <!-- Ciberseguridad -->
   <section class="sec sec--lg theme-dark grain" id="ciberseguridad" data-theme="dark" data-cata-say={ciber.asistente} data-cata-short={ciber.asistenteCorto} data-cata-ask={ciber.preguntaAsistente}>
@@ -186,7 +188,7 @@ const calc = impacto.calculadora;
       <div class="sec-head sec-head--split">
         <p class="eyebrow" data-reveal>{actualidad.eyebrow}</p>
         <h2 class="t-h1" data-split set:html={actualidad.titulo} />
-        <a class="link-arrow" href={actualidad.enlace.href} data-reveal><span>{actualidad.enlace.texto}</span><Icono n="arrow-right" /></a>
+        <a class="link-arrow link-arrow--end" href={actualidad.enlace.href} target="_blank" rel="noopener noreferrer" data-reveal><span>{actualidad.enlace.texto}</span><Icono n="arrow-right" /></a>
       </div>
       <ul class="cards cards--3" data-reveal-stagger>
         {noticias.map((n: any) => (

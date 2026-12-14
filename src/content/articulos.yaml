@@ -65,3 +65,24 @@
   resumen: Recomendaciones para una mejor consulta y una relación de confianza con quienes nos cuidan.
   foto: https://cdn.prod.website-files.com/641c71dbd14ab4780255778c/6717f2b854f3b1498d8f1c30_6717f233c3705902558b5153_Im%25C3%25A1genes%2520Blog%2520(16).png
   fuente: https://www.medismart.live/contenidos-biblioteca/con-respeto-cuidamos-mejor
+
+- id: presentamos-a-la-familia-de-agentes-ia-de-medismart
+  categoria: innovacion
+  lectura: 2 min de lectura
+  titulo: Presentamos a la familia de agentes IA de Medismart
+  resumen: Sol y siete asistentes más llegan para acompañar a pacientes y empresas.
+  foto: /assets/fotos/noticia-agentes-ia.webp
+
+- id: mundo-mascotas-se-suma-a-nuestro-ecosistema
+  categoria: bienestar
+  lectura: 2 min de lectura
+  titulo: Mundo Mascotas se suma a nuestro ecosistema
+  resumen: El bienestar animal ya es parte de los beneficios más valorados por los equipos.
+  foto: /assets/fotos/noticia-mascotas.webp
+
+- id: listos-para-la-nueva-ley-de-proteccion-de-datos
+  categoria: innovacion
+  lectura: 2 min de lectura
+  titulo: Listos para la nueva Ley de Protección de Datos
+  resumen: ¿Cómo preparamos la plataforma para cumplir con la Ley 21.719?
+  foto: /assets/fotos/noticia-datos.webp

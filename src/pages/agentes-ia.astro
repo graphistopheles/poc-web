@@ -66,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </div>
             <div class="ag-detail__body">
               <p class="ag-detail__role" data-anim>{pad(i + 1)} · {a.plataforma}</p>
-              <h3 class="ag-detail__name" data-anim>{a.nombre} <span class="ia-tag" title="Asistente de inteligencia artificial">IA</span></h3>
+              <h3 class="ag-detail__name" data-anim>{a.nombre} <span class="ia-tag" title="Asistente de inteligencia artificial">IA</span><span class="soon-tag">Próximamente</span></h3>
               <p class="ag-detail__persona" data-anim>{a.persona}</p>
               <div class="ag-detail__quotes" data-anim>
                 {a.frases.map((f) => <p class="bubble bubble--brand">“{f}”</p>)}
@@ -115,6 +115,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <ul class="checks" data-reveal-stagger>
             {sc.checks.map((c: string) => <li><Icono n="check" />{c}</li>)}
           </ul>
+          {sc.enlace && <a class="link-arrow" href={sc.enlace.href} data-reveal><span>{sc.enlace.texto}</span><Icono n="arrow-right" /></a>}
         </div>
         <div class="sec-art" data-reveal><img src={sc.ilustracion} width="560" height="560" alt={sc.ilustracionAlt} loading="lazy" /></div>
       </div>

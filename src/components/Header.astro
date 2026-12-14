@@ -31,7 +31,7 @@ const sobre = nav.grupos.find((g: any) => g.id === 'sobre-nosotros');
                   <li>
                     <a href={it.href} class:list={{ 'hd__drop-feat': it.destacado }}>
                       {it.imagen ? <img src={it.imagen} width="40" height="40" alt="" /> : <Icono n={it.icono} />}
-                      <span><b>{it.titulo}</b><small>{it.detalle}</small></span>
+                      <span><b>{it.titulo}{it.proximamente && <span class="soon-tag soon-tag--menu">Próximamente</span>}</b><small>{it.detalle}</small></span>
                     </a>
                   </li>
                 ))}

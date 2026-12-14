@@ -97,17 +97,22 @@
 .ficha-area:empty { display: none; }
 .ficha-texto h2 { margin: var(--s-1) 0 0; font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-x); letter-spacing: -0.01em; }
 .ficha-cargo { margin: 0; color: var(--sky); font-weight: var(--w-semi); }
+.ficha-correo { align-self: flex-start; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--tx-inv-2); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: color-mix(in oklab, var(--tx-inv-2) 40%, transparent); }
+.ficha-correo:hover { color: var(--tx-inv); }
 .ficha-frase { margin: var(--s-1) 0 0; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--tx-inv-2); max-width: 34ch; }
+/* Botón circular con una X: claro y con sombra para que se vea sobre la foto y sobre el panel oscuro */
 .ficha-cerrar {
-  position: absolute; top: var(--s-2); right: var(--s-2);
-  display: inline-flex; align-items: center; gap: var(--s-1);
-  font: inherit; font-size: var(--fs-sm); font-weight: var(--w-semi); color: var(--tx-inv);
-  min-height: var(--s-6); padding: 0 var(--s-2);
-  background: color-mix(in oklab, var(--navy) 75%, transparent); border: 1px solid var(--line-inv-2); border-radius: var(--r-pill);
-  cursor: pointer; transition: background var(--t-fast);
+  position: absolute; top: var(--s-2); right: var(--s-2); z-index: 2;
+  display: grid; place-items: center;
+  width: var(--s-6); height: var(--s-6); padding: 0;
+  color: var(--navy);
+  background: var(--paper); border: 0; border-radius: 50%;
+  box-shadow: 0 0.25rem 1rem color-mix(in oklab, var(--ink) 45%, transparent);
+  cursor: pointer; transition: transform var(--t-fast), background var(--t-fast);
 }
-.ficha-cerrar svg { width: 1rem; height: 1rem; }
-.ficha-cerrar:hover { background: var(--navy); }
+.ficha-cerrar svg { width: 1.375rem; height: 1.375rem; stroke-width: 2.75; }
+.ficha-cerrar:hover { background: var(--white); transform: scale(1.08); }
+.ficha-cerrar:active { transform: scale(0.96); }
 .ficha-cerrar:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 
 @media (max-width: 40rem) {
