@@ -1,4 +1,4 @@
----
+﻿---
 /* Sobre nosotros · ¿Quiénes somos? · contenidos en src/content/paginas/sobre-nosotros.yaml */
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
@@ -85,7 +85,7 @@ const calc = impacto.calculadora;
     </div>
   </section>
 
-  <!-- Impacto -->
+  {/* Impacto (oculto temporalmente)
   <section class="sec" id="impacto" data-theme="light" data-cata-say={impacto.asistente} data-cata-short={impacto.asistenteCorto} data-cata-ask={impacto.preguntaAsistente}>
     <div class="container">
       <div class="sec-head sec-head--split">
@@ -138,8 +138,9 @@ const calc = impacto.calculadora;
       </div>
     </div>
   </section>
+  */}
 
-  <!-- Casos de éxito -->
+  {/* Casos de éxito (oculto temporalmente)
   <section class="sec" id="casos" data-theme="light" data-cata-say={p.casos.asistente} data-cata-short={p.casos.asistenteCorto}>
     <div class="container">
       <div class="sec-head sec-head--split">
@@ -160,6 +161,7 @@ const calc = impacto.calculadora;
       </ul>
     </div>
   </section>
+  */}
 
   <!-- Ciberseguridad -->
   <section class="sec sec--lg theme-dark grain" id="ciberseguridad" data-theme="dark" data-cata-say={ciber.asistente} data-cata-short={ciber.asistenteCorto} data-cata-ask={ciber.preguntaAsistente}>

@@ -1,7 +1,7 @@
 # Sobre nosotros (/sobre-nosotros) · ¿Quiénes somos?
 seo:
   titulo: Sobre nosotros · Medismart Empresas
-  descripcion: Conoce quiénes somos, el equipo detrás de Medismart, nuestro impacto, casos de éxito, ciberseguridad y novedades.
+  descripcion: Conoce quiénes somos, el equipo detrás de Medismart, ciberseguridad y novedades.
 
 hero:
   asistente: Bienvenido. Aquí te cuento quiénes somos y por qué las empresas confían en nosotros.
@@ -13,8 +13,6 @@ hero:
 subnav:
   - { texto: ¿Quiénes somos?, href: "#quienes-somos" }
   - { texto: Equipo, href: "#equipo" }
-  - { texto: Impacto, href: "#impacto" }
-  - { texto: Casos de éxito, href: "#casos" }
   - { texto: Ciberseguridad, href: "#ciberseguridad" }
   - { texto: Actualidad, href: "#actualidad" }
 

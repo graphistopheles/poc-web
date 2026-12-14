@@ -17,7 +17,7 @@ mosaico:
   altoEscena: 320
   # Frases que se muestran arriba de la escena según la fase
   fases:
-    - Nuestro equipo
+    - ""   # fase 1 (retratos desplegados): sin texto
     - Juntos somos Medismart
     - Conoce a quienes están detrás de cada consulta
   ayudaHover: Haz clic en un retrato para conocer a la persona

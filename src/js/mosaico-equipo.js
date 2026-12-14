@@ -569,7 +569,7 @@ export class MosaicoEquipo {
 /* =========================================================================
    FICHA INDIVIDUAL (diálogo que crece desde el retrato)
    Marcado esperado: #ficha > #ficha-card con #ficha-img, #ficha-area,
-   #ficha-nombre, #ficha-cargo, #ficha-frase y #ficha-cerrar
+   #ficha-nombre, #ficha-cargo, #ficha-correo, #ficha-frase y #ficha-cerrar
    ========================================================================= */
 export function crearFicha(equipo, textos = {}) {
   const $ = (id) => document.getElementById(id);
@@ -600,6 +600,10 @@ export function crearFicha(equipo, textos = {}) {
     $('ficha-nombre').textContent = persona.nombre;
     $('ficha-cargo').textContent = persona.cargo || textos.sinCargo || '';
     $('ficha-cargo').hidden = !$('ficha-cargo').textContent;
+    const correo = $('ficha-correo');
+    correo.textContent = persona.correo || '';
+    if (persona.correo) correo.href = `mailto:${persona.correo}`; else correo.removeAttribute('href');
+    correo.hidden = !persona.correo;
     $('ficha-frase').textContent = persona.frase || '';
     $('ficha-frase').hidden = !persona.frase;
     raiz.hidden = false;
@@ -619,6 +623,12 @@ export function crearFicha(equipo, textos = {}) {
           [{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 0.4, borderRadius: '8px' },
            { transform: 'none', opacity: 1, borderRadius: '24px' }],
           { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' },
+        );
+        // La tarjeta se escala distinto en ancho y alto y estiraría el botón circular:
+        // aparece con un fundido cuando la tarjeta ya casi tiene su tamaño final
+        $('ficha-cerrar').animate(
+          [{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }],
+          { duration: 520 },
         );
       }
     }

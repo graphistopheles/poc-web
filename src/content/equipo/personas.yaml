@@ -8,6 +8,7 @@
 #               Formatos aceptados: .webp, .jpg, .jpeg, .png
 # nombre        Como se muestra en el sitio
 # cargo         Cargo visible (vacío = no se muestra)
+# correo        Correo corporativo visible en la ficha (vacío = no se muestra)
 # area          Clave de src/content/equipo/areas.yaml (ordena la grilla)
 # frase         60 a 120 caracteres, validada por la propia persona
 # orden         Orden dentro de su área
@@ -21,8 +22,9 @@
 # =========================================================================
 
 - id: cami-fuenzalida
-  nombre: Cami Fuenzalida
-  cargo: ""
+  nombre: Camila Fuenzalida
+  cargo: Líder de Talento y Cultura
+  correo: camila.fuenzalida@medismart.live
   area: equipo
   frase: ""
   orden: 1
@@ -31,7 +33,8 @@
 
 - id: camilo-rojas
   nombre: Camilo Rojas
-  cargo: ""
+  cargo: Fullstack Developer
+  correo: camilo.rojas@medismart.live
   area: equipo
   frase: ""
   orden: 2
@@ -40,7 +43,8 @@
 
 - id: carol-zamorano
   nombre: Carol Zamorano
-  cargo: ""
+  cargo: Jefa de SAC
+  correo: carol.zamorano@medismart.live
   area: equipo
   frase: ""
   orden: 3
@@ -57,8 +61,9 @@
   consentimiento: false
 
 - id: constanza-recabarren
-  nombre: Constanza Recabarren
-  cargo: ""
+  nombre: Constanza Recabarren Muñoz
+  cargo: Ejecutiva Red de Prestadores
+  correo: constanza.recabarren@medismart.live
   area: equipo
   frase: ""
   orden: 5
@@ -66,8 +71,9 @@
   consentimiento: false
 
 - id: dave-alamos
-  nombre: Dave Alamos
-  cargo: ""
+  nombre: David Álamos
+  cargo: Diseñador MKT
+  correo: david.alamos@medismart.live
   area: equipo
   frase: ""
   orden: 6
@@ -76,7 +82,8 @@
 
 - id: diego-alveal
   nombre: Diego Alveal
-  cargo: ""
+  cargo: Coordinador atención inmediata
+  correo: diego.alveal@medismart.live
   area: equipo
   frase: ""
   orden: 7
@@ -84,8 +91,9 @@
   consentimiento: false
 
 - id: diego-aragonese
-  nombre: Diego Aragonese
-  cargo: ""
+  nombre: Diego Aragonese Meneses
+  cargo: Jefe de adm. y finanzas
+  correo: diego.aragonese@medismart.live
   area: equipo
   frase: ""
   orden: 8
@@ -93,8 +101,9 @@
   consentimiento: false
 
 - id: diego-riquelme
-  nombre: Diego Riquelme
-  cargo: ""
+  nombre: Diego Riquelme Olmedo
+  cargo: Asistente Administrativo
+  correo: diego.riquelme@medismart.live
   area: equipo
   frase: ""
   orden: 9
@@ -103,7 +112,8 @@
 
 - id: fabiola-arias
   nombre: Fabiola Arias
-  cargo: ""
+  cargo: Key Account Manager
+  correo: fabiola.arias@medismart.live
   area: equipo
   frase: ""
   orden: 10
@@ -111,8 +121,9 @@
   consentimiento: false
 
 - id: felipe-carrasco
-  nombre: Felipe Carrasco
-  cargo: ""
+  nombre: Felipe Carrasco Aravena
+  cargo: Analista de facturación y tesorería
+  correo: felipe.carrasco@medismart.live
   area: equipo
   frase: ""
   orden: 11
@@ -121,7 +132,8 @@
 
 - id: fernanda-pavez
   nombre: Fernanda Pavez
-  cargo: ""
+  cargo: Ejecutiva SAC y Operaciones
+  correo: fernanda.pavez@medismart.live
   area: equipo
   frase: ""
   orden: 12
@@ -129,8 +141,9 @@
   consentimiento: false
 
 - id: isabela-kuncar
-  nombre: Isabela Kuncar
-  cargo: ""
+  nombre: Isabel Kuncar
+  cargo: Subgerente de Operaciones y Experiencia
+  correo: isabel.kuncar@medismart.live
   area: equipo
   frase: ""
   orden: 13
@@ -138,8 +151,9 @@
   consentimiento: false
 
 - id: jaime-carrillo
-  nombre: Jaime Carrillo
-  cargo: ""
+  nombre: Jaime David Carrillo
+  cargo: Controller senior
+  correo: jaime.carrillo@medismart.live
   area: equipo
   frase: ""
   orden: 14
@@ -147,8 +161,9 @@
   consentimiento: false
 
 - id: javiera-rios
-  nombre: Javiera Rios
-  cargo: ""
+  nombre: Javiera Denisse Ríos Osores
+  cargo: Ejecutiva Teleperitaje
+  correo: javiera.rios@medismart.live
   area: equipo
   frase: ""
   orden: 15
@@ -157,7 +172,8 @@
 
 - id: jorge-rios
   nombre: Jorge Rios
-  cargo: ""
+  cargo: TI Leader
+  correo: jorge.rios@medismart.live
   area: equipo
   frase: ""
   orden: 16
@@ -165,8 +181,9 @@
   consentimiento: false
 
 - id: juanma-saldano
-  nombre: Juanma Saldaño
-  cargo: ""
+  nombre: Juan Manuel Saldaño
+  cargo: Expertise Coordinator
+  correo: juan.saldano@medismart.live
   area: equipo
   frase: ""
   orden: 17
@@ -174,8 +191,9 @@
   consentimiento: false
 
 - id: karen-bascunan
-  nombre: Karen Bascuñan
-  cargo: ""
+  nombre: Karen Bascuñán Águila
+  cargo: Analista de Oferta Médica
+  correo: karen.bascunan@medismart.live
   area: equipo
   frase: ""
   orden: 18
@@ -184,7 +202,8 @@
 
 - id: katherine-jara
   nombre: Katherine Jara
-  cargo: ""
+  cargo: Ejecutiva Teleperitaje
+  correo: katherine.jara@medismart.live
   area: equipo
   frase: ""
   orden: 19
@@ -192,8 +211,9 @@
   consentimiento: false
 
 - id: macarena-fuentes
-  nombre: Macarena Fuentes
-  cargo: ""
+  nombre: Macarena Fuentes González
+  cargo: Coordinadora de Implementación de Tecnología Clínica
+  correo: macarena.fuentes@medismart.live
   area: equipo
   frase: ""
   orden: 20
@@ -202,7 +222,8 @@
 
 - id: macarena-rojas
   nombre: Macarena Rojas
-  cargo: ""
+  cargo: Project Manager Officer
+  correo: macarena.rojas@medismart.live
   area: equipo
   frase: ""
   orden: 21
@@ -210,8 +231,9 @@
   consentimiento: false
 
 - id: marcela-ibarra
-  nombre: Marcela Ibarra
-  cargo: ""
+  nombre: Marcela Ibarra Ramirez
+  cargo: E.U. Coordinadora de salud
+  correo: marcela.ibarra@medismart.live
   area: equipo
   frase: ""
   orden: 22
@@ -219,8 +241,9 @@
   consentimiento: false
 
 - id: marcela-perez
-  nombre: Marcela Perez
-  cargo: ""
+  nombre: Marcela Isabel Perez Ibaceta
+  cargo: Ejecutiva Teleperitaje
+  correo: marcela.perez@medismart.live
   area: equipo
   frase: ""
   orden: 23
@@ -228,8 +251,9 @@
   consentimiento: false
 
 - id: mariale-gadea
-  nombre: Mariale Gadea
-  cargo: ""
+  nombre: Maria Alejandra Gadea
+  cargo: Analista Contable y Remuneraciones
+  correo: maria.gadea@medismart.live
   area: equipo
   frase: ""
   orden: 24
@@ -238,7 +262,8 @@
 
 - id: mario-alvarez
   nombre: Mario Alvarez
-  cargo: ""
+  cargo: Head Digital Experience
+  correo: mario.alvarez@medismart.live
   area: equipo
   frase: ""
   orden: 25
@@ -247,7 +272,8 @@
 
 - id: monica-venegas
   nombre: Monica Venegas
-  cargo: ""
+  cargo: Coordinadora de Agenda
+  correo: monica.venegas@medismart.live
   area: equipo
   frase: ""
   orden: 26
@@ -255,8 +281,9 @@
   consentimiento: false
 
 - id: priscila-moraga
-  nombre: Priscila Moraga
-  cargo: ""
+  nombre: Priscilla Paola Moraga Larenas
+  cargo: Ejecutiva Teleperitaje
+  correo: priscilla.moraga@medismart.live
   area: equipo
   frase: ""
   orden: 27
@@ -264,8 +291,9 @@
   consentimiento: false
 
 - id: rafael-martinez
-  nombre: Rafael Martinez
-  cargo: ""
+  nombre: Rafael Martínez Abraham
+  cargo: Diseñador UI
+  correo: rafael.martinez@medismart.live
   area: equipo
   frase: ""
   orden: 28
@@ -273,8 +301,9 @@
   consentimiento: false
 
 - id: tamara-serrano
-  nombre: Tamara Serrano
-  cargo: ""
+  nombre: Tamara Serrano Huerta
+  cargo: TENS Administrativa
+  correo: tamara.serrano@medismart.live
   area: equipo
   frase: ""
   orden: 29
@@ -282,8 +311,9 @@
   consentimiento: false
 
 - id: valeria-santiagos
-  nombre: Valeria Santiagos
-  cargo: ""
+  nombre: Valeria Santiagos Albornoz
+  cargo: Copywriter
+  correo: valeria.santiagos@medismart.live
   area: equipo
   frase: ""
   orden: 30
@@ -291,8 +321,9 @@
   consentimiento: false
 
 - id: vicky-chourio
-  nombre: Vicky Chourio
-  cargo: ""
+  nombre: Vicky Chourio Navea
+  cargo: Ejecutiva de Sac Operaciones
+  correo: vicky.chourio@medismart.live
   area: equipo
   frase: ""
   orden: 31
@@ -301,7 +332,8 @@
 
 - id: yiliana-cujia
   nombre: Yiliana Cujia
-  cargo: ""
+  cargo: Ejecutiva SAC y Operaciones
+  correo: yiliana.cujia@medismart.live
   area: equipo
   frase: ""
   orden: 32

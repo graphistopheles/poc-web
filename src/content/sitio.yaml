@@ -40,18 +40,6 @@ navegacion:
             icono: users,
           }
         - {
-            titulo: Nuestro impacto,
-            detalle: Cifras y calculadora de ausentismo,
-            href: /sobre-nosotros#impacto,
-            icono: calculator,
-          }
-        - {
-            titulo: Casos de éxito,
-            detalle: Empresas que ya cuidan a su gente,
-            href: /sobre-nosotros#casos,
-            icono: quote,
-          }
-        - {
             titulo: Ciberseguridad,
             detalle: "Tus datos, protegidos por diseño",
             href: /sobre-nosotros#ciberseguridad,
@@ -78,6 +66,7 @@ navegacion:
             href: /agentes-ia,
             imagen: /assets/agentes/sol.svg,
             destacado: true,
+            proximamente: true,
           }
         - {
             titulo: SmartCheck,

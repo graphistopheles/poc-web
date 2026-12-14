@@ -104,6 +104,13 @@
   white-space: nowrap; vertical-align: middle;
 }
 .agent__soon { position: absolute; top: var(--s-2); right: var(--s-2); z-index: 1; }
+/* Variante del menú: colores invertidos, arriba a la derecha de su contenedor (el enlace) */
+a:has(> .soon-tag--menu), a:has(.soon-tag--menu) { position: relative; }
+.soon-tag--menu {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  background: var(--paper); color: var(--violet);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--violet) 25%, transparent);
+}
 
 /* ---------- Íconos en contenedor ---------- */
 .ico {

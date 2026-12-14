@@ -30,7 +30,7 @@ const KB = [
         <li>¿Equipos con alta carga emocional? Suma <b>salud mental</b> con Alma.</li>
         <li>¿Buscas un beneficio muy valorado? <b>Mascotas</b> encanta.</li></ul>
         <p>En una demo armamos la combinación exacta para tu dotación. ${L('/contacto#demo', 'Agendar demo')}</p>`,
-    chips: ['¿Cuánto cuesta?', 'Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
+    chips: ['¿Cuánto cuesta?', 'Quiero agendar una demo'],
   },
   {
     k: ['implementacion', 'implementar', 'tarda', 'semanas', 'cuanto tiempo', 'plazo', 'onboarding', 'empezar', 'partir'],
@@ -74,7 +74,7 @@ const KB = [
   {
     k: ['precio', 'costo', 'cuesta', 'valor', 'cotizar', 'cotizacion', 'plan', 'planes', 'tarifa'],
     a: `<p>El valor depende del tamaño de tu equipo y de los pilares que elijas, por eso armamos cada propuesta a medida. En una demo de 30 minutos te mostramos la plataforma y preparamos tu cotización. ${L('/contacto#demo', 'Agendar demo')}</p>`,
-    chips: ['Calcular ahorro por ausentismo', 'Quiero agendar una demo'],
+    chips: ['Quiero agendar una demo'],
   },
   {
     k: ['demo', 'agendar', 'reunion', 'agenda', 'llamada', 'presentacion', 'conocer la plataforma'],
@@ -97,8 +97,8 @@ const KB = [
     chips: ['¿Qué incluye Medismart Empresas?'],
   },
   {
-    k: ['ausentismo', 'licencia', 'licencias', 'ahorro', 'roi', 'calcular', 'calculadora', 'productividad'],
-    a: `<p>Atender a tiempo reduce días perdidos. Prueba nuestra ${L('/sobre-nosotros#impacto', 'calculadora de ausentismo')} para estimar el ahorro de tu empresa. Y con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad.</p>`,
+    k: ['ausentismo', 'licencia', 'licencias', 'ahorro', 'roi', 'productividad'],
+    a: `<p>Atender a tiempo reduce días perdidos. Con teleperitaje, Teo ayuda a revisar licencias médicas con trazabilidad. ${L('/contacto#demo', 'Agendar demo')}</p>`,
     chips: ['¿Cuánto cuesta?', 'Quiero agendar una demo'],
   },
   {
